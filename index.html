@@ -18,7 +18,7 @@ window.ccIga=function(w){ w=String(w||""); const ch=w.slice(-1), c=w.charCodeAt(
 @media(min-width:1300px) and (max-width:1599.98px){:root{zoom:1.12;--z:1.12}}
 html body #toast.toast{z-index:100000!important}</style>
 <meta charset="UTF-8">
-<meta name="cc-build" content="2026-12-24 2차 정규단계 핵심이론·문제풀이·파이널특강 · 2차 민법 진도(96 · 14 · 5) · 부동산등기법 문제풀이·가족관계등록법 기본이론 교재 순서">
+<meta name="cc-build" content="2026-12-24 특강 메뉴 2차에도 열기(빈 곳) · 2차 정규단계 핵심이론·문제풀이·파이널특강 · 2차 민법 진도(96 · 14 · 5)">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -9754,7 +9754,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
     (tr!=="2차"?'<button class="mini nxtab" data-nx="qb1" onclick="nxQB(this,1)">📝 객관식문제풀이 ▾</button>':'')+
     (tr!=="1차"?'<button class="mini nxtab" data-nx="qb2" onclick="nxQB(this,2)">✍️ 주관식문제풀이 ▾</button>':'')+
     /* (2026-12-24 법무사) 특강 — 입문특강 · 모의고사 · 기출특강처럼 정규 일정에 넣지 않고 스스로 듣는 과정 (과목을 아래로 펼침) */
-    (tr!=="2차"?'<button class="mini nxtab" data-nx="sp1" onclick="nxSP(this)">📎 특강 ▾</button>':'')+
+    '<button class="mini nxtab" data-nx="sp1" onclick="nxSP(this)">📎 특강 ▾</button>'+   /* (2026-12-24 법무사) 2차 수강생에게도 미리 열어 둠 — 2차 특강은 아직 빈 곳 */
     '<button class="mini nxtab" data-nx="tk" onclick="nxNavClose();ccOpenTicket()">🎫 이용권</button>'+
         '<button class="mini nxout" onclick="nxLogout()">로그아웃</button>'; };
   const navOn=function(k){ document.querySelectorAll("#engmenu .nxtab").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-nx")===k); }); };
@@ -9786,8 +9786,8 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
   window.nxSP=function(btn){
     let m=document.getElementById("nxQBm"); const same=m&&m.getAttribute("data-k")==="sp"; if(m) m.remove(); if(same) return;
     try{ document.querySelectorAll("#engmenu .nxtab").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-nx")==="sp1"); }); }catch(e){}   /* (2026-12-16) 1차 특강 누르면 메뉴 색 채움 */
-    const L=(CC_LAWS["1차"]||[]).slice();
-    m=document.createElement("div"); m.id="nxQBm"; m.setAttribute("data-k","sp");
+    const tr0=(typeof user!=="undefined"&&user&&user.track)||"1차", L=tr0==="2차"?[]:(CC_LAWS["1차"]||[]).slice();   /* (2026-12-24 법무사) 2차만 듣는 수강생: 2차 특강이 생길 때까지 빈 곳 */
+    m=document.createElement("div"); m.id="nxQBm"; m.setAttribute("data-k","sp"); if(!L.length) m.style.minWidth="220px", m.style.minHeight="44px";
     m.innerHTML=L.map(function(l){ return '<button type="button" onclick="nxSPGo(\''+String(l).replace(/'/g,"\\'")+'\')">'+E(l)+'</button>'; }).join("");
     const r=btn.getBoundingClientRect(), z=ccZ(); m.style.top=(r.bottom/z+6)+"px"; m.style.left=Math.max(8,Math.min(r.left/z,window.innerWidth/z-260))+"px";
     document.body.appendChild(m);

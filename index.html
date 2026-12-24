@@ -18,7 +18,7 @@ window.ccIga=function(w){ w=String(w||""); const ch=w.slice(-1), c=w.charCodeAt(
 @media(min-width:1300px) and (max-width:1599.98px){:root{zoom:1.12;--z:1.12}}
 html body #toast.toast{z-index:100000!important}</style>
 <meta charset="UTF-8">
-<meta name="cc-build" content="2026-12-24 합격진단 과목별 난이도 가중치(1차 · 2차) · 상단 특강 메뉴(입문특강·모의고사·기출특강) · 민법 강의 135강">
+<meta name="cc-build" content="2026-12-24 추천 안내 문구(객관식 · 주관식) · 합격진단 과목별 난이도 가중치(1차 · 2차) · 상단 특강 메뉴 · 민법 강의 135강">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -9936,7 +9936,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
     ccTracks().forEach(function(t){ try{ A.grs[t]=ccGradeOf(t,b,st); const G=A.grs[t]; if(ccIsDual()&&t==="1차"&&G){ b.rs=b.rs||{}; b.rs["1차"]=Object.assign({},G.rs); if(G.skip){ b.x=b.x||{}; b.x["1차"]=[G.skip]; } } }catch(e){ console.warn(e); } });   /* (2026-12-11) 동차: 2차는 1차에 정해진 추천대로 듣는다고 보고 계산 (1차가 언제 끝나는지에 따라 2차 시간이 달라짐) */
     A.gr=A.grs[ccTracks()[0]]||null; return A.gr; };
   const grHead1=function(G,lab){ if(!G) return ''; const sub=G.t==="2차"?"문제풀이 · 테마특강":"문제풀이 · 기출특강";
-    const T={g:["","1. 시험일 기준 "+G.gap+"일 전에 수강일정이 끝납니다.<br>2. 취약 과목은 특강으로 보완 가능"],
+    const T={g:["","1. 시험일 기준 "+G.gap+"일 전에 수강일정이 끝납니다.<br>2. 수강 후 남는 기간은 특강으로 취약과목 보강하고, "+(G.t==="2차"?"주관식 문제를 진짜 열심히 답안작성훈련하여":"객관식 문제를 진짜 열심히 풀어서")+" 철저히 시험일에 대비"],
              y:["",""],
              o:["",""],
              r:["","시험일 기준 "+G.gap+"일 전에 수강일정이 끝납니다."],

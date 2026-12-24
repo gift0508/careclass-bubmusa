@@ -18,7 +18,7 @@ window.ccIga=function(w){ w=String(w||""); const ch=w.slice(-1), c=w.charCodeAt(
 @media(min-width:1300px) and (max-width:1599.98px){:root{zoom:1.12;--z:1.12}}
 html body #toast.toast{z-index:100000!important}</style>
 <meta charset="UTF-8">
-<meta name="cc-build" content="2026-12-24 진단 첫 질문 — 1차(객관식 8과목) · 2차(주관식 7과목)">
+<meta name="cc-build" content="2026-12-24 진단 — 과목 수(8과목 · 7과목) · 2차 선택과목 단계 삭제">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -9865,7 +9865,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
         o:[["1차","1차(객관식 8과목)",""],["2차","2차(주관식 7과목)",""],["동차(1+2차)","동차(1차+2차)",""]]},
       {k:"mode",q:"당신의 시험공부 형태는?",hint:"",o:[["전업","전업","공부에 전념"],["직장 병행","직장 병행","일과 공부를 함께"]]},
 ];
-    if(ccTracks().indexOf("2차")>=0) a.push({k:"opt",q:"당신이 공부하는 2차 선택과목은?",hint:"",o:(CC_OPT["2차"]||[]).map(function(l){ return [l,l,""]; })});
+    /* (2026-12-24 법무사) 2차 선택과목 단계 삭제 — 법무사 2차에는 선택과목이 없음 */
     a.push({k:"hrs",q:"당신의 주중·주말 공부시간은?",hint:""});
     if(ccIsDual()) a.push({k:"dw",q:"당신이 선호하는 동차 시험공부 스타일은?",hint:"",
       o:[["0","1차 합격 후 2차 합격형","완전 처음 공부하는 수험생"],["1","1차 우선 합격형","1차 시험공부 경험이 있는 수험생"],["2","2차 최종 합격형","1차 합격 경험이 있는 수험생"]]});

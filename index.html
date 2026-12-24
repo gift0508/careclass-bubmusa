@@ -18,7 +18,7 @@ window.ccIga=function(w){ w=String(w||""); const ch=w.slice(-1), c=w.charCodeAt(
 @media(min-width:1300px) and (max-width:1599.98px){:root{zoom:1.12;--z:1.12}}
 html body #toast.toast{z-index:100000!important}</style>
 <meta charset="UTF-8">
-<meta name="cc-build" content="2026-12-24 오늘 공부 「나가야 할 진도」 문구 · 「강」 대신 「진도」 · 헌법 진도(34 · 29 · 11) · 추천 안내 문구 · 합격진단 가중치 · 상단 특강 메뉴">
+<meta name="cc-build" content="2026-12-24 2차 최종합격 1차 진도 복습일정(1진도 40분) · 오늘 공부 「나가야 할 진도」 · 헌법 진도 · 합격진단 가중치 · 상단 특강 메뉴">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -9169,7 +9169,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
   /* ── 패스제: 필수강의 단계 · 과목 순서 · 한 과목씩 ── */
   /* 동차 시험공부 스타일 (2026-11-21): "1" 1차무게형 1차 2 : 2차 1 · "2" 2차무게형 1차 1 : 2차 2 (1차 기본이론 생략) */
   window.ccDualW=function(){ return typeof ccDW==="function"?ccDW():null; };
-  const nxReqAll=function(t){ const S=CC_STAGES[t]||[]; if(t==="1차"){ let w=null; try{ w=(typeof ccIsDual==="function"&&ccIsDual()&&typeof ccDW==="function")?ccDW(window.__ccSimV||null):null; }catch(e){} if(w==="2") return [];   /* (2026-12-24 법무사) 2차 최종합격: 1차는 강의 없이 사이트 문제풀이만 — 강의는 2차 전 과목 */ return REQ1.map(function(n){ return S.indexOf(n); }).filter(function(i){ return i>=0; }); }   /* (2026-12-11) 2차 최종 합격형: 1차는 문제풀이 → 기출특강 (기본이론 없이 풀이 과정만) */
+  const nxReqAll=function(t){ const S=CC_STAGES[t]||[]; if(t==="1차"){ let w=null; try{ w=(typeof ccIsDual==="function"&&ccIsDual()&&typeof ccDW==="function")?ccDW(window.__ccSimV||null):null; }catch(e){} /* (2026-12-24 법무사) 2차 최종합격: 1차는 강의 없이 사이트 문제풀이만 — 문제 묶음(기본이론 · 문제풀이 · 핵심특강)을 날짜에 배정해 복습일정을 만듦 · 1묶음 40분 */ return REQ1.map(function(n){ return S.indexOf(n); }).filter(function(i){ return i>=0; }); }   /* (2026-12-11) 2차 최종 합격형: 1차는 문제풀이 → 기출특강 (기본이론 없이 풀이 과정만) */
     const r2=S.map(function(x,i){ return i; }).filter(function(i){ return !ccIsAuto(t,i); });
     if(t==="2차"&&window.ccOrd2){ const O=ccOrd2(); r2.sort(function(a,b){ return O.indexOf(S[a])-O.indexOf(S[b]); }); }   /* (2026-12-03) 2차: 핵심이론 → 문제풀이 → 테마특강(앞부분 답안작성특강) */
     return r2; };
@@ -9962,8 +9962,8 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
     else if(A.rm==="rec"){ grRun(); h+='<div class="rsbox recbox">'+'<div class="rech">⭐ 과목별 시험공부 스타일</div>'+ccTracks().map(function(t){   /* (2026-12-24 법무사) 과목별 추천 */
         const LW=(CC_LAWS[t]||[]), GS=(A.grs&&A.grs[t]&&A.grs[t].rs)||{}, row=function(r,cap){ const a=LW.filter(function(l){ return bmSRec(t,l)===r; }); if(!a.length) return ''; const rr=GS["*|"+a[0]]||r; return (cap?'<div class="rsl" style="margin:8px 0 2px"><b>'+cap+'</b></div>':'')+'<div class="rss"><h4>'+E(a.join(" · "))+'</h4><div class="rsl"><b>'+CC_RS_NAME[rr]+'</b> <small>'+CC_RS_RT[rr]+'</small></div></div>'; };
         const sk=(A.grs&&A.grs[t]&&A.grs[t].skip)?'<div class="rss"><h4>'+E(A.grs[t].skip)+'</h4><div class="rsl"><b>수강 생략</b></div></div>':'';
-        if(!nxReqAll(t).length) return '<div class="rst">'+t+'</div><div class="rss"><div class="rsl"><b>강의 없이 사이트 문제풀이만</b></div></div>'; return '<div class="rst">'+t+'</div>'+(t==="1차"?row("12","2차와 이어지는 과목")+row("11","1차에서 끝나는 과목")+row("21",""):row("12","")+row("11","")+row("21",""))+sk; }).join("")+'<div style="margin-top:12px">'+grHead()+'</div>'+'<div class="recnote" style="border:2px solid rgb(0,140,40);border-radius:10px;padding:10px 14px;margin-top:12px;line-height:1.8">🟢 즉문즉답의 추천 확정이면 「다음 →」 버튼<br>🟢 단계 · 과목별로 조정하려면 「✏️ 내가 정하기」 버튼</div></div>'; }
-    if(opn){ recInit(); h+='<div class="rsbox">'+ccTracks().map(function(t){ if(!nxReqAll(t).length) return '<div class="rst">'+t+'</div><div class="rss"><div class="rsl"><b>강의 없이 사이트 문제풀이만</b></div></div>'; return (ccIsDual()?'<div class="rst">'+t+'</div>':'')+nxReqAll(t).filter(function(si){ return !(t==="2차"&&CC_STAGES[t][si]==="답안작성특강"); }).map(function(si){ const nm=CC_STAGES[t][si], rr=(CC_RS_REC[t]||{})[nm]||"11", rv0=(RV_REC[t]||{})[nm]||2;
+        if(!nxReqAll(t).length) return '<div class="rst">'+t+'</div><div class="rss"><div class="rsl"><b>강의 없이 사이트 문제풀이만</b></div></div>'; return '<div class="rst">'+t+'</div>'+(bmNoLec(t)?'<div class="rss"><div class="rsl"><b>강의 없이 사이트 문제풀이만</b></div></div>':'')+(t==="1차"?row("12","2차와 이어지는 과목")+row("11","1차에서 끝나는 과목")+row("21",""):row("12","")+row("11","")+row("21",""))+sk; }).join("")+'<div style="margin-top:12px">'+grHead()+'</div>'+'<div class="recnote" style="border:2px solid rgb(0,140,40);border-radius:10px;padding:10px 14px;margin-top:12px;line-height:1.8">🟢 즉문즉답의 추천 확정이면 「다음 →」 버튼<br>🟢 단계 · 과목별로 조정하려면 「✏️ 내가 정하기」 버튼</div></div>'; }
+    if(opn){ recInit(); h+='<div class="rsbox">'+ccTracks().map(function(t){ if(!nxReqAll(t).length) return '<div class="rst">'+t+'</div><div class="rss"><div class="rsl"><b>강의 없이 사이트 문제풀이만</b></div></div>'; return (ccIsDual()?'<div class="rst">'+t+'</div>':'')+(bmNoLec(t)?'<div class="rss"><div class="rsl"><b>강의 없이 사이트 문제풀이만</b></div></div>':'')+nxReqAll(t).filter(function(si){ return !(t==="2차"&&CC_STAGES[t][si]==="답안작성특강"); }).map(function(si){ const nm=CC_STAGES[t][si], rr=(CC_RS_REC[t]||{})[nm]||"11", rv0=(RV_REC[t]||{})[nm]||2;
         const off=!!(A.x&&A.x[t]&&A.x[t].indexOf(nm)>=0), hd='<div class="rsxh"><h4>'+E((t==="2차"&&nm==="테마특강")?"테마특강 (답안작성특강 포함)":nm)+'</h4><span class="rsxt"><button class="'+(off?'':'on')+'" onclick="nxWizX(\''+t+'\',\''+J(nm)+'\',0)">수강</button><button class="'+(off?'on':'')+'" onclick="nxWizX(\''+t+'\',\''+J(nm)+'\',1)">빼기</button></span></div>';
         if(off) return '<div class="rss off">'+hd+'<div class="rsl">이 단계는 듣지 않습니다</div></div>';
         if(false) return '<div class="rss">'+hd+'<div class="rsl">2차 최종합격 — 강의만 · 복습 없음</div></div>';
@@ -10064,7 +10064,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
     if(step===S.length+1){ const c=calc(); if(!c){ step=S.length; draw(); return; } recInit(); const v=profA(), own=A.rm==="own", RN={"10":"복습 0회","21":"복습 1회","11":"복습 2회","12":"복습 3회","skip":"수강 생략"};
       const stg=ccTracks().map(function(t){ const R=nxReqAll(t).slice().sort(function(a,b){ const O=(t==="2차"&&window.ccOrd2)?ccOrd2(v):null; if(!O) return a-b; return O.indexOf(CC_STAGES[t][a])-O.indexOf(CC_STAGES[t][b]); });
         if(!R.length) return '<div class="cft">'+t+' — 강의 없이 사이트 문제풀이만</div>';
-        return (ccIsDual()?'<div class="cft">'+t+'</div>':'')+R.filter(function(si){ return !(t==="2차"&&CC_STAGES[t][si]==="답안작성특강"); }).map(function(si,i){ const nm=CC_STAGES[t][si], key=t+'|'+nm, d2=false, off=!!(v.x&&v.x[t]&&v.x[t].indexOf(nm)>=0), r=off?"skip":ccStyleR(t,si,v), rr=d2?"10":(((A.grs&&A.grs[t])?A.grs[t].rs[nm]:null)||(CC_RS_REC[t]||{})[nm]||"11");   /* 지금 일정에 실제로 쓰는 값 · 2차 최종 합격형 1차도 여기서는 바꿀 수 있음 */
+        return (ccIsDual()?'<div class="cft">'+t+(bmNoLec(t,v)?' — 강의 없이 사이트 문제풀이만':'')+'</div>':'')+R.filter(function(si){ return !(t==="2차"&&CC_STAGES[t][si]==="답안작성특강"); }).map(function(si,i){ const nm=CC_STAGES[t][si], key=t+'|'+nm, d2=false, off=!!(v.x&&v.x[t]&&v.x[t].indexOf(nm)>=0), r=off?"skip":ccStyleR(t,si,v), rr=d2?"10":(((A.grs&&A.grs[t])?A.grs[t].rs[nm]:null)||(CC_RS_REC[t]||{})[nm]||"11");   /* 지금 일정에 실제로 쓰는 값 · 2차 최종 합격형 1차도 여기서는 바꿀 수 있음 */
           const on=A.cfo===key, LW=(CC_LAWS[t]||[]), GS=(A.grs&&A.grs[t]&&A.grs[t].rs)||{}, RS={"12":"3회","11":"2회","21":"1회","10":"생략"};   /* (2026-12-24 법무사) 단계 안에 과목별 복습 */
           const sum=off?'<b>수강 생략</b>':LW.map(function(l){ return E(l)+' <b>'+RS[ccStyleR(t,si,v,l)]+'</b>'; }).join(" · ");
           return '<button class="cfs'+(on?' on':'')+'" style="text-align:left;line-height:1.7" onclick="nxCfOpen(\''+J(key)+'\')"><i class="c'+(i%5)+'"></i><span style="flex:1;min-width:0;white-space:normal;display:block">'+E((t==="2차"&&nm==="테마특강")?"테마특강 (답안작성특강 포함)":nm)+' · '+sum+'</span></button>'+
@@ -10378,7 +10378,9 @@ html #nxHofAdm .hr{display:grid;grid-template-columns:40px 1fr 110px 130px;gap:1
   /* 학습규칙 (2026-11-21) — 단계마다 1강 시간 */
   /* 1강 시간 — 1차: 기본이론 1시간 · 문제풀이 · 특강 1시간 30분 / 2차: 핵심이론 1시간 30분 · 답안작성특강 1시간 30분 · 문제풀이 1시간 · 테마특강 1시간 */
   window.CC_LEC_H={"1차":{"기본이론":1},"2차":{"핵심이론":1.5,"답안작성특강":1.5,"문제풀이":1,"테마특강":1}};   /* (2026-11-26) 2차 문제풀이 1강 = 듣고 필기·중간멈춤까지 1시간 (실제 강의 30~50분) */
-  window.ccLecHour=function(t,si){ const nm=(CC_STAGES[t]||[])[si], h=((CC_LEC_H[t]||{})[nm]); return h||1.5; };
+  /* (2026-12-24 법무사) 2차 최종합격의 1차 = 강의 없이 문제풀이만 */
+  window.bmNoLec=function(t,v){ try{ return t==="1차"&&typeof ccIsDual==="function"&&ccIsDual()&&typeof ccDW==="function"&&ccDW(v||window.__ccSimV||null)==="2"; }catch(e){ return false; } };
+  window.ccLecHour=function(t,si,v){ if(window.bmNoLec&&bmNoLec(t,v)) return 40/60;   /* 문제 묶음 하나(OX → 오지문 → 5지택일) 40분 */ const nm=(CC_STAGES[t]||[])[si], h=((CC_LEC_H[t]||{})[nm]); return h||1.5; };
   const hrs=function(v,iso){ const w=ccParse(iso).getDay(); return (w===0||w===6)?+v.we:+v.wd; };
   /* 그 단계 · 그 공부시간으로 그날 들을 강의 수
      = 강의에 쓰는 시간(공부시간 × 시험공부 스타일의 수강 몫 × 동차 몫) ÷ 1강 시간 · 남는 자투리 시간은 한 주 안에서 다음 날로 이어 셈
@@ -10406,7 +10408,7 @@ html #nxHofAdm .hr{display:grid;grid-template-columns:40px 1fr 110px 130px;gap:1
   /* (2026-12-03) 실제 공부 비율 85% — 쉬는 날·컨디션을 감안해 고른 공부시간의 85%로 하루 강의 수를 정함
      복습시간은 1강 길이에 비례 — 1시간 강의 40·20·10분, 1시간 30분 강의 60·30·15분 */
   window.CC_EFF=0.85;
-  window.ccRvF=function(t,si){ try{ return ccLecHour(t,si)||1; }catch(e){ return 1; } };
+  window.ccRvF=function(t,si,v){ try{ return ccLecHour(t,si,v)||1; }catch(e){ return 1; } };
   const rvnOf=function(t,si,v,l){ if(false/*(2026-12-11) 1차 강의만 자동 규칙 없앰*/) return 0; return (window.CC_RS_RVN||{})[ccStyleR(t,si,v,l)]||0; };
   const pdCtx=function(t,v){ const pl=ccPlanOf(t), T=ccISO(ccToday()); let M=PDM[t+"|"+DEP];
     const key=JSON.stringify(v)+"|"+(pl.start||"")+"|"+T+"|"+Object.keys(pl.asg||{}).length+"|"+(localStorage.getItem("cc_nxrvend")||"")+"|"+(localStorage.getItem("cc_nxnorv")||"")+"|"+(ccIsDual()?1:0);
@@ -10416,8 +10418,8 @@ html #nxHofAdm .hr{display:grid;grid-template-columns:40px 1fr 110px 130px;gap:1
     return M; };
   const rvOn=function(t,iso,si,v,M){ let m=0;
     RVD.forEach(function(z){ const d=ccISO(ccAddDays(ccParse(iso),-z[0])); if(d<M.st) return;
-      if(d<M.T||(d===M.T&&M.by[d])){ (M.by[d]||[]).forEach(function(x){ if(!x.no&&(rvnOf(t,x.si,v,x.l)||(x.opt?3:0))>=z[2]&&!(x.end!=null&&x.end<z[3])) m+=z[1]*ccRvF(t,x.si); }); }
-      else if(rvnOf(t,si,v)>=z[2]) m+=z[1]*ccRvF(t,si)*ccPerDayS(t,d,si,v); });
+      if(d<M.T||(d===M.T&&M.by[d])){ (M.by[d]||[]).forEach(function(x){ if(!x.no&&(rvnOf(t,x.si,v,x.l)||(x.opt?3:0))>=z[2]&&!(x.end!=null&&x.end<z[3])) m+=z[1]*ccRvF(t,x.si,v); }); }
+      else if(rvnOf(t,si,v)>=z[2]) m+=z[1]*ccRvF(t,si,v)*ccPerDayS(t,d,si,v); });
     return m; };
   window.ccRvMinOn=function(t,iso,si,v){ v=v||window.__ccSimV||ccProfGet(); if(!v) return 0; return rvOn(t,iso,si,v,pdCtx(t,v)); };
   window.ccPerDayS=function(t,iso,si,v){ if(!v) return 0;   /* (2026-12-24 법무사) si 자리에 {si,l}을 주면 그 과목의 복습 횟수로 계산 */
@@ -10426,13 +10428,13 @@ html #nxHofAdm .hr{display:grid;grid-template-columns:40px 1fr 110px 130px;gap:1
     try{ const M=pdCtx(t,v), mk=iso+"|"+si+"|"+(l||""); if(M.n[mk]!=null) return M.n[mk]; M.n[mk]=0;
       const out=perDay0(t,iso,si,v,M); M.n[mk]=out; return out; }finally{ window.__bmL=pv; } };
   const perDay0=function(t,iso,si,v,M){ if(iso<M.st) return 0;   /* 공부 시작일 전에는 배정 없음 (2026-12-07) */
-    const r=ccStyleR(t,si,v), dur=ccLecHour(t,si)*(window.ccLecK?ccLecK(t,v):1);
+    const r=ccStyleR(t,si,v), dur=ccLecHour(t,si,v)*(window.ccLecK?ccLecK(t,v):1);
     const dual=(typeof ccIsDual==="function"&&ccIsDual()), ex1=dual?dualEx1():null, w=dual?ccDW(v):null;
     /* 동차: 1차 시험 전 2차는 정해진 단계까지만 */
        /* (2026-12-11) 1차 합격 후 2차 합격형: 1차를 다 들으면 1차 시험 전이라도 남은 시간에 2차 시작 */
     /* 한쪽이 들을 강의가 없으면 그 시간은 다른 쪽으로 (1차 시험 전) */
     let moveAll=false; if(dual&&ex1&&ccParse(iso)<=ex1&&DEP===0){ DEP++; try{ moveAll=idleAt(t==="1차"?"2차":"1차",iso,v); }finally{ DEP--; } }
-    if(w==="0"&&t==="2차") moveAll=false;   /* (2026-12-24 법무사) 1차합격후 2차합격: 1차 시험일까지는 1차 과목만 — 2차는 1차 시험 뒤에 이어서 */
+    if(w==="0"&&t==="2차") moveAll=false;   if(w==="2"&&t==="1차") moveAll=false;   /* (2026-12-24 법무사) 2차 최종합격: 1차 시험일까지 1차는 정해진 몫(1/3)으로 문제풀이 — 추천 계산과 일정 막대가 같은 값이 나오게 */   /* (2026-12-24 법무사) 1차합격후 2차합격: 1차 시험일까지는 1차 과목만 — 2차는 1차 시험 뒤에 이어서 */
     const shOf=function(x){ if(!dual) return 1; if(ex1&&x>ex1) return t==="2차"?1:0; if(moveAll) return 1;
       const w1=CC_DR[ccDR(v)]; return t==="2차"?1-w1:w1; };
     const D=ccParse(iso), mon=ccAddDays(D,-((D.getDay()+6)%7)); let C=0, Cp=0;

@@ -18,7 +18,7 @@ window.ccIga=function(w){ w=String(w||""); const ch=w.slice(-1), c=w.charCodeAt(
 @media(min-width:1300px) and (max-width:1599.98px){:root{zoom:1.12;--z:1.12}}
 html body #toast.toast{z-index:100000!important}</style>
 <meta charset="UTF-8">
-<meta name="cc-build" content="2026-12-24 즉문즉답반 신청 제목 · 순위 빈 안내 문구 삭제 · 첫 화면·상단 슬로건 빨강">
+<meta name="cc-build" content="2026-12-24 진단 첫 질문 — 1차(객관식 8과목) · 2차(주관식 7과목)">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -9862,7 +9862,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
   const trName=function(){ const t=user&&user.track; return t==="1+2차"?"동차(1+2차)":(t||"1차"); };
   const stepsOf=function(){
     const a=[{k:"tr",q:"당신이 준비하는 시험은?",hint:"",
-        o:[["1차","1차(객관식 5과목)",""],["2차","2차(주관식 4과목)",""],["동차(1+2차)","동차(1차+2차)",""]]},
+        o:[["1차","1차(객관식 8과목)",""],["2차","2차(주관식 7과목)",""],["동차(1+2차)","동차(1차+2차)",""]]},
       {k:"mode",q:"당신의 시험공부 형태는?",hint:"",o:[["전업","전업","공부에 전념"],["직장 병행","직장 병행","일과 공부를 함께"]]},
 ];
     if(ccTracks().indexOf("2차")>=0) a.push({k:"opt",q:"당신이 공부하는 2차 선택과목은?",hint:"",o:(CC_OPT["2차"]||[]).map(function(l){ return [l,l,""]; })});

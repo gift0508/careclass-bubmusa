@@ -18,7 +18,7 @@ window.ccIga=function(w){ w=String(w||""); const ch=w.slice(-1), c=w.charCodeAt(
 @media(min-width:1300px) and (max-width:1599.98px){:root{zoom:1.12;--z:1.12}}
 html body #toast.toast{z-index:100000!important}</style>
 <meta charset="UTF-8">
-<meta name="cc-build" content="2026-12-24 가상강의실 1:1 즉문즉답 · 답을 받은 대화는 밤 11시 강의실이 닫히면 지움">
+<meta name="cc-build" content="2026-12-24 1차 합격진단 추천 조합 · 100일 전 + 전 과목 예상점수가 나오면 합격 가능성 기준 조합으로 추천 이동">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -5314,8 +5314,10 @@ window.nmDiag0=function(L,W){
     p.tight=p.t.map(function(t,j){ const need=t-(S[j].score||0); return need>Math.max(5,(2.5*S[j].speed)*wks); }); });
   const okP=plans.filter(function(p){ return p.P>=NMD.GOAL; });
   const rec=(okP.length?okP.sort(function(a,b){ return a.eff-b.eff; })[0]:plans.slice().sort(function(a,b){ return b.P-a.P; })[0]).key;
-  plans.forEach(function(p){ p.rec=(p.key==="bal"); });   /* (2026-12-14) 1차 추천 = 균형안 (아직 고르지 않으면 [현재 진행]) */
-  return {laws:laws,S:S,has:has,days:days,weeks:wks,cur:cur,curP:curP,curDots:nmdDots(curP),plans:plans,rec:rec,
+  /* (2026-12-24 법무사) 추천은 균형안에서 출발 → 시험일 100일 전 + 모든 과목 「시험일 예상 점수」(주별 기록 3주 이상)가 나오면 합격 가능성 기준 조합(rec)으로 옮김 · 학생이 고른 「현재 진행」은 그대로 */
+  const ready=days<=100&&S.length>0&&S.every(function(x){ return x.score!=null&&x.weeks>=3; });
+  plans.forEach(function(p){ p.rec=(p.key===(ready?rec:"bal")); });
+  return {recMoved:ready&&rec!=="bal",laws:laws,S:S,has:has,days:days,weeks:wks,cur:cur,curP:curP,curDots:nmdDots(curP),plans:plans,rec:rec,
     alerts:S.filter(function(x){ return x.alert; }).map(function(x){ return {subj:x.subj,t:x.alert.t,k:x.alert.k}; }),
     trend:S.some(function(x){ return x.weeks>=3; }), prev:(function(){ const hd=L.hd||{}, wk=nmdWeek(), ks=Object.keys(hd).filter(function(k){ return k<wk; }).sort(); return ks.length?hd[ks[ks.length-1]]:null; })()};
 };
@@ -5428,7 +5430,7 @@ window.nmDiagOpen=async function(){
   const head=function(p){ return '<th class="'+(p.rec?'rec':'')+'">'+p.name+(p.rec?'<span class="nmdtag">추천</span>':'')+'<br>'+(isMine(p)?'<span class="nmdmine">현재 진행</span>':(nmGoalView()?'':'<button class="nmdsel3" onclick="nmGoalSet(1,\''+p.key+'\')">선택</button>'))+'</th>'; };
   const cg1='<colgroup><col style="width:25%">'+D.plans.map(function(){ return '<col>'; }).join('')+'</colgroup>';
   const cg2='<colgroup><col style="width:15%"><col style="width:10%">'+D.plans.map(function(){ return '<col>'; }).join('')+'</colgroup>';
-  let PLN='<div class="nmdh"><span class="nmdno">1</span>합격조합</div>'+
+  let PLN='<div class="nmdh"><span class="nmdno">1</span>합격조합</div>'+(D.recMoved?'<div style="font-size:15px;font-weight:700;color:rgb(0,70,210);margin:2px 0 6px">점수가 충분히 쌓여 합격 가능성이 더 높은 조합으로 추천이 바뀌었습니다</div>':'')+
     '<table class="nmdtb">'+cg1+'<tr><th>과목</th>'+D.plans.map(head).join('')+'</tr>'+
     D.laws.map(function(l,i){ return '<tr><td class="sj">'+nmdEsc(l)+'</td>'+D.plans.map(function(p){ const sk=p.key==="strong"&&!nmGoalView();
       return '<td class="'+(p.rec?'rec':'')+(sk?' pick':'')+'"'+(sk?' onclick="nmStrongPick(\''+nmdEsc(l)+'\')"':'')+'>'+p.t[i]+'점</td>'; }).join('')+'</tr>'; }).join('')+

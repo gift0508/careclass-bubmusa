@@ -18,7 +18,7 @@ window.ccIga=function(w){ w=String(w||""); const ch=w.slice(-1), c=w.charCodeAt(
 @media(min-width:1300px) and (max-width:1599.98px){:root{zoom:1.12;--z:1.12}}
 html body #toast.toast{z-index:100000!important}</style>
 <meta charset="UTF-8">
-<meta name="cc-build" content="2026-12-24 특강 메뉴 2차에도 열기(빈 곳) · 2차 정규단계 핵심이론·문제풀이·파이널특강 · 2차 민법 진도(96 · 14 · 5)">
+<meta name="cc-build" content="2026-12-24 「복습횟수를 재조정하세요」 · 특강 메뉴 2차에도 열기(빈 곳) · 2차 정규단계 핵심이론·문제풀이·파이널특강">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -10042,7 +10042,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
     if(cf){ /* 시험공부 스타일 재확인 화면 (2026-11-23): '+BL+'까지 / 시험일 안 / 시험일 넘김 */
       const gap=fin?Math.round((ex-fin)/864e5):-1;
       const vd=(fin&&fin<ex)?'<div class="verd ok">✅ <b>일정 마감 예정일: '+String(fin.getFullYear()).slice(2)+'.'+(fin.getMonth()+1)+'.'+fin.getDate()+'.</b> &nbsp; ✅ <b>시험일까지 '+gap+'일 남을 예정</b></div>'
-        :'<div class="verd no">❌ <b>시험일 안에 학습을 완료하지 못합니다. 시험공부 스타일을 재조정하세요.</b></div>';
+        :'<div class="verd no">❌ <b>시험일 안에 학습을 완료하지 못합니다. 복습횟수를 재조정하세요.</b></div>';
       return '<div class="plan cf">'+(ccIsDual()?'<h4>'+t+'</h4>':'')+'<div class="gantt"><div class="dl ex" style="left:100%"><em>시험일 ('+ccMDd(ex)+')</em></div>'+rows+'<div class="ax"><div></div><div class="tk">'+tk.join("")+'</div></div></div>'+vd+'</div>'; }
     let xt=''; if(t==="1차"){ const ai=ccAutoSI("1차"); let n=0; if(ai>=0) (CC_LAWS["1차"]||[]).forEach(function(l){ n+=(ccCat("1차",l)[ai]||0); }); if(n) xt='<div class="plh" style="margin:10px 0 0">📎 <b>특강</b>은 시험일까지 남은 기간에 선택적으로 수강하시면 됩니다</div>'; }
     return '<div class="plan">'+(ccIsDual()?'<h4>'+t+'</h4>':'')+   /* (2026-12-10) 「🎯 합격 설계」 제목 없앰 — 동차만 1차 · 2차 구분 */

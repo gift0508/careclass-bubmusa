@@ -18,7 +18,7 @@ window.ccIga=function(w){ w=String(w||""); const ch=w.slice(-1), c=w.charCodeAt(
 @media(min-width:1300px) and (max-width:1599.98px){:root{zoom:1.12;--z:1.12}}
 html body #toast.toast{z-index:100000!important}</style>
 <meta charset="UTF-8">
-<meta name="cc-build" content="2026-12-25 노무사 흔적 걷어내기 1단계">
+<meta name="cc-build" content="2026-12-30 노무사 흔적 완전 정리 · 2차 합격진단 법무사 기준">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -762,7 +762,7 @@ window.ccG2=function(p){ p=+p||0; const C=window.CC_G2_CUT; return p>=60?"답안
 window.ccStu=function(){ try{ return !(window.adminAuthed||window.ccViewUid||window.ccPreview); }catch(e){ return true; } };
 </script>
 <style>.grh{margin:0 0 10px;padding:10px 12px;border-radius:10px;border:2px solid;line-height:1.6}.grh b{font-size:16px}.grh small{display:block;margin-top:2px}.grh.gr-g{border-color:rgb(0,140,40)}.grh.gr-y{border-color:rgb(0,70,210)}.grh.gr-o{border-color:#e0a000}.grh.gr-r{border-color:rgb(210,0,0)}</style>
-<style>.qnadl{margin-top:6px;padding:5px 12px;border:1px solid #C9A227;border-radius:8px;background:#fffbea;color:#0D1F3C;font-weight:800;cursor:pointer}</style>
+
 <style>details.qfold>summary{list-style:none;cursor:pointer;position:relative;padding-right:28px}details.qfold>summary::-webkit-details-marker{display:none}details.qfold>summary::after{content:'';position:absolute;right:4px;top:2px;font-size:13px;color:#8a6a12}details.qfold[open]>summary::after{content:''}details.qfold>summary .qsum{margin-top:4px}details.qfold[open]>summary .qsum{display:none}</style>
 <style>.tkfold>summary.tkh{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}.tkfold>summary.tkh::-webkit-details-marker{display:none}.tkfold>summary.tkh:before{content:"";font-size:.9em}.tkfold[open]>summary.tkh:before{content:""}.tkfold>summary.tkh small{font-weight:600;opacity:.8}</style><style>#nmRvBody h3:has(.recclose){display:flex;align-items:center;gap:8px;flex-wrap:wrap}#nmRvBody h3 .recclose{margin-left:10px;font-size:14px;font-weight:800;padding:5px 16px;border-radius:9px;flex:0 0 auto;background:#C9A227!important;border:1px solid #C9A227!important;color:#0D1F3C!important;cursor:pointer}</style><style>/* (2026-12-10) 없앤 기능(오답집·전체문제수록집 받기·과목 열기 이용권·안내 문구)의 관리자 설정 줄 숨김 — 이용권 사용처는 정밀 실력진단만 */
 #ccWBPanel .wbrow:has(#wbCost),#ccWBPanel .wbrow:has(#wbNote){display:none!important}</style><style id="ccKeepAll">/* (2026-12-15) 화면 점검: 한글 낱말 중간 줄바꿈 막기 · 너무 긴 낱말만 칸 안에서 나눔 */html body{word-break:keep-all;overflow-wrap:break-word}
@@ -1134,8 +1134,8 @@ function pickTeukgang(){
   document.getElementById("engChooser").classList.add("open");
 }
 function teukPick(nm){ if(window.toast)toast(nm+" — 강의선택의 특강 칸에서 골라 담으세요"); }
-function pickSelType(){ openChooser("sel","과목별실전문제풀이 · 객관식","1차 5과목 · 문항은 컨펌 후 실기출로 등록됩니다", SEL_CATS); }
-function pickCaseType(){ openChooser("case","사례형 진도별 학습엔진","2차 4과목 · 문항은 컨펌 후 실기출로 등록됩니다", CASE_CATS); }
+function pickSelType(){ openChooser("sel","과목별실전문제풀이 · 객관식","1차 8과목 · 문항은 컨펌 후 실기출로 등록됩니다", SEL_CATS); }
+function pickCaseType(){ openChooser("case","사례형 진도별 학습엔진","2차 7과목 · 문항은 컨펌 후 실기출로 등록됩니다", CASE_CATS); }
 function openChooser(k, kicker, title, cats){
   var single=isSingle();
   document.getElementById("ecKicker").textContent=kicker;
@@ -1406,7 +1406,7 @@ function ccRestoreState(){
         Object.keys(st.tracks).forEach(function(t){ const tr=st.tracks[t]||{}; st.tracks[t]={}; if(tr.plan&&tr.plan.per) st.tracks[t].plan={per:tr.plan.per}; });
         st.nmv=NM_STATE_VER; localStorage.setItem("cc_state",JSON.stringify(st)); try{ ccLastState=""; }catch(e){}
       } else if(st.nmv!==NM_STATE_VER){ st.nmv=NM_STATE_VER; localStorage.setItem("cc_state",JSON.stringify(st)); }
-      if(st.nmsp!==NM_SP_VER){ try{ if(!(st.nmsp>=1)) nmMigrateSP(st); if(!(st.nmsp>=2)) nmMigrateSP2(st); }catch(e){ console.warn("[단계 옮김]",e); } st.nmsp=NM_SP_VER; localStorage.setItem("cc_state",JSON.stringify(st)); try{ ccLastState=""; }catch(e){} }
+      if(st.nmsp!==NM_SP_VER){ st.nmsp=NM_SP_VER; localStorage.setItem("cc_state",JSON.stringify(st)); try{ ccLastState=""; }catch(e){} }
     }catch(e){}
   try{
     const st=ccStateObj(), t=st.tracks[TRACK];
@@ -2504,7 +2504,7 @@ function ccSwitchTrack(t){
   toast(t+" 전체학습계획으로 바꿨습니다"+(wait.length?" — 진단 대기 "+wait.length+"과목":""));
 }
 /* (2026-12-17 겹 정리) 수강신청 창 — 예전에 4겹으로 덧씌우던 일을 차례로:
-   처음 로그인(init)은 창 없이 패스제 적용 → 언제나 「edit」 창으로 그림 → 다듬기 ①(시작 단계 · 2차 선택과목) → 다듬기 ②(단계 고르기) */
+   처음 로그인(init)은 창 없이 패스제 적용 → 언제나 「edit」 창으로 그림 → 다듬기 ①(시작 단계) → 다듬기 ②(단계 고르기) */
 function ccPathModal(ctx){
   if(window.ccPathInitSkip&&ccPathInitSkip(ctx)) return;
   let r=ccPathModal0("edit");
@@ -3058,7 +3058,7 @@ window.ccPlanFocus=function(t,l,si){
     Object.keys(pl.asg).forEach(function(k){ if(pl.asg[k]===T) delete pl.asg[k]; }); pl.sync=ccISO(ccAddDays(ccToday(),-1));
     /* 옮긴 단계의 다음 강의를 오늘 배정 맨 앞에 — 모든 과목 병행이면 다른 과목 강의와 번갈아 배정되어
        옮긴 강의가 오늘 목록에 안 보이고 다음 날에야 올라오던 문제 (2026-10-21) */
-    const mine=function(o){ if(o.si!==si) return false; if(o.l===l) return true; const to=ccSharedTo(t,l,si,o.src,o.i); return !!to&&o.key.indexOf(to+"|")===0; };   /* 노동법Ⅰ·Ⅱ 공동 강의 포함 */
+    const mine=function(o){ if(o.si!==si) return false; if(o.l===l) return true; const to=ccSharedTo(t,l,si,o.src,o.i); return !!to&&o.key.indexOf(to+"|")===0; };   /* 공동 강의 포함 */
     const nx=ccFlat(t,pl).find(function(o){ return mine(o)&&!pl.asg[o.key]&&ccAvail(t,o); });
     if(nx) pl.asg[nx.key]=T;
   }
@@ -3760,7 +3760,7 @@ async function ccPubSet(t,l,si,v){
   ccPubDraw();
   toast(t+" "+l+" · "+CC_STAGES[t][si]+" — 공개 "+v+" / "+n+"강");
 }
-/* 강의 수 (해마다 바뀜) — 관리자가 「총 n강」을 눌러 몇 강인지 적음 · cc_settings.key = "catalog" = {"1차|노동법Ⅰ|1": 50, …} (2026-11-20) */
+/* 강의 수 (해마다 바뀜) — 관리자가 「총 n강」을 눌러 몇 강인지 적음 · cc_settings.key = "catalog" = {"1차|민법|1": 113, …} (2026-11-20) */
 /* 과목 순서 칸 — ccPubDraw 끝에서 부름 (2026-12-17 겹 정리) */
 window.ccCatEdit=async function(t,l,si){
   const n=ccCatNew(t,l)[si]||0, o=ccCatOld(t,l)[si]||0;
@@ -3865,7 +3865,7 @@ function applyTrackChrome(track){
   S("fbSub", two?`파이널은 28칸 안에 배치되지 않습니다. 핵심·문풀·파이널·특강를 통과하면 <b>전범위를 압축하는 파이널</b>이 열리고, 원하는 시점에 <b>스스로 선택</b>해 들어갑니다. 실전 채점·모의와 연결되는 지점입니다.`:`특강은 합격경로상에 없는 별도의 과정입니다. 시험 직전 자신의 약점을 없애는 과정입니다.`);
   S("s3lede", two?`✅ 이번 주에 들어야 할 강의들를 클릭하여 학습하세요`:`✅ 이번 주에 들어야 할 강의들를 클릭하여 학습하세요`);
   T("accumSub", two?"개강 이후 누적 — 사례형 답안 집계":"개강 이후 누적 — 객관식 문항 집계");
-  T("accumTotLabel", two?"4과목 합계":"5과목 합계");
+  T("accumTotLabel", two?"7과목 합계":"8과목 합계");
   S("pairlabel", two?`일일 과업을 실행하는 학습엔진`:`일일 과업을 실행하는 학습엔진`);
   S("pairrow", two
    ? `<a class="realbtn" href="#" onclick="openEngine('mission');return false">✅ 이번 주에 들어야 할 강의들에서 공부 시작 →</a> <a class="realbtn" href="#" onclick="ccOpenQB();return false">📝 과목별실전문제풀이 <small>· 주관식 · 진도별 · 검색</small></a>`
@@ -3961,12 +3961,12 @@ function addMsg(role,text){
   b.appendChild(d); b.scrollTop=b.scrollHeight;
   return d;
 }
-/* (2026-12-25) 노무사에서 따라온 옛 AI 질의(외부 AI 직접 호출) 제거 — 질문함(cc_qna)이 같은 이름 askAI로 덮어씀 */
+/* (2026-12-25) 옛 AI 질의(외부 AI 직접 호출) 제거 — 질문함(cc_qna)이 같은 이름 askAI로 덮어씀 */
 async function askAI(){}
 </script>
 <script>
 /* ═══ 바로합격반 법무사판 시험 설정 (공통 코드 위에 덮어씀) ═══
-   과목 · 단계 · 강의 수(시대에듀 학습커리큘럼: 26년 대비 / 27년 대비) · 2차 선택과목 · 1강 넘버링 · 진단 없음 */
+   과목 · 단계 · 강의 수(시대에듀 학습커리큘럼: 26년 대비 / 27년 대비) · 1강 넘버링 */
 window.CC_EXAM="법무사";
 window.CC_NUMBERING="강"; window.BM_JINDO=true;
 window.CC_CAT_NOTE="강의 수는 시대에듀 학습커리큘럼 기준입니다 (26년 대비 · 27년 대비)";
@@ -3976,8 +3976,7 @@ window.CC_PROF={"1차":{},"2차":{}};   /* (2026-12-24 법무사) 강사명은 �
 window.CC_PROF_N={"1차":{},"2차":{}};
 window.ccProf=function(t,subj,src){ const N=(window.CC_PROF_N||{})[t]||{}; if(src==="n"&&N[subj]) return N[subj]; return ((window.CC_PROF||{})[t]||{})[subj]||""; };
 var NM_BASE2=["민법","민사소송법","부동산등기법","형법","형사소송법","민사사건 관련 서류의 작성","등기신청서류의 작성"];   /* (2026-12-24 법무사) 2차 — 배점 높은 순 */
-window.CC_OPT={"2차":[]};   /* 법무사 2차는 선택과목 없음 */
-window.CC_ADMIN_LAWS2=NM_BASE2.concat(window.CC_OPT["2차"]);  /* 관제실: 2차 선택과목 둘 다 열로 */
+window.CC_ADMIN_LAWS2=NM_BASE2.slice(); /* (2026-12-30) 법무사 2차는 선택과목 없음 — 노무사 선택과목(CC_OPT) 코드 모두 걷어냄 */
 /* 단계 — 시대에듀 학습커리큘럼 순서 · 1차: 입문 → 기본 → 문제풀이 → 테마특강 → 핵지총특강(2026-10-22 추가) → 기출 (1차에는 파이널특강 없음 · 2026-10-20 확인)
    · 1차 「특강」: 전체학습계획 단계에 들어가지 않는 특강(27년 대비 신규강의 모의고사특강 · 26년 대비 기존강의 특강)을 한데 묶은 자율선택 칸 (2026-10-21)
    · 2차: 핵심 → 답안작성특강 → 문제풀이 → 테마 — 답안작성특강은 답안을 쓰기 전에 듣도록 핵심이론 바로 뒤 (2026-10-21) */
@@ -3995,13 +3994,12 @@ CC_CATALOG={
 };   /* (2026-12-24 법무사) 진도 수(수강단위)는 CC_CATALOG_OLD에 — 27년판 완결이면 27년판, 진행 중이면 26년판 */
 /* 2차 막판정리특강은 맨 끝(테마특강 칸 뒤쪽)에 그대로 */
 window.CC_GROUPS={};
-/* 작년 강의 = 26년 대비 (25~26년 · 시대에듀 학습커리큘럼 표) · 2차 노동법 답안작성특강은 강의자료 [001강]·[002강] 기준 2강 (2026-11-16) */
+/* 작년 강의 = 26년 대비 (25~26년 · 시대에듀 학습커리큘럼 표) */
 window.CC_CATALOG_OLD={
   "1차":{"민법":[0,113,12,10,0,0,0],"민사집행법":[0,46,21,10,0,0,0],"상법":[0,73,8,5,0,0,0],"부동산등기법":[0,51,24,10,0,0,0],"헌법":[2,55,29,11,0,0,0],"공탁법":[0,74,12,17,0,0,0],"상업등기법·비송사건절차법":[0,41,21,10,0,0,0],"가족관계등록법":[0,26,13,9,0,0,0]},
   "2차":{"민법":[96,14,5,0,0],"민사소송법":[75,10,2,0,0],"부동산등기법":[45,20,7,0,0],"형법":[63,16,8,0,0],"형사소송법":[57,20,12,0,0],"민사사건 관련 서류의 작성":[45,45,5,0,0],"등기신청서류의 작성":[22,29,7,0,0]}
 };   /* (2026-12-24 법무사) 민법 1차: 기본이론 113강 · 문제풀이 12강 · 핵심특강 10강 · 헌법 1차: 입문특강 2강 · 기본이론 55강 · 문제풀이 29강 · 핵심특강 11강 · 민사집행법 1차: 기본이론 46강 · 문제풀이 21강 · 핵심특강 10강(26년판) (진도 범위 = 목차) */
-/* 노동법1·2가 함께 듣는 강의(26년 대비 입문특강 5강 · 「특강」 칸의 26년 대비 특강 11강): 두 과목에 똑같이 보이고 한 번만 배정
-   from:{단계:시작 번호} = 그 단계에서는 이 번호(0부터)부터만 공동 — 「특강」 칸 앞의 모의고사특강 4강은 과목별 */
+/* 두 과목이 함께 듣는 공동 강의(CC_SHARED) — 법무사는 없음 (from:{단계:시작 번호} = 그 단계에서는 이 번호부터만 공동) */
 window.CC_SHARED_OLD={};
 window.CC_SHARED={};
 window.CC_SRC_LABEL={o:"26년 대비 기존강의",oy:"",n:"27년 대비 신규강의",ny:""};   /* 강의 과정 이름 (작년/신규 대신) */
@@ -4016,67 +4014,8 @@ window.CC_PUB_DEFAULT=(function(){
 /* 단계 개편(2026-10-20) 전에 저장된 계획 · 수강신청은 단계 번호가 달라 처음부터로 되돌림 */
 window.NM_STATE_VER=3;
 /* 옛 저장 형식 옮기기 — ccRestoreState 맨 앞에서 (2026-12-17 겹 정리) */
-/* 2026-10-21 단계 개편 — 저장된 계획을 새 칸으로 옮김 (들은 기록 · 고른 강의 · 수강신청 유지)
-   1차: 테마특강 칸 뒤쪽의 모의고사특강(27년 대비 신규강의) · 특강(26년 대비 기존강의) → 새 「특강」 칸(5)
-   2차: [핵심, 문풀, 테마, 답안(막판정리+답안작성)] → [핵심, 답안작성, 문풀, 테마(+막판정리)] */
+/* (2026-12-30) 노무사 옛 저장 형식 옮기기(nmMigrateSP · nmMigrateSP2) 제거 — 법무사에는 옛 형식이 없음 */
 window.NM_SP_VER=2;
-function nmMigrateSP(st){
-  const T={"1차":{teO:{"노동법Ⅰ":8,"노동법Ⅱ":8,"민법":7,"사회보험법":6,"경영학개론":8},teN:{"노동법Ⅰ":7,"노동법Ⅱ":3,"민법":5,"사회보험법":19,"경영학개론":4},mock:4},
-           "2차":{mak:{"노동법":5,"행정쟁송법":5},teN:{"노동법":3,"행정쟁송법":5}}};
-  const SI2=[0,2,3,1];   /* 2차 옛 단계 번호 → 새 단계 번호 */
-  const lec=function(t,l,si,i,src){
-    if(t==="1차"){
-      if(si!==3) return null; const a=T["1차"];
-      if(src==="o"&&i>=(a.teO[l]||0)) return [5,a.mock+(i-(a.teO[l]||0)),"n"];
-      if(src==="n"&&i>=(a.teN[l]||0)) return [5,i-(a.teN[l]||0),"n"];
-      return null;
-    }
-    if(si===3){ const mk=(src==="n")?(T["2차"].mak[l]||0):0; if(i<mk) return [3,(T["2차"].teN[l]||0)+i,"n"]; return [1,i-mk,src]; }
-    return [SI2[si],i,src];
-  };
-  const rk=function(t,key){ const a=String(key).split("|"); if(a.length!==4) return key; const m=lec(t,a[0],+a[1],+a[2],a[3]); return m?(a[0]+"|"+m[0]+"|"+m[1]+"|"+m[2]):key; };
-  const sMap=function(t,v){ return (t==="2차"&&typeof v==="number"&&v>=0&&v<4)?SI2[v]:v; };
-  ["1차","2차"].forEach(function(t){
-    const tr=st.tracks&&st.tracks[t]; if(!tr) return;
-    const pl=tr.plan||{};
-    if(pl.asg){ const A={}; Object.keys(pl.asg).forEach(function(k){ A[rk(t,k)]=pl.asg[k]; }); pl.asg=A; }
-    if(pl.rv){ const V={}; Object.keys(pl.rv).forEach(function(k){ const p=k.indexOf("|"); V[k.slice(0,p+1)+rk(t,k.slice(p+1))]=pl.rv[k]; }); pl.rv=V; }
-    const pick=pl.pick||{}, src=pl.src||{}, np={}, ns={};
-    if(t==="1차"){
-      Object.keys(pick).forEach(function(k){ const a=k.split("|"); if(a[1]!=="3"){ np[k]=pick[k]; return; }
-        const sr=src[k]==="n"?"n":"o", cut=(sr==="n"?T["1차"].teN:T["1차"].teO)[a[0]]||0; np[k]=String(pick[k]).slice(0,cut); });
-      Object.keys(src).forEach(function(k){ ns[k]=src[k]; });
-      /* 새 「특강」 칸: 이미 배정된(들은) 강의만 담아 둠 — 나머지는 자율선택 */
-      Object.keys(pl.asg||{}).forEach(function(k){ const a=k.split("|"); if(a[1]!=="5") return;
-        const subj=[a[0]].concat(a[0]==="노동법Ⅰ"&&+a[2]>=4?["노동법Ⅱ"]:[]);
-        subj.forEach(function(l){ const n=(CC_CATALOG["1차"][l]||[])[6]||0, cur=(np[l+"|5"]||"0".repeat(n)).split(""); if(+a[2]<n) cur[+a[2]]="1"; np[l+"|5"]=cur.join(""); }); });
-    } else {
-      Object.keys(pick).forEach(function(k){ const a=k.split("|"), si=+a[1]; if(si>=0&&si<=2) np[a[0]+"|"+SI2[si]]=pick[k]; });
-      Object.keys(src).forEach(function(k){ const a=k.split("|"), si=+a[1]; if(si>=0&&si<4) ns[a[0]+"|"+SI2[si]]=src[k]; });
-      Object.keys(pick).forEach(function(k){ const a=k.split("|"); if(a[1]!=="3") return; const l=a[0], s3=String(pick[k]), sr=src[k]==="n"?"n":"o", mk=(sr==="n")?(T["2차"].mak[l]||0):0;
-        np[l+"|1"]=s3.slice(mk);
-        if(mk){ const sr2=ns[l+"|3"]==="n"?"n":"o"; if(sr2==="n"){ const te=np[l+"|3"]; np[l+"|3"]=(te!=null&&te.length===(T["2차"].teN[l]||0)?te:"1".repeat(T["2차"].teN[l]||0))+s3.slice(0,mk); } } });
-      ["base","focus"].forEach(function(f){ if(pl[f]) Object.keys(pl[f]).forEach(function(l){ pl[f][l]=sMap(t,pl[f][l]); }); });
-      ["sm","cm"].forEach(function(f){ if(tr[f]) Object.keys(tr[f]).forEach(function(l){ tr[f][l]=sMap(t,tr[f][l]); }); });
-      if(tr.path) Object.keys(tr.path).forEach(function(l){ const m=/^s(\d+)$/.exec(tr.path[l]||""); if(m){ const v=sMap(t,+m[1]); tr.path[l]=v>0?("s"+v):"start"; } });
-    }
-    pl.pick=np; pl.src=ns; tr.plan=pl;
-  });
-}
-/* 2026-10-22 1차에 「핵지총특강」(핵심지문 총정리) 단계를 테마특강 바로 뒤에 추가 — 저장된 계획의 1차 단계 번호 4(기출특강)·5(특강) → 5·6 */
-function nmMigrateSP2(st){
-  const sh=function(si){ return si>=4?si+1:si; };
-  const tr=st.tracks&&st.tracks["1차"]; if(!tr) return;
-  const pl=tr.plan||{};
-  const rk=function(key){ const a=String(key).split("|"); if(a.length<2) return key; a[1]=String(sh(+a[1])); return a.join("|"); };
-  if(pl.asg){ const A={}; Object.keys(pl.asg).forEach(function(k){ A[rk(k)]=pl.asg[k]; }); pl.asg=A; }
-  if(pl.rv){ const V={}; Object.keys(pl.rv).forEach(function(k){ const p=k.indexOf("|"); V[k.slice(0,p+1)+rk(k.slice(p+1))]=pl.rv[k]; }); pl.rv=V; }
-  ["pick","src"].forEach(function(f){ if(pl[f]){ const N={}; Object.keys(pl[f]).forEach(function(k){ N[rk(k)]=pl[f][k]; }); pl[f]=N; } });
-  ["base","focus"].forEach(function(f){ if(pl[f]) Object.keys(pl[f]).forEach(function(l){ if(typeof pl[f][l]==="number") pl[f][l]=sh(pl[f][l]); }); });
-  ["sm","cm"].forEach(function(f){ if(tr[f]) Object.keys(tr[f]).forEach(function(l){ if(typeof tr[f][l]==="number") tr[f][l]=sh(tr[f][l]); }); });
-  if(tr.path) Object.keys(tr.path).forEach(function(l){ const m=/^s(\d+)$/.exec(tr.path[l]||""); if(m) tr.path[l]="s"+sh(+m[1]); });
-  tr.plan=pl;
-}
 /* ── 시험 제도 (2026-10-22) — 학습전략 조언 · 조언 큐 · 위치 진단의 기준 ──
    1차: 객관식 5지선택형 · 4과목 × 50문항(1문항 2점) = 400점 · 1교시 제1·2과목 100분 · 2교시 제3·4과목 100분 · 과목마다 40점 미만 과락
         상대평가 · 최근 합격선 평균 65점(2026) · 우리 목표 272점(평균 68점) */
@@ -4098,27 +4037,9 @@ window.nmPass1=function(rates){
   const emoji=fail.length?"🔴":(avg>=65?"🟢":(avg>=60?"🟠":"🔴"));
   return {avg:avg,avgTxt:String(r1(avg)),gap:gap,gapTxt:String(gap),fail:fail,edge:edge,low:low,band:band,emoji:emoji,missing:(rates||[]).length-k.length};
 };
-/* 총점 300점 조합 (2026-10-22 사장님 전략): 5과목 총점 300점(평균 60) + 과목마다 40점 이상
-   · 가장 약한 과목도 50점(과락 위험 40점대를 올라서는 선)을 기준, 모자란 점수는 강한 과목부터 90점까지 채워 총점 300점을 만듦
-   · 지금 점수보다 낮춰 잡지 않음 · 목표는 2.5점(1문항) 단위 · 기록 없는 과목은 40점 목표로 둠 */
-window.nmPlan300=function(rates){
-  const n=(rates||[]).length; if(!n) return null;
-  const up=function(v){ return Math.ceil(v/2.5-1e-9)*2.5; };
-  const T=rates.map(function(v){ return Math.max(50,v==null?50:up(v)); });
-  let sum=T.reduce(function(a,b){ return a+b; },0), need=300-sum;
-  const ord=rates.map(function(v,i){ return i; }).filter(function(i){ return rates[i]!=null; }).sort(function(a,b){ return rates[b]-rates[a]; });
-  [90,100].forEach(function(cap){ ord.forEach(function(i){ if(need<=0) return; const add=Math.min(need,Math.max(0,cap-T[i])); T[i]+=add; need-=add; }); });
-  sum=T.reduce(function(a,b){ return a+b; },0);
-  return {t:T, q:T.map(function(v){ return Math.ceil(v/2.5-1e-9); }), sum:sum, gain:T.map(function(v,i){ return rates[i]==null?null:Math.max(0,v-rates[i]); })};
-};
-window.nmPlanTxt=function(rates,L){ const P=nmPlan300(rates); if(!P) return "";
-  return L.map(function(l,i){ return l+" "+P.t[i]+"점"+(rates[i]==null?"":" ← 지금 "+rates[i]+"점"); }).join(" · ")+" = 총점 "+P.sum+"점"; };
-/* 관제실 취약 과목(1차): 과락선 근처(50점 미만) · 평균 68점 미달이면 68점 미만 과목도 — 낮은 순 */
+/* (2026-12-30) 노무사 「총점 300점 조합」(nmPlan300) 제거 — 1차 조합은 1차 합격 진단(400점 · 목표 272점)에서 계산 */ /* 관제실 취약 과목(1차): 과락선 근처(50점 미만) · 평균 68점 미달이면 68점 미만 과목도 — 낮은 순 */
 /* 1차 약한 과목 기준 — ccCockpitRows 안으로 옮김 (2026-12-17 겹 정리) */
-/* 2차 선택과목: 수강생이 수강신청에서 고름 (cc_state.opt2) */
-function nmOpt2(){ if(!(CC_OPT["2차"]||[]).length) return null; try{ const st=JSON.parse(localStorage.getItem("cc_state")||"{}")||{}; if(CC_OPT["2차"].indexOf(st.opt2)>=0) return st.opt2; }catch(e){} return CC_OPT["2차"][0]; }
-function nmSetLaws(){ CC_LAWS={"1차":["민법","민사집행법","상법","부동산등기법","헌법","공탁법","상업등기법·비송사건절차법","가족관계등록법"],"2차":NM_BASE2.concat(CC_OPT["2차"])};
-  if(window.ccOrdOf){ CC_LAWS["1차"]=ccOrdOf("1차"); CC_LAWS["2차"]=ccOrdOf("2차").concat(CC_OPT["2차"]||[]); }   /* (2026-12-17 겹 정리로 이 안에) 관리자가 정한 과목 순서 */
+function nmSetLaws(){ CC_LAWS={"1차":["민법","민사집행법","상법","부동산등기법","헌법","공탁법","상업등기법·비송사건절차법","가족관계등록법"],"2차":NM_BASE2.slice()}; if(window.ccOrdOf){ CC_LAWS["1차"]=ccOrdOf("1차"); CC_LAWS["2차"]=ccOrdOf("2차"); }   /* (2026-12-17 겹 정리로 이 안에) 관리자가 정한 과목 순서 */
   window.CC_LAWS=CC_LAWS; }
 nmSetLaws();
 /* 시험일: 공고일이 있으면 그 날짜(2027 1차 8/28 · 2차 10/29~30), 없으면 1차 8월 마지막 토요일 · 2차 10월 마지막 금요일 */
@@ -4172,10 +4093,10 @@ window.ccBufLbl=function(b){ return b===1?"시험 전날":(b===3?"시험 3일 �
     return laws.map(function(){ return stages.map(function(){ return {p:"",s:"todo"}; }); });
   };
 })();
-/* 수강신청 창: 2차 선택과목 고르기 (진단 버튼은 아래에서 단계 고르기로 바뀜) */
+/* 수강신청 창 (진단 버튼은 아래에서 단계 고르기로 바뀜) */
 (function(){
   const st=document.createElement("style");
-  st.textContent='#pathBody .prow .pl{flex:0 0 36%;word-break:keep-all;white-space:normal}#pathBody select.nmstart{flex:1;min-width:0}#pathBody .pbtn[data-v="diag"],#pathBody .pall button:last-child{display:none!important}.nmopt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 4px;font-size:.88rem}.nmopt select{font:inherit;padding:5px 8px;border-radius:8px}';
+  st.textContent='#pathBody .prow .pl{flex:0 0 36%;word-break:keep-all;white-space:normal}#pathBody select.nmstart{flex:1;min-width:0}#pathBody .pbtn[data-v="diag"],#pathBody .pall button:last-child{display:none!important}';
   document.head.appendChild(st);
   /* 수강신청 창 다듬기 ① — ccPathModal에서 차례로 부름 (2026-12-17 겹 정리) */
   window.ccPathPostA=function(ctx,r){
@@ -4185,42 +4106,10 @@ window.ccBufLbl=function(b){ return b===1?"시험 전날":(b===3?"시험 3일 �
       const body=document.getElementById("pathBody"); if(!body) return r;
       const subs=body.querySelectorAll(".upsub"); if(subs[1]) subs[1].style.display="none";
       const btn=body.querySelector(".pbtns .gbtn"); if(btn) btn.textContent="이대로 정하기";
-      if(ccTracks().indexOf("2차")>=0){
-        const secs=[].slice.call(body.querySelectorAll(".psec")), sec=secs.find(function(s){ return /^2차/.test((s.querySelector(".psech")||{}).textContent||""); });
-        if(sec&&(CC_OPT["2차"]||[]).length){ const cur=nmOpt2Chosen(); const d=document.createElement("div"); d.className="nmopt"; d.id="nmOpt2Box";
-          d.innerHTML='<b>2차 선택과목 <span style="color:#c0392b">(필수)</span></b> '+CC_OPT["2차"].map(function(o){ return '<label style="display:inline-flex;flex-direction:row;align-items:center;gap:5px;margin:0 14px 0 0;cursor:pointer;font-size:14px;font-weight:600;color:inherit"><input type="radio" style="margin:0;width:auto" name="nmOpt2r" value="'+o+'"'+(o===cur?' checked':'')+'> '+o+'</label>'; }).join("")+
-            '<small>시험 볼 선택과목을 고르세요 — 다른 한 과목은 자동으로 「선택 안 함」이 됩니다</small>';
-          sec.insertBefore(d,sec.children[1]||null);
-          d.querySelectorAll('input[name=nmOpt2r]').forEach(function(x){ x.onchange=function(){ nmOpt2Apply(this.value); }; }); }
-      }
     }catch(e){ console.warn(e); }
     return r;
   };
 })();
-/* 2차 선택과목 필수 선택 (첫걸음): 고른 과목 = 출발 단계 유지(선택 안 함이었으면 처음부터), 다른 과목 = 선택 안 함 */
-function nmOpt2Chosen(){ try{ const p=ccTrackSaved("2차").path||{}, o=CC_OPT["2차"], a=o.filter(function(l){ return p[l]&&p[l]!=="skip"; }); return a.length===1?a[0]:""; }catch(e){ return ""; } }
-function nmOpt2Apply(v){
-  CC_OPT["2차"].forEach(function(l){
-    const s=document.querySelector('#pathBody select.nmstart[data-t="2차"][data-s="'+l+'"]'); if(!s) return;
-    if(l===v){ if(s.value==="-1") s.value="0"; s.disabled=false; } else { s.value="-1"; s.disabled=true; }
-    /* 단계 고르기 버튼도 함께 (2026-11-20): 고르지 않은 선택과목은 비우고 잠금 · 고른 과목이 비어 있으면 전체 단계 */
-    const dd=document.querySelector('#pathBody .nmstg[data-t="2차"][data-s="'+l+'"]');
-    if(dd&&window.nmStgDraw){ let on=JSON.parse(dd.getAttribute("data-on")||"[]");
-      if(l===v){ if(!on.length) on=CC_STAGES["2차"].map(function(x,i){ return i; }).filter(function(i){ return !ccIsAuto("2차",i); }); dd.style.pointerEvents=""; dd.style.opacity=""; }
-      else { on=[]; dd.style.pointerEvents="none"; dd.style.opacity=".45"; }
-      dd.setAttribute("data-on",JSON.stringify(on)); nmStgDraw(dd,false); }
-  });
-}
-window.nmOpt2Chosen=nmOpt2Chosen; window.nmOpt2Apply=nmOpt2Apply;
-function nmPickOpt2(v){
-  if(CC_OPT["2차"].indexOf(v)<0) return;
-  try{ const st=JSON.parse(localStorage.getItem("cc_state")||"{}")||{}; st.opt2=v; localStorage.setItem("cc_state",JSON.stringify(st)); }catch(e){}
-  try{ ccLastState=""; }catch(e){}
-  nmSetLaws();
-  if(TRACK==="2차"){ try{ initTrack("2차"); ccRestoreState(); renderDash(); grid(); }catch(e){} }
-  try{ ccPathModal(window.__ccPathCtx||"edit"); }catch(e){}
-  toast("2차 선택과목: "+v);
-}
 /* 🎓 특강 → 강의선택의 특강 칸 (1차: 전체학습계획 밖 특강 묶음 「특강」 · 2차: 테마특강) */
 pickTeukgang=function(){ try{ goMatch((laws&&laws[0])||CC_LAWS[TRACK][0],TRACK==="1차"?"특강":"테마특강"); }catch(e){ openEngine("match"); } };
 window.pickTeukgang=pickTeukgang;
@@ -4284,15 +4173,15 @@ window.ccPathBadge=ccPathBadge;
       document.querySelectorAll("#pathBody .pall").forEach(function(p){ p.style.display="none"; });
       const sub=document.querySelector("#pathBody .upsub");
       if(sub) sub.innerHTML="과목마다 버튼을 눌러 <b>들을 단계</b>를 고르세요. 고른 단계만 강의선택에 나옵니다 · 아무 단계도 고르지 않으면 <b>수강 안 함</b>입니다 · 나중에 언제든 바꿀 수 있습니다.";
-      const ch=document.querySelector('#pathBody input[name=nmOpt2r]:checked'); if(ch) nmOpt2Apply(ch.value);
+      
     }catch(e){ console.warn(e); }
     return r;
   };
-  /* (2026-12-17 겹 정리) 수강신청 저장 — 예전 4겹을 한 곳에: 처음 로그인 패스제 직후 한 번 건너뜀 → 관리자 미리보기는 저장 안 함 → 2차 선택과목 확인 → 공통 저장(ccPathSave0) → 고른 단계 반영 */
+  /* (2026-12-17 겹 정리) 수강신청 저장 — 예전 4겹을 한 곳에: 처음 로그인 패스제 직후 한 번 건너뜀 → 관리자 미리보기는 저장 안 함 → 공통 저장(ccPathSave0) → 고른 단계 반영 */
   window.ccPathSave=function(silent){
     if(window.__nxNoSave){ window.__nxNoSave=0; return; }
     if(window.ccPreview){ try{ toast("관리자 미리보기에서는 수강신청이 저장되지 않습니다"); ccPathClose(); }catch(e){} return; }
-    /* (2026-12-25) 노무사 2차 선택과목 필수 확인 제거 — 법무사에는 선택과목 없음 */
+    
     /* 고른 값 모으기 → 원래 저장(모두 '처음부터'로) → 고른 단계 반영 */
     const want={};
     document.querySelectorAll("#pathBody select.nmstart").forEach(function(s){ const t=s.getAttribute("data-t"); want[t]=want[t]||{}; want[t][s.getAttribute("data-s")]=+s.value; });
@@ -5023,7 +4912,7 @@ window.nmFinNext=function(){ NM_FP.i++; NM_FP.shown=false; nmFinDraw(); };
 window.nmFinBl=function(ok){ if(ok) NM_FP.ok++; NM_FP.i++; NM_FP.shown=false; nmFinDraw(); };
 /* ═══ 강의노트만 쓰는 강의 (2026-10-27): 2차 민사소송법 핵심이론 1~4강(OT · 절차개관) — 노트 쓰기 → 복습 날 노트 읽기 ═══ */
 /* 2차 주관식 목차 = 교재 장 순서 (2026-11-02) · 과목별실전문제풀이 문제불러오기 묶음 순서 */
-window.CC_CH_ORDER={};   /* (2026-12-25) 노무사 단원 순서 제거 */
+window.CC_CH_ORDER={};   
 window.CC_LIGHT_LEC={"2차|민사소송법|핵심이론":[1,2,3,4]};
 window.CC_NOTE_SUM={};   /* OT 강의: 강의노트 쓰기 + 완벽정리 암기만 (OX·사례 없음) */
 
@@ -5272,11 +5161,10 @@ function nmdMinEffort(S,W){
 }
 /* 강점집중안: 약한 3과목은 50점(과락 위험 40점대를 올라서는 선)만 · 강한 2과목을 90점(→95점)까지 채워 총점을 넉넉히(총점 300점을 넘길 가능성 95%) · 그래도 모자라면 셋째 과목부터 */
 function nmdStrongSel(S,L){ L=L||nmdLL(); const all=S.map(function(x){ return x.subj; });
-  const v=(L&&L.strong1||[]).filter(function(x){ return all.indexOf(x)>=0; });
-  if(v.length===2) return v;
+  
   return S.map(function(x,j){ return j; }).sort(function(a,b){ return (S[b].score||0)-(S[a].score||0); }).slice(0,2).map(function(j){ return S[j].subj; }); }
 function nmdStrong(S){
-  /* (2026-11-21) 90점 과목 2개 · 50점 과목 3개 (330점) — 90점 과목은 수강생이 고름(L.strong1) · 고르기 전에는 지금 점수가 높은 2과목 */
+  
   if(NMD.STRONG9050!==false){   /* (2026-12-24 법무사) 강점집중안 = 난이도가 낮은 법부터 집중 공략: 모든 법 절반(민법도 40 / 80점은 지킴) → 난이도 가중치가 낮은 법부터 90%까지 → 총점 272점에서 멈춤 (가중치가 같으면 지금 점수가 높은 법 먼저) */
     const W0=NMD.W||window.BM_DIAG_W||{}, qn=S.map(function(x){ return bmQ(x.subj)||40; }), tQ=qn.map(function(q){ return Math.ceil(q*0.5); });
     const ord=S.map(function(x,j){ return j; }).sort(function(a,b){ const d=bmW(W0,S[a].subj)-bmW(W0,S[b].subj); if(Math.abs(d)>1e-9) return d; return (S[b].score||0)-(S[a].score||0); });
@@ -5333,7 +5221,7 @@ window.nmDiag0=function(L,W){
     trend:S.some(function(x){ return x.weeks>=3; }), prev:(function(){ const hd=L.hd||{}, wk=nmdWeek(), ks=Object.keys(hd).filter(function(k){ return k<wk; }).sort(); return ks.length?hd[ks[ks.length-1]]:null; })()};
 };
 /* 교시별 시간 배분 (마킹 5분씩 남김) · 목표 점수가 높은 과목부터 */
-/* (2026-12-25) 노무사 교시별 시간 배분(nmDiagTime · 쓰이지 않음) 제거 */
+
 /* 단원 배정: 과목 안에서 「문항이 많고 내 정답률이 낮은 강의」부터 */
 window.nmDiagUnits=async function(subj,gainQ){
   if(!gainQ) return [];
@@ -5365,9 +5253,7 @@ window.nmPlanTxt=function(rates,L,uid){
   const D=uid?nmDiagFor(uid):null;
   if(D&&D.has){ const G=nmGoalOf(1,D,(typeof ccLearn!=="undefined"&&ccLearn[uid])||{}), p=nmGoalPlan(G,D)||D.plans.find(function(x){ return x.rec; });
     return "["+(G?"내 목표 · ":"")+p.name+" · 합격 가능성 "+p.dots.dots+"] "+D.laws.map(function(l,i){ return l+" "+bmPtTxt(l,p.t[i]); }).join(" · ")+" = 총점 "+p.sum+" / "+NMD.FULL+"점"+(D.alerts.length?" · ⚠ "+D.alerts.map(function(a){ return a.subj+" "+a.t; }).join(", "):""); }
-  const P=nmPlan300(rates); if(!P) return "";
-  return L.map(function(l,i){ return l+" "+P.t[i]+"점"+(rates[i]==null?"":" ← 지금 "+rates[i]+"점"); }).join(" · ")+" = 총점 "+P.sum+"점";
-};
+  return ""; };
 window.nmAlertAdvP=function(uid){ const D=nmDiagFor(uid); if(!D||!D.alerts.length) return null;
   return D.alerts.map(function(a){ const x=D.S[D.laws.indexOf(a.subj)]; return "<b>"+a.subj+" "+(x.score!=null?"시험일 예상 "+x.score+"점":"")+"</b> — "+a.t; }).join(" · ")+" — 이 과목 복구 상담과 문제풀이·오답노트 비중 상향을 바로 권고합니다 (과락 1과목이면 총점과 관계없이 불합격)"; };
 
@@ -5433,8 +5319,7 @@ window.nmDiagOpen=async function(){
   const cg2='<colgroup><col style="width:15%"><col style="width:10%">'+D.plans.map(function(){ return '<col>'; }).join('')+'</colgroup>';
   let PLN='<div class="nmdh"><span class="nmdno">1</span>합격조합</div>'+'<div style="font-size:15px;font-weight:700;margin:2px 0 6px">법무사 1차 <b>400점 만점</b>(4과목 × 100점) · 최근 합격선 <b style="color:rgb(210,0,0)">260점</b>(2026년 평균 65점) · 목표 <b style="color:rgb(0,70,210)">272점</b>(평균 68점) · 과목마다 40점 미만 과락</div>'+(D.recMoved?'<div style="font-size:15px;font-weight:700;color:rgb(0,70,210);margin:2px 0 6px">남은 100일간 합격가능성을 최대화하는 조합을 추천합니다.</div>':'')+
     '<table class="nmdtb">'+cg1+'<tr><th>과목</th>'+D.plans.map(head).join('')+'</tr>'+
-    D.laws.map(function(l,i){ return '<tr><td class="sj">'+nmdEsc(l)+'</td>'+D.plans.map(function(p){ const sk=p.key==="strong"&&!nmGoalView();
-      return '<td class="'+(p.rec?'rec':'')+(sk?' pick':'')+'"'+(sk?' onclick="nmStrongPick(\''+nmdEsc(l)+'\')"':'')+'>'+(p.pts?p.pts[i]+' / '+bmMax(l)+'점':p.t[i]+'점')+'</td>'; }).join('')+'</tr>'; }).join('')+
+    D.laws.map(function(l,i){ return '<tr><td class="sj">'+nmdEsc(l)+'</td>'+D.plans.map(function(p){ return '<td class="'+(p.rec?'rec':'')+'">'+(p.pts?p.pts[i]+' / '+bmMax(l)+'점':p.t[i]+'점')+'</td>'; }).join('')+'</tr>'; }).join('')+
     '<tr class="sm"><td class="sj">총점</td>'+D.plans.map(function(p){ return '<td class="'+(p.rec?'rec':'')+'">'+p.sum+' / '+NMD.FULL+'점</td>'; }).join('')+'</tr></table>'+
     '<div class="nmdh"><span class="nmdno">2</span>오늘 기준 합격조합별 상태진단</div>'+
     '<table class="nmdtb">'+cg2+'<tr><th>과목</th><th>현재점수</th>'+D.plans.map(function(p){ return '<th class="'+(p.rec?'rec':'')+'">'+p.name+'</th>'; }).join('')+'</tr>'+
@@ -5534,19 +5419,16 @@ window.nmDiagBrief=function(){
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",addW); else addW();
 })();
 
-/* ═══ 법무사 2차 「2차 합격 진단」 (2026-10-26) ═══
-   2차 = 노동법 150점 + 인사노무관리론 100점 + 행정쟁송법 100점 + 선택과목 100점 = 450점
-   합격 기준: 과목마다 40% 이상 + 총점 60%(270점) 이상 → 목표는 지난 5년 합격선 270점 (2026-11-20 변경 · 이전 290점)
-   ① 과목별 사례형 답안 점수(cc_learnlog.s[과목].sc/scn, 100점 환산)로 지금 실력 · 주별 기록으로 추세 → 시험일 예상 점수
-   ② 시험일 예상 「범위」(보수적~낙관적) · 총점 시나리오(보수적 · 중간 · 낙관적)
-   ③ 270점 조합 3가지(최소노력안 · 강점집중안 · 균형안) — 2%(노동법 3점 · 그 밖 2점)씩 「합격 가능성 상승 ÷ 비용」이 큰 과목에 배정
-   수강생 화면에는 점수·범위·합격 가능성(●5칸)만 보이고 계산 방식·확률 숫자는 보이지 않습니다 */
-var ND2={ TARGET:270, LEGAL:270, CUT:40, FLOOR:50, CAP:85, STEP:2, K:2};
-function nd2Laws(){ try{ /* 선택과목은 고른 1과목만 (2026-11-20 · 안 골랐으면 채점 기록이 있는 과목, 없으면 첫 과목) */
-    const O=(window.CC_OPT&&CC_OPT["2차"])||[], base=CC_LAWS["2차"].filter(function(l){ return O.indexOf(l)<0; });
-    let c=(window.nmOpt2Chosen&&nmOpt2Chosen())||""; if(!c&&O.length){ const S=(nmdLL().s)||{}; c=O.find(function(l){ return Object.keys(S).some(function(k){ return nmdNorm(k)===nmdNorm(l)&&(S[k]||{}).scn; }); })||O[0]; }
-    return c?base.concat([c]):base; }catch(e){ return ["민법","형법","형사소송법","민사소송법","민사사건 관련 서류의 작성","부동산등기법","등기신청서류의 작성"]; } }
-function nd2Max(l){ return /^노동법$/.test(String(l||"").replace(/\s/g,""))?150:100; }
+/* ═══ 법무사 2차 「2차 합격 진단」 (2026-12-30 법무사 기준으로 다시 씀) ═══
+   2차 = 7과목 배점대로 400점: 민법 100 · 형법 50 · 형사소송법 50 · 민사소송법 70 · 민사사건 관련 서류의 작성 30 · 부동산등기법 70 · 등기신청서류의 작성 30
+   목표 총점 220점(평균 55%) · 과목마다 배점의 40%는 절대 방어선(과락 위험 표시 · 어떤 조합도 그 아래로 목표를 잡지 않음)
+   ① 과목별 정밀 실력진단 점수(100점 환산 %)로 지금 실력 → 시험일 예상 점수 · 범위
+   ② 220점 조합 3가지 자동 계산(최소노력안 · 강점집중안 · 균형안) — 추천은 균형안
+   수강생 화면에는 점수·합격 가능성(●5칸)만 보이고 계산 방식·확률 숫자는 보이지 않습니다 */
+var ND2={ TARGET:220, LEGAL:220, CUT:40, FLOOR:40, CAP:85, STEP:2, K:2};
+window.BM_MAX2={"민법":100,"형법":50,"형사소송법":50,"민사소송법":70,"민사사건 관련 서류의 작성":30,"부동산등기법":70,"등기신청서류의 작성":30};
+function nd2Laws(){ try{ return CC_LAWS["2차"].slice(); }catch(e){ return Object.keys(window.BM_MAX2); } }
+function nd2Max(l){ const n=String(l||"").replace(/\s/g,""), K=Object.keys(window.BM_MAX2).find(function(k){ return k.replace(/\s/g,"")===n; }); return K?BM_MAX2[K]:100; }
 function nd2Pt(pct,l){ return Math.round(pct*nd2Max(l))/100; }
 function nd2Fmt(v){ return String(Math.round(v*10)/10); }
 function nd2Up(v){ return Math.ceil(v/ND2.STEP-1e-9)*ND2.STEP; }
@@ -5583,7 +5465,7 @@ function nd2Subj(L,subj){
   if(n>=3){ const pf=1-nmdPhi((proj-(ND2.CUT-0.5))/sig); if(pf>0.25) alert={k:"fail",t:"과락 위험",soft:(n<8||(R.length<3&&n<20))}; }
   return {subj:subj,max:nd2Max(subj),w:nd2Max(subj)/100,n:n,now:now==null?null:Math.round(now*10)/10,score:proj==null?null:Math.round(proj*10)/10,sig:sig,slope:slope,speed:speed,weeks:R.length,alert:alert};
 }
-/* 합격 가능성: 과목마다 40% 이상일 확률 × 총점이 합격 기준(270점) 이상일 확률 */
+/* 합격 가능성: 과목마다 40% 이상일 확률 × 총점이 목표(220점) 이상일 확률 */
 function nd2LogP(T,S){
   let lp=0, sum=0, v=0;
   T.forEach(function(t,j){ lp+=nmdLogPhi((t-(ND2.CUT-0.5))/S[j].sig); sum+=t*S[j].w; v+=S[j].w*S[j].w*S[j].sig*S[j].sig; });
@@ -5598,9 +5480,9 @@ function nd2Start(S){ return S.map(function(x){ return Math.min(ND2.CAP,Math.max
 function nd2Sum(T,S){ return T.reduce(function(a,t,j){ return a+t*S[j].w; },0); }
 function nd2Pack(name,key,T,S,note,fix){
   const cur=S.map(function(x){ return x.score==null?null:x.score; }); let eff=0;
-  /* (2026-12-14) 총점을 정확히 270점(정수)으로: 넘치는 점수는 1점씩 덜어냄 (지금 점수 · 50% 아래로는 내리지 않음) */
+  /* 총점을 정확히 220점(정수)으로: 넘치는 점수는 1점씩 덜어냄 (지금 점수 · 40% 방어선 아래로는 내리지 않음) */
   if(!fix) try{ const mx=S.map(function(x){ return nd2Max(x.subj); }); let P=T.map(function(t,j){ return Math.round(t*mx[j]/100); }), over=P.reduce(function(a,b){ return a+b; },0)-ND2.TARGET, g=0;
-    const lo=S.map(function(x,j){ return Math.ceil(Math.max(ND2.FLOOR,x.score==null?ND2.FLOOR:x.score)*mx[j]/100); });
+    const lo=S.map(function(x,j){ return Math.max(Math.ceil(ND2.FLOOR*mx[j]/100),Math.floor((x.score==null?ND2.FLOOR:x.score)*mx[j]/100)); });
     while(over>0&&g++<200){ let k=-1, bv=-1; P.forEach(function(v,j){ if(v>lo[j]){ const r=v/mx[j]; if(r>bv){ bv=r; k=j; } } }); if(k<0) break; P[k]--; over--; }
     T=P.map(function(v,j){ return v*100/mx[j]; }); }catch(e){}
   T.forEach(function(t,j){ for(let v=Math.max(cur[j]==null?ND2.FLOOR:nd2Up(cur[j]),0);v<t-1e-9;v+=ND2.STEP) eff+=nd2Cost(j,v,S)*ND2.STEP*S[j].w; });
@@ -5610,7 +5492,7 @@ function nd2Pack(name,key,T,S,note,fix){
   return {name:name,key:key,t:T.slice(),pts:pts,gain:gain,gainSum:gain.reduce(function(a,b){ return a+b; },0),sum:Math.round(pts.reduce(function(a,b){ return a+b; },0)),
     P:Math.exp(nd2LogP(T,S)),eff:eff,note:note,out:T.map(function(t,j){ return hi[j]!=null&&t>hi[j]+0.01; })};
 }
-/* 최소노력안: 총점 270점이 될 때까지 「1점 올리는 비용」이 가장 싼 과목에 2%씩 */
+/* 최소노력안: 총점 220점이 될 때까지 「1점 올리는 비용」이 가장 싼 과목에 2%씩 (2차 난이도 가중치 BM_DIAG_W2 반영) */
 function nd2MinEffort(S){
   const T=nd2Start(S); let g=0;
   while(nd2Sum(T,S)<ND2.TARGET-1e-9&&g++<300){
@@ -5619,18 +5501,23 @@ function nd2MinEffort(S){
   }
   return T;
 }
-/* 강점집중안: 약한 과목은 50%선만 · 강한 2과목(같은 %면 배점 큰 노동법 먼저)을 80%까지 채워 270점 · 모자라면 나머지 */
+/* 점수(정수) ↔ % : 배점에 비춘 % (예: 형법 27점 = 54%) */
+function nd2PtsToT(P,S){ return P.map(function(v,j){ return v*100/S[j].max; }); }
+/* 강점집중안 (1차와 같은 방식 · 지금 점수와 관계없이): 모든 과목 40% 방어선에서 출발 → 난이도가 낮은 과목(BM_DIAG_W2가 작은 과목)부터 90%까지 1점씩 → 총점 220점에서 멈춤 (가중치가 같으면 지금 점수가 높은 과목 먼저) */
 function nd2Strong(S){
-  const T=nd2Start(S), ord=S.map(function(x,j){ return j; }).sort(function(a,b){ return ((S[b].score||0)+(S[b].w>1?3:0))-((S[a].score||0)+(S[a].w>1?3:0)); });
-  const ok=function(){ return nd2Sum(T,S)>=ND2.TARGET-1e-9; };
-  [80,ND2.CAP].forEach(function(cap){ ord.forEach(function(j,r){ if(cap===80&&r>1) return; while(!ok()&&T[j]<cap) T[j]+=ND2.STEP; }); });
-  return T;
+  const W2=window.BM_DIAG_W2||{}, wt=function(x){ return W2[x.subj]||1; };
+  const P=S.map(function(x){ return Math.ceil(x.max*ND2.FLOOR/100); }), top=S.map(function(x){ return Math.floor(x.max*0.9); });
+  const ord=S.map(function(x,j){ return j; }).sort(function(a,b){ const d=wt(S[a])-wt(S[b]); if(Math.abs(d)>1e-9) return d; return (S[b].score||0)-(S[a].score||0); });
+  const sum=function(){ return P.reduce(function(a,b){ return a+b; },0); };
+  ord.forEach(function(j){ while(sum()<ND2.TARGET&&P[j]<top[j]) P[j]++; });
+  return nd2PtsToT(P,S);
 }
-/* 균형안: 모든 과목을 같은 % 이상으로 올려 270점 */
+/* 균형안 (1차와 같은 방식 · 지금 점수와 관계없이): 모든 과목을 같은 비율(55%)로 — 배점에 비례해 나누고 끝수는 큰 순서로 (총 220점) */
 function nd2Balance(S){
-  const base=nd2Start(S); let X=ND2.FLOOR, T=base.slice();
-  while(nd2Sum(T,S)<ND2.TARGET-1e-9&&X<ND2.CAP){ X+=ND2.STEP; T=base.map(function(t){ return Math.max(t,X); }); }
-  return T;
+  const full=S.reduce(function(a,x){ return a+x.max; },0)||1, raw=S.map(function(x){ return x.max*ND2.TARGET/full; }), P=raw.map(function(v){ return Math.floor(v+1e-9); });
+  let left=ND2.TARGET-P.reduce(function(a,b){ return a+b; },0);
+  raw.map(function(v,j){ return [v-Math.floor(v+1e-9),j]; }).sort(function(a,b){ return b[0]-a[0]||a[1]-b[1]; }).forEach(function(r){ if(left>0){ P[r[1]]++; left--; } });
+  return nd2PtsToT(P,S);
 }
 window.nmDiag2=function(L){ const D=nmDiag2_0(L); return window.nmPlanMerge?nmPlanMerge(D):D; };   /* (2026-12-17 겹 정리) 같은 조합 합치기 */
 window.nmDiag2_0=function(L){
@@ -5641,18 +5528,12 @@ window.nmDiag2_0=function(L){
   const tot=function(f){ return Math.round(S.reduce(function(a,x,j){ return a+Math.max(0,Math.min(100,f(x,j)))*x.w; },0)); };
   const scen={lo:tot(function(x,j){ return E[j]-x.sig; }),mid:tot(function(x,j){ return E[j]; }),hi:tot(function(x,j){ return E[j]+x.sig; })};
   const curP=Math.exp(nd2LogP(E,S));
-  /* (2026-12-14) 합격조합1 · 2 · 3 — 노동법 70 · 90 · 110점 기준 · 나머지 세 과목 점수는 지금 점수가 높은 과목부터 큰 점수 (총점 270점)
-     노동법-행정쟁송법-인사노무관리론-선택: 1: 70-70-60-70 / 2: 90-60-60-60 / 3: 110-50-50-60 (총점 270점) */
-  const LJ=S.findIndex(function(x){ return nd2Max(x.subj)===150; });
-  const oth=S.map(function(x,j){ return j; }).filter(function(j){ return j!==LJ; }).sort(function(a,b){ return ((S[b].score==null?ND2.FLOOR:S[b].score)-(S[a].score==null?ND2.FLOOR:S[a].score))||(a-b); });
-  const tpl=function(lab,rest){ const T=S.map(function(){ return ND2.FLOOR; }); if(LJ>=0) T[LJ]=lab/1.5; oth.forEach(function(j,i){ T[j]=rest[i]!=null?rest[i]:rest[rest.length-1]; }); return T; };
-  /* (2026-12-14) 과목별 고정 점수 [노동법, 행정쟁송법, 인사노무관리론, 선택과목(경영조직론 등)] */
-  const fx2=function(v){ return S.map(function(x){ const n=String(x.subj).replace(/\s/g,""); const pt=/^노동법$/.test(n)?v[0]:(/행정쟁송/.test(n)?v[1]:(/인사노무/.test(n)?v[2]:v[3])); return pt*100/nd2Max(x.subj); }); };
-  const plans=[nd2Pack("합격조합1","min",fx2([70,70,60,70]),S,"",1), nd2Pack("합격조합2","strong",fx2([90,60,60,60]),S,"",1), nd2Pack("합격조합3","bal",fx2([110,50,50,60]),S,"",1)];
+  /* (2026-12-30) 합격조합 자동 계산 — 1차와 같은 세 가지 */
+  const plans=[nd2Pack("최소노력안","min",nd2MinEffort(S),S,"점수를 올리기 가장 쉬운 과목부터 채우는 조합"), nd2Pack("강점집중안","strong",nd2Strong(S),S,"난이도가 낮은 과목부터 90%까지 집중 · 나머지는 40% 방어",1), nd2Pack("균형안","bal",nd2Balance(S),S,"모든 과목을 같은 비율(55%)로 고르게",1)];
   plans.forEach(function(p,k){ const d=plans.slice(0,k).find(function(q){ return q.t.join()===p.t.join(); }); if(d) p.same=d.name; p.dots=nmdDots(p.P); p.perWeek=Math.ceil(p.gainSum/wks*10)/10; });
   const inR=plans.filter(function(p){ return !p.out.some(Boolean); });
   const rec=(inR.length?inR:plans).slice().sort(function(a,b){ return a.eff-b.eff; })[0].key;
-  plans.forEach(function(p){ p.rec=(p.key==="strong"); });   /* (2026-12-14) 2차 추천 = 합격조합2 (노동법 90점 = 합격자 평균) */
+  plans.forEach(function(p){ p.rec=(p.key==="bal"); });   /* (2026-12-30) 2차 추천 = 균형안 */
   return {laws:laws,S:S,has:has,days:days,scen:scen,curP:curP,curDots:nmdDots(curP),plans:plans,rec:rec,trend:S.some(function(x){ return x.weeks>=3; }),
     prev:(function(){ const hd=L.hd2||{}, wk=nmdWeek(), ks=Object.keys(hd).filter(function(k){ return k<wk; }).sort(); return ks.length?hd[ks[ks.length-1]]:null; })()};
 };
@@ -5668,7 +5549,7 @@ window.nmDiag2Open0=function(){
   try{ nmDiagSnap(); }catch(e){} nmDiag2Snap();
   let m=document.getElementById("nmdModal");
   if(!m){ m=document.createElement("div"); m.id="nmdModal"; m.className="tkmodal"; m.onclick=function(e){ if(e.target===m) m.classList.remove("on"); }; document.body.appendChild(m); }
-  const D=nmDiag2(); const GT=2, G=nmGoalOf(2,D); const STU=ccStu(), TMAX=D.laws.reduce(function(a,l){ return a+(+nd2Max(l)||0); },0)||450;
+  const D=nmDiag2(); const GT=2, G=nmGoalOf(2,D); const STU=ccStu(), TMAX=D.laws.reduce(function(a,l){ return a+(+nd2Max(l)||0); },0)||400;
   const tr=function(x){ return x.slope==null?'<span class="nmdmu">추세 확인 전</span>':(x.slope>=1?'<span class="nmdup">▲ 오르는 중</span>':(x.slope<=-1?'<span class="nmddn">▼ 내려가는 중</span>':'<span class="nmdmu">― 제자리</span>')); };
   const close='document.getElementById(\'nmdModal\').classList.remove(\'on\')';
   let h='<div class="tkbox nmdbox"><button class="tkx" onclick="'+close+'">✕</button>'+
@@ -5679,14 +5560,14 @@ window.nmDiag2Open0=function(){
   h+='<div class="nm2keep"><div class="nmdh"><span class="nmdno">1</span>과목별 진단 — 공부한 목차까지</div>'+nm2Tabs(D.laws)+D.laws.map(function(l,i){ return nm2SubjHTML(l,nm2Of(PG,l),i); }).join('')+'</div>';   /* (2026-12-17 점검) [진단내용] 안에 접히지 않게 */
   if(!D.has){ h+=nm2Note()+'</div>'; m.innerHTML=h; m.classList.add("on"); return; }
   /* (2026-12-14) 2차도 1차와 같게: ① 합격조합 → ② 오늘 기준 합격조합별 상태진단 → ③ 오늘의 한줄 조언 → ※ 안내 */
-  const view=nmGoalView(), mine=function(p){ const k=G?G.key:"strong"; return p.key===k||(p.alias||[]).indexOf(k)>=0; };
+  const view=nmGoalView(), mine=function(p){ const k=G?G.key:"bal"; return p.key===k||(p.alias||[]).indexOf(k)>=0; };
   const head=function(p){ return '<th class="'+(p.rec?'rec':'')+'">'+p.name+(p.rec?'<span class="nmdtag">추천</span>':'')+'<br>'+(mine(p)?'<span class="nmdmine">현재 진행</span>':(view?'':'<button class="nmdsel3" onclick="nmGoalSet(2,\''+p.key+'\')">선택</button>'))+'</th>'; };
   const cg=function(a,b){ return '<colgroup><col style="width:'+a+'%">'+(b?'<col style="width:'+b+'%">':'')+D.plans.map(function(){ return '<col>'; }).join('')+'</colgroup>'; };
   const curPt=function(i){ const x=D.S[i]; return x.score==null?null:Math.round(nd2Pt(x.score,x.subj)); };
-  /* (2026-12-14) ③ 오늘의 합격조합: 기준점수를 넘은 과목은 지금 점수가 목표 → 넘친 만큼 다른 과목 목표를 낮춤
-     (어려운 과목부터 1점씩 돌아가며: 인사노무관리론 → 노동법 → 경영조직론 → 행정쟁송법 · 50% 아래로는 내리지 않음) */
-  const dIdx=function(l){ const n=String(l).replace(/\s/g,""); return /인사노무/.test(n)?0:(/^노동법$/.test(n)?1:(/행정쟁송/.test(n)?3:2)); };
-  const ORD=D.laws.map(function(l,i){ return i; }).sort(function(a,b){ return dIdx(D.laws[a])-dIdx(D.laws[b]); });
+  /* ③ 오늘의 합격조합: 기준점수를 넘은 과목은 지금 점수가 목표 → 넘친 만큼 다른 과목 목표를 낮춤
+     (어려운 과목부터 1점씩 돌아가며 — 2차 난이도 가중치 BM_DIAG_W2가 큰 과목부터 · 40% 방어선 아래로는 내리지 않음) */
+  const W2=window.BM_DIAG_W2||{};
+  const ORD=D.laws.map(function(l,i){ return i; }).sort(function(a,b){ return ((W2[D.laws[b]]||1)-(W2[D.laws[a]]||1))||(a-b); });
   const adj=function(p){ const T=p.pts.map(function(v){ return Math.round(v); }), A={};
     D.laws.forEach(function(l,i){ const c=curPt(i); if(c!=null&&c>T[i]){ T[i]=c; A[i]=1; } });
     let over=T.reduce(function(a,b){ return a+b; },0)-ND2.TARGET, g=0;
@@ -5698,10 +5579,8 @@ window.nmDiag2Open0=function(){
   /* (2026-12-15) 점수는 대략으로만: 끝자리 0~3 초반대 · 4~6 중반대 · 7~9 후반대 (23점 → 20점 초반대 · 67점 → 60점 후반대) */
   const bnd=function(v){ v=Math.round(Math.abs(v)); if(v<10) return '10점 미만'; const t=Math.floor(v/10)*10, o=v-t; return t+'점 '+(o<=3?'초반대':(o<=6?'중반대':'후반대')); };
   const sgn=function(v){ return v>=0?'<b class="gr">'+bnd(v)+'</b>':'<b class="rd">'+bnd(v)+'</b>'; };
-  const stt=function(ok){ return ok?'<b class="gr">합격기준점수 초과</b>':'<b class="rd">합격기준점수 미달</b>'; };
-  const LJ2=D.laws.findIndex(function(l){ return nd2Max(l)===150; });
-  h+='<div class="nmdh"><span class="nmdno">2</span>나의 합격조합 — 정밀 실력진단 점수</div>'+
-    '<div class="nd2tabs">'+D.plans.map(function(p,k){ return '<button type="button" class="nd2tab'+(k===k0?' on':'')+(mine(p)?' mine':'')+'" onclick="nd2Tab('+k+')">'+p.name+(mine(p)?' · 현재 진행':'')+(LJ2>=0?'<small>노동법 '+Math.round(p.pts[LJ2])+'</small>':'')+'</button>'; }).join('')+'</div>'+
+  const stt=function(ok){ return ok?'<b class="gr">합격기준점수 초과</b>':'<b class="rd">합격기준점수 미달</b>'; };h+='<div class="nmdh"><span class="nmdno">2</span>나의 합격조합 — 정밀 실력진단 점수</div>'+
+    '<div class="nd2tabs">'+D.plans.map(function(p,k){ return '<button type="button" class="nd2tab'+(k===k0?' on':'')+(mine(p)?' mine':'')+'" onclick="nd2Tab('+k+')">'+p.name+(mine(p)?' · 현재 진행':'')+'</button>'; }).join('')+'</div>'+
     D.plans.map(function(p,k){ let sc=0, any=false;
       const rows=D.laws.map(function(l,i){ const b=Math.round(p.pts[i]), c=curPt(i); if(c!=null){ sc+=c; any=true; }
         if(c==null) return '<tr><td class="sj">'+nmdEsc(l)+'</td><td>'+b+'</td><td colspan="3" style="text-align:left"><span class="mu">'+nm2Need(nm2Of(PG,l))+'</span></td></tr>';   /* (2026-12-17) 아직 점수가 없는 과목 */
@@ -5710,9 +5589,9 @@ window.nmDiag2Open0=function(){
         '<tr><th>과목</th><th>합격기준점수</th><th>현재 정밀 실력진단결과 예상점수</th><th>점수차이</th><th>상태진단</th></tr>'+rows+
         '<tr class="sm"><td class="sj">총점</td><td>'+p.sum+'</td><td>'+(any?'<b class="bl">'+bnd(sc)+'</b>':'—')+'</td><td>'+(any?sgn(sc-ND2.TARGET):'—')+'</td><td>'+(any?stt(sc>=ND2.TARGET):'—')+'</td></tr></table>'+
         (view?'':(mine(p)?'<div class="nd2go dis">현재 진행 중인 조합입니다</div>':'<button type="button" class="nd2go" onclick="nmGoalSet(2,\''+p.key+'\')">이 조합으로 진행</button>'))+'</div>'; }).join('');
-  const R0=D.plans.find(mine)||D.plans[1]||D.plans[0], R=Object.assign({},R0,{pts:AJ[D.plans.indexOf(R0)].T}), nrec=D.S.filter(function(x){ return x.score!=null; }).length;
+  const R0=D.plans.find(mine)||D.plans.find(function(p){ return p.rec; })||D.plans[0], R=Object.assign({},R0,{pts:AJ[D.plans.indexOf(R0)].T}), nrec=D.S.filter(function(x){ return x.score!=null; }).length;
   const gaps=D.laws.map(function(l,i){ const c=curPt(i); return c==null?null:[l,Math.round(R.pts[i]-c)]; }).filter(function(g){ return g&&g[1]>0; });
-  /* (2026-12-14) 종합결론: 미달 과목 수가 적을수록 1순위 → 같으면 어려운 과목(인사노무관리론 → 노동법 → 경영조직론 → 행정쟁송법)의 부족 점수가 작을수록 */
+  /* (2026-12-14) 종합결론: 미달 과목 수가 적을수록 1순위 → 같으면 어려운 과목(난이도 가중치 큰 과목)의 부족 점수가 작을수록 */
   let best=null, bk=null; D.plans.forEach(function(p,k){ const gap=function(i){ const c=curPt(i); return (c!=null&&AJ[k].T[i]>c)?AJ[k].T[i]-c:0; };
     const key=[D.laws.filter(function(l,i){ return gap(i)>0; }).length].concat(ORD.map(gap));
     if(!bk||key.some(function(v,x){ return key.slice(0,x).every(function(w,y){ return w===bk[y]; })&&v<bk[x]; })){ bk=key; best=p; } });
@@ -7991,28 +7870,18 @@ window.nmPubClose=function(){ const m=document.getElementById("nmPubPop"); if(m)
                 (gap>0?(function(){ /* 부족분 확보 방법 — 한 줄 (2026-11-19) */
                   const v=ccProfGet(); if(!v) return ''; const ok=function(o){ return ccCap(Object.assign({},v,o)).wk>=wk1; }, f=function(x){ return (x%1?x.toFixed(1):x)+'시간'; };
                   let a=null,b=null; for(let h=1;h<=14;h+=1){ if(a==null&&v.we+h<=14&&ok({we:v.we+h})) a=h; if(b==null&&v.wd+h<=14&&ok({wd:v.wd+h})) b=h; }
-                  const st=[["12","3회 복습"],["11","2회 복습"],["21","1회 복습"]].filter(function(x){ return ok({r:x[0]}); }).map(function(x){ return x[1]; })[0];
-                  const RN0={"12":"3회 복습","11":"2회 복습","21":"1회 복습"};
                   if(ok({})){ window.__ccNeedWk=wk1;
-                    const sel0='<select class="ccsel" style="font:inherit;font-size:.92em;font-weight:700;padding:2px 6px;vertical-align:middle;width:auto;min-width:0" onchange="ccStylePeek(this.value)"><option value="">선택</option>'+
-                      ["12","11","21"].map(function(k){ return '<option value="'+k+'"'+(window.__ccPeekR===k?' selected':'')+'>'+RN0[k]+(k===(v.r||"12")?' (현재)':'')+'</option>'; }).join("")+'</select>';
-                    return '<div style="margin-top:3px;color:#2f7d4f;font-weight:700">👉 지금 공부시간 · 시험공부 스타일로 충족됩니다</div>'+
-                      '<div style="margin-top:3px">👉 시험공부 스타일 다시 고르기 '+sel0+'</div><div id="ccStylePk" style="margin-top:3px"></div>'; }
-                  const opts=[];
+  return '<div style="margin-top:3px;color:#2f7d4f;font-weight:700">👉 지금 공부시간으로 충족됩니다</div>'; }
+ const opts=[];
 
-                  /* 👉 주중 혹은 주말 (n)시간 추가하거나 시험공부 스타일 변경[선택] → 고르면 매일 몇 강인지 미리 보기 (2026-11-19) */
-                  const RN={"12":"3회 복습","11":"2회 복습","21":"1회 복습"};
+                  /* 👉 주중 혹은 주말 (n)시간 추가 (2026-11-19 · 2026-12-30 복습 고르기 삭제) */
                   const hh=(a!=null&&b!=null)?(a===b?'(<b>'+f(a).replace('시간','')+'</b>)시간':'(주중 <b>'+f(b).replace('시간','')+'</b> · 주말 <b>'+f(a).replace('시간','')+'</b>)시간'):(a!=null?'(<b>'+f(a).replace('시간','')+'</b>)시간':(b!=null?'(<b>'+f(b).replace('시간','')+'</b>)시간':'( )시간'));
                   window.__ccNeedWk=wk1;
-                  const sel='<select class="ccsel" style="font:inherit;font-size:.92em;font-weight:700;padding:2px 6px;vertical-align:middle;width:auto;min-width:0" onchange="ccStylePeek(this.value)"><option value="">선택</option>'+
-                    ["12","11","21"].map(function(k){ return '<option value="'+k+'"'+(window.__ccPeekR===k?' selected':'')+'>'+RN[k]+(k===(v.r||"12")?' (현재)':'')+'</option>'; }).join("")+'</select>';
+                  
                   /* [적용] ① 공부시간 추가: 주중/주말 중 고른 쪽에 필요한 시간을 더함 */
                   window.__ccAddH={wd:b,we:a};
                   const hb=(a!=null||b!=null)?' <select id="ccAddWhich" class="ccsel" style="font:inherit;font-size:.92em;font-weight:700;padding:2px 6px;vertical-align:middle;width:auto;min-width:0">'+
-                    (b!=null?'<option value="wd">주중 +'+f(b)+'</option>':'')+(a!=null?'<option value="we">주말 +'+f(a)+'</option>':'')+'</select><button type="button" class="mini" style="margin-left:8px;padding:2px 12px;font-weight:800;border-color:#C9A227;color:#8a6a12" onclick="ccAddHours(document.getElementById(\'ccAddWhich\').value)">적용</button>':'';
-                  if(!st) return '<div style="margin-top:3px">👉 시험공부 스타일 변경으로는 불가능: 주중 혹은 주말 '+hh+' 추가수강'+hb+'</div>';   /* 어떤 시험공부 스타일로도 안 될 때 — 적용 버튼 1개 */
-                  return '<div style="margin-top:3px">👉 주중 혹은 주말 '+hh+' 추가수강'+hb+'</div>'+
-                    '<div style="margin-top:3px">👉 또는 시험공부 스타일 변경 '+sel+'</div><div id="ccStylePk" style="margin-top:3px"></div>'; })():''); })(),
+                    (b!=null?'<option value="wd">주중 +'+f(b)+'</option>':'')+(a!=null?'<option value="we">주말 +'+f(a)+'</option>':'')+'</select><button type="button" class="mini" style="margin-left:8px;padding:2px 12px;font-weight:800;border-color:#C9A227;color:#8a6a12" onclick="ccAddHours(document.getElementById(\'ccAddWhich\').value)">적용</button>':'';  return '<div style="margin-top:3px">👉 주중 혹은 주말 '+hh+' 추가수강'+hb+'</div>'; })():''); })(),
             '',"조정")+
           row("②","기존의 1주 수강강의수 유지 · 계획된 완료예정일 변경확인","ccMy2",
             '<b>'+md(T)+' → <span style="color:#e0685a">'+(end2?ccMD(end2):'–')+'</span></b>'+(window.__ccChgMsg?'<span style="color:#2f7d4f;font-weight:800;margin-left:8px">✅ 적용됨 (익일부터)</span>':(end2?'<button type="button" class="mini" style="margin-left:8px;padding:2px 12px;font-weight:800;border-color:#C9A227;color:#8a6a12" onclick="ccPaceChg(\''+t+'\',\''+ccISO(end2)+'\')">적용</button>':'')),'',"변경확인")+goalRow(true)+(window.ccMy4Row?ccMy4Row(true):'')+
@@ -8037,7 +7906,7 @@ window.nmPubClose=function(){ const m=document.getElementById("nmPubPop"); if(m)
     if(!MN) h+='<div style="border:1.5px solid #C9A227;border-radius:12px;padding:10px 14px;margin-top:10px"><div style="font-weight:800;margin-bottom:6px">나의 수정</div>'+
       (window.__ccChgMsg?'<div style="font-weight:700;margin-bottom:8px">② 완료예정일 변경 <span style="color:#e0685a">'+__ccChgMsg+'</span></div>':'')+goalRow(!!window.__ccChgMsg)+(window.ccMy4Row?ccMy4Row(true):'')+'</div>';
     box.innerHTML=h;
-    try{ if(window.__ccPeekR) ccStylePeek(window.__ccPeekR); }catch(e){}   /* 다시 그려도 시험공부 스타일 미리 보기 유지 */
+    
   };
   /* ③ 완료 목표일로 다시 짜기: 밀린 강의가 있으면 오늘부터 다시 배정 + 하루 강의 수 = 목표일에 맞춤 · 제목 날짜 연동 */
   window.ccPaceGoal=function(t){
@@ -8100,7 +7969,7 @@ window.nmPubClose=function(){ const m=document.getElementById("nmPubPop"); if(m)
     const t=TRACK, pl=ccPlanOf(t), f=ccFlat(t,pl), Tm=ccISO(ccToday()), as=pl.asg||{}, tot={}, hd={};
     (CC_LAWS[t]||[]).forEach(function(l){ tot[l]=0; hd[l]=0; });
     f.forEach(function(o){ if(tot[o.l]==null) return; tot[o.l]++; const a=as[o.key]; if(a&&a<Tm) hd[o.l]++; });
-    let sh=0, st2=0; const LL=(CC_LAWS[t]||[]).filter(function(l){ return tot[l]>0; });   /* 담은 강의가 없는 과목(고르지 않은 2차 선택과목 등)은 빼고 */
+    let sh=0, st2=0; const LL=(CC_LAWS[t]||[]).filter(function(l){ return tot[l]>0; });   /* 담은 강의가 없는 과목은 빼고 */
     A.innerHTML=LL.map(function(l){ const n=tot[l], h=hd[l]; sh+=h; st2+=n; const pc=n?Math.round(h/n*100):0;
       return '<div class="ccacc"><div class="h">'+E(l)+'<span>'+h+' / '+n+'강'+(n?' · '+pc+'%':'')+'</span></div><div class="tr"><div class="fl" style="width:'+pc+'%"></div></div></div>'; }).join("");
     if(AT) AT.innerHTML=(dual?E(t)+' ':'')+LL.length+'과목 합계 수강율 : <b style="display:inline-block;font-size:1.45em;font-weight:900;color:#b0391f;padding:1px 12px;margin-left:4px;border:2px solid #b0391f;border-radius:999px;line-height:1.3;vertical-align:middle">'+(st2?Math.round(sh*100/st2):0)+'%</b>';   /* 경각심: 크게 · 진한 붉은색 */
@@ -8278,7 +8147,7 @@ body.qd-on #qaDock{display:flex}
 </style>
 <script>
 /* ═══ 🎯 「내 목표」 (2026-11-11) — 합격 진단의 세 조합(최소노력안·강점집중안·균형안) 중 하나를 수강생이 직접 골라 목표로 삼음
-   · 저장: cc_learnlog.goal1(1차 300점) / goal2(2차 270점) = {key,name,t:{과목:목표%},p:{과목:목표점수(2차)},sum,at} — 기기 간 동기화 · 관리자도 봄
+   · 저장: cc_learnlog.goal1(1차) / goal2(2차) = {key,name,t:{과목:목표%},p:{과목:목표점수(2차)},sum,at} — 기기 간 동기화 · 관리자도 봄
    · 진단: 표에 「내 목표」 열 · 목표까지 남은 점수 · 지난주보다 목표에 가까워졌는지 · 가는 길/시간배분을 내 목표 기준으로
    · 오늘의 합격조언: 목표까지 가장 먼 과목을 짚어 바로 실행 단추 ═══ */
 window.nmGoalView=function(){ return !!(window.ccViewUid||window.ccPreview); };
@@ -8287,7 +8156,7 @@ function nmGF(v){ return String(Math.round(v*10)/10); }
 window.nmGoalOf=function(tr,D,L){
   L=L||nmdLL(); let g=L&&L["goal"+tr]; if(!g||!g.t||!D||!D.laws) return null;
   if(tr===1&&D.days>100) return null;   /* (2026-12-24 법무사) 시험 100일 전까지는 균형안에 비추어 진단 */
-  /* (2026-12-15) 2차 합격조합은 이름 · 점수가 고정(합격조합1 · 2 · 3) — 예전에 저장된 목표(최소노력안 등)도 지금 조합의 이름과 점수로 */
+  /* 2차 목표는 지금 계산된 같은 조합(키)의 이름과 점수로 맞춤 */
   if(tr===2&&D.plans){ const P=D.plans.find(function(x){ return x.key===g.key; }); if(P){ const pp={}; D.laws.forEach(function(l,i){ pp[l]=P.pts?P.pts[i]:(g.p&&g.p[l]); }); g=Object.assign({},g,{name:P.name,sum:P.sum,p:pp}); } }
   const b1=tr===1&&bmQ(D.laws[0]);   /* (2026-12-24 법무사) 1차 목표도 법마다 만점에 비춘 점수로 */
   const rows=D.laws.map(function(l,i){ const x=D.S[i]; let tg=tr===1?g.t[l]:(g.p?g.p[l]:null); if(tg==null) tg=tr===1?50:nd2Pt(50,l); if(b1) tg=bmPt(l,tg);
@@ -8483,7 +8352,7 @@ window.ccRecCaseDel=function(id,k){
 <script>
 /* ═══ 1차 입문특강 학습도구 (2026-11-16): 학습도구를 올린 입문특강은 기본이론과 같은 흐름(① 완벽정리 암기 → ② OX풀이 → 📚 5지택일·선다형 풀이)
    · 나머지 입문특강은 지금처럼 강의노트 ═══ */
-window.CC_IP_TOOLS={};   /* (2026-12-25) 노무사 입문특강 문항 목록 제거 */
+window.CC_IP_TOOLS={};   
 </script>
 <script>
 /* ═══ 전체학습계획 정리 + ⏱ 공부 가능 시간 (2026-11-19 · 목업 「전체학습계획_정리_목업」 그대로)
@@ -8693,17 +8562,8 @@ window.CC_IP_TOOLS={};   /* (2026-12-25) 노무사 입문특강 문항 목록 �
   window.ccUndo1=function(){ const pv=window.__ccPrevProf; if(!pv) return; try{ localStorage.setItem("cc_prof",pv); }catch(e){}
     const v=JSON.parse(pv); window.__ccPrevProf=null; window.__ccApplied1=null; try{ localStorage.removeItem("cc_prof_prev"); localStorage.removeItem("cc_applied1"); }catch(e){} const msg=ccCapAuto(v);
     try{ ccStudyRender(); }catch(e){} try{ ccPaceRender(); }catch(e){} try{ ccPlanBar(); }catch(e){} try{ toast("적용을 되돌렸습니다"+(msg?" · "+msg:"")); }catch(e){} };
-  window.ccStylePeek=function(r){ window.__ccPeekR=r||null; const el=document.getElementById("ccStylePk"); if(!el) return; if(!r){ el.innerHTML=""; return; }
-    const v=ccProfGet(); if(!v) return; const k=ccCap(Object.assign({},v,{r:r})), nw=window.__ccNeedWk||0, ok=k.wk>=nw, d1=function(x){ const y=Math.round(x*10)/10; return (y%1?y.toFixed(1):y); };
-    const RN={"12":"3회 복습","11":"2회 복습","21":"1회 복습"};
-    el.innerHTML='→ <b>'+RN[r]+'</b>: '+(ok?'<span style="color:#2f7d4f;font-weight:800">✅ 충족</span>':'<span style="color:#b0391f;font-weight:800">매일 약 '+d1((nw-k.wk)/7)+'강 부족</span>')+
-      (r===(v.r||"12")?' <small style="opacity:.7">(현재 시험공부 스타일)</small>':' <button type="button" class="mini" style="margin-left:8px;padding:2px 12px;font-weight:800;border-color:#C9A227;color:#8a6a12" onclick="ccPickStyle(\''+r+'\')">적용</button>'); };
-  window.ccPickStyle=function(r){ if(!r) return; if(window.ccPreview){ try{ toast("관리자 미리보기 — 저장하지 않습니다"); }catch(e){} return; }
-    const v=ccProfGet(); if(!v) return; window.__ccPrevProf=JSON.stringify(v); try{ localStorage.setItem("cc_prof_prev",window.__ccPrevProf); }catch(e){} v.r=r; v.at=new Date().toISOString(); window.__ccPeekR=null; try{ localStorage.setItem("cc_prof",JSON.stringify(v)); }catch(e){}
-    window.__ccApplied1="시험공부 스타일 "+({"12":"3회 복습","11":"2회 복습","21":"1회 복습"})[r]; try{ localStorage.setItem("cc_applied1",window.__ccApplied1); }catch(e){} window.__ccChgMsg=null; window.__ccGoalMsg=null; (window.__ccOpen=window.__ccOpen||{}).ccMy1=true;
-    const msg=ccCapAuto(v); try{ ccStudyRender(); }catch(e){} try{ ccPaceRender(); }catch(e){} try{ ccPlanBar(); }catch(e){}
-    try{ toast("시험공부 스타일을 바꿨습니다 — "+ccCap(v).R.n+" · 한 주 "+ccCap(v).wk+"강"+(msg?" · "+msg:"")); }catch(e){} };
-  /* ═══ 나의 수정 ④ 1주 공부가능시간 · 시험공부 스타일 변경 (2026-11-20)
+  /* (2026-12-30) 나의 수정의 복습(시험공부 스타일) 고르기 삭제 — ccStylePeek · ccPickStyle 제거 */
+  /* ═══ 나의 수정 ④ 1주 공부가능시간 변경 (2026-11-20 · 2026-12-30 시험공부 스타일 고르기 삭제)
      값을 바꾸면 진단만(계획된 완료예정일과 비교) · [적용]을 눌러야 저장 → 익일부터 반영 ═══ */
   window.ccMy4Plan=function(){ try{ const pl=ccPlanOf(TRACK); if(pl.chEnd) return ccParse(pl.chEnd); const c=ccPlanCalc(TRACK); return c.end||null; }catch(e){ return null; } };
   window.ccMy4Res=function(){
@@ -8722,17 +8582,17 @@ window.CC_IP_TOOLS={};   /* (2026-12-25) 노무사 입문특강 문항 목록 �
     const d=window.__ccMy4||v, cur=rk(d);
     const hs=function(k,val){ let h='<select class="ccsel my4s" data-k="'+k+'" style="width:4.6em;min-width:0" onchange="ccMy4Pick(this)">';
       for(const x of (function(v){var a=[];for(var i=0;i<=14;i++)a.push(i);v=+v;if(v&&a.indexOf(v)<0){a.push(v);a.sort(function(p,q){return p-q;});}return a;})(val)) h+='<option value="'+x+'"'+(x===+val?' selected':'')+'>'+(x%1?x.toFixed(1):x)+'</option>'; return h+'</select>'; };
-    const rs='<select class="ccsel my4s" data-k="r" onchange="ccMy4Pick(this)">'+["12","11","21"].map(function(k){ return '<option value="'+k+'"'+(k===cur?' selected':'')+'>'+RT[k].n+' '+RT[k].r+'</option>'; }).join("")+'</select>';
+    
     return '<div id="ccMy4" style="'+(top?'margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)':'')+'">'+
-      '<div style="font-weight:700">④ 1주 공부가능시간 · 시험공부 스타일 변경</div>'+
+      '<div style="font-weight:700">④ 1주 공부가능시간 변경</div>'+
       '<div style="font-size:14px;margin-top:6px;line-height:2">⏱ 주중 하루 '+hs("wd",d.wd)+' 시간 · 주말 하루 '+hs("we",d.we)+' 시간 · <b style="color:#8a6a12;white-space:nowrap">한 주 총 '+F(tot(d))+'</b></div>'+
-      '<div style="font-size:14px;line-height:2">📚 시험공부 스타일 '+rs+'</div>'+
+      
       '<div id="ccMy4R">'+ccMy4Res()+'</div></div>';
   };
   window.ccMy4Pick=function(sel){
     const box=document.getElementById("ccMy4"); if(!box) return; const v=ccProfGet(); if(!v) return;
     const g=function(k){ const e=box.querySelector('[data-k="'+k+'"]'); return e?e.value:""; };
-    window.__ccMy4={wd:+g("wd"),we:+g("we"),r:g("r")}; window.__ccMy4Msg=null;
+    window.__ccMy4={wd:+g("wd"),we:+g("we"),r:(v.r||"12")}; window.__ccMy4Msg=null;
     try{ sel.blur(); }catch(e){}
     const tt=box.querySelector('b'); if(tt) tt.textContent='한 주 총 '+F(tot(window.__ccMy4));
     const r=document.getElementById("ccMy4R"); if(r) r.innerHTML=ccMy4Res();
@@ -8741,7 +8601,7 @@ window.CC_IP_TOOLS={};   /* (2026-12-25) 노무사 입문특강 문항 목록 �
     const d=window.__ccMy4; if(!d) return; if(window.ccPreview){ try{ toast("관리자 미리보기 — 저장하지 않습니다"); }catch(e){} return; }
     const v={wd:d.wd,we:d.we,r:d.r,at:new Date().toISOString()};
     try{ localStorage.setItem("cc_prof",JSON.stringify(v)); }catch(e){}
-    window.__ccMy4=null; window.__ccMy4Msg='주중 '+F(v.wd)+' · 주말 '+F(v.we)+' · '+RT[rk(v)].n;
+    window.__ccMy4=null; window.__ccMy4Msg='주중 '+F(v.wd)+' · 주말 '+F(v.we);
     window.__ccApplied1=null; window.__ccPrevProf=null; window.__ccChgMsg=null; window.__ccGoalMsg=null; window.__ccGoalPrev=null;
     try{ localStorage.removeItem("cc_applied1"); localStorage.removeItem("cc_prof_prev"); }catch(e){}
     const msg=ccCapAuto(v); try{ ccStudyRender(); }catch(e){} try{ ccPaceRender(); }catch(e){} try{ ccPlanBar(); }catch(e){}
@@ -9051,7 +8911,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
 </style>
 <script>
 /* ═══ 나의 학습 (2026-11-20) — 나의학습_프로토타입을 실제 사이트에
-   ① 첫 화면(이제는 당신의 차례입니다) → 수험 종류 · 수험 형태 · 응시 경험 · (2차 선택과목) · 시험공부 스타일 · 1주 공부시간 → 당신의 합격 설계
+   ① 첫 화면(이제는 당신의 차례입니다) → 수험 종류 · 수험 형태 · 응시 경험 · 시험공부 스타일 · 1주 공부시간 → 당신의 합격 설계
    ② 상단 메뉴: 📘 나의 학습 | 📝 과목별실전문제풀이 | 📂 내 공부기록 | 🏠 홈으로
    ③ 나의 학습 = 이번 주에 들어야 할 강의들(이번 주 수강강의목록 → 2일 전 → 6일 전 → 14일 전) + 📈 현재 나의 시험공부 상태 점검(1주 단위 · 기준: 시험 2주 전)
    · 패스제: 필수강의(1차 기본이론·문제풀이·기출특강 / 2차 4단계 모두)를 모두 수강하는 것으로 봄 · 과목 순서 고정 · 한 과목씩 차례로
@@ -9136,7 +8996,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
   window.ccOrdPanel=function(){ const pub=document.getElementById("ccPubPanel"); if(!pub) return; let p=document.getElementById("ccOrdPanel");
     if(!p){ p=document.createElement("div"); p.className="panel"; p.id="ccOrdPanel"; p.style.marginTop="22px"; pub.parentNode.insertBefore(p,pub.nextSibling); }
     const W=window.__ccOrdW=window.__ccOrdW||{"1차":ccOrdOf("1차"),"2차":ccOrdOf("2차")}, K=window.__ccCatW=window.__ccCatW||{}, T=window.__ccOrdT||"1차";
-    const R=(typeof nxReq==="function"?nxReq(T):[]), opt=T==="2차"?(CC_OPT["2차"]||[]):[];
+    const R=(typeof nxReq==="function"?nxReq(T):[]);
     const cur=function(l,si){ return (ccCatNew(T,l)[si]||0); }, val=function(l,si){ const k=T+"|"+l+"|"+si; return K[k]!=null?K[k]:cur(l,si); };
     const row=function(l,i,fixed){ let sum=0;
       const cells=R.map(function(si){ const k=T+"|"+l+"|"+si, v=val(l,si), c0=cur(l,si), ch=K[k]!=null&&K[k]!==c0, o=(ccCatOld(T,l)[si]||0); sum+=v>0?v:o;
@@ -9149,7 +9009,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
     p.innerHTML='<h3>📚 과목 순서 · 예정 강의 수</h3><div class="sub">촬영일정이 바뀌면 순서를 ▲▼로 · 예정 강의 수가 바뀌면 숫자를 눌러 고치세요 — 수강생 일정은 저장한 다음 날부터 바뀝니다<br>숫자 아래 작은 글씨 = 지금까지 올라온 강의 (강의가 올라올 때마다 위 「강의 공개 현황」에서 [+1강])</div>'+
       '<div class="ordwrap"><div class="ordtabs">'+["1차","2차"].map(function(t){ return '<button class="mini'+(t===T?' on':'')+'" onclick="window.__ccOrdT=\''+t+'\';ccOrdPanel()">'+t+'</button>'; }).join("")+'</div>'+
       '<div class="ordtbl"><table><tr><th>순서 · 과목</th>'+R.map(function(si){ return '<th>'+ccEsc(CC_STAGES[T][si])+'</th>'; }).join("")+'<th>합계</th></tr>'+
-      W[T].map(function(l,i){ return row(l,i,false); }).join("")+opt.map(function(l){ return row(l,0,true); }).join("")+'</table>'+
+      W[T].map(function(l,i){ return row(l,i,false); }).join("")+'</table>'+
       (chg.length?'<div class="ordchg">✏️ 바뀐 것<br>'+chg.join('<br>')+(d?'<br>수강생 영향: 필수강의 '+(d>0?d+'강 늘어남 — 완료 예정이 늦어질 수 있습니다':(-d)+'강 줄어듦 — 줄어든 강의는 수강생 계획에서 빠집니다'):'')+'</div>'+
         '<div class="ordbtns"><button class="mini" onclick="ccOrdSave()">저장</button><button class="mini" onclick="window.__ccOrdW=null;window.__ccCatW=null;ccOrdPanel()">되돌리기</button></div>':'')+'</div></div>';
   };
@@ -9170,7 +9030,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
   window.nxLecSrc=lecSrc;
   try{ ccCat=function(t,l,pl){ const N=ccCatNew(t,l), O=ccCatOld(t,l); return N.map(function(n,si){ if(ccIsAuto(t,si)){ return ccSrc(t,l,si,pl)==="o"?O[si]:n; } return n>0?n:(O[si]||0); }); }; window.ccCat=ccCat; }catch(e){ console.warn(e); }
   /* 문제의 새 교재 · 옛 교재 출처 — ccQBSrcOK 안으로 옮김 (2026-12-17 겹 정리) */
-  /* 과목 순서는 수강생이 바꿀 수 없음 (2026-11-20) — 1차 노동법Ⅰ→노동법Ⅱ→사회보험법→민법→경영학개론 · 2차 노동법→행정쟁송법→인사노무관리론→선택과목 */
+  /* 과목 순서는 수강생이 바꿀 수 없음 (2026-11-20) — 관리자가 정한 과목 순서(CC_LAWS) 그대로 */
   try{ ccOrder=function(t){ return (CC_LAWS[t]||[]).slice(); }; window.ccOrder=ccOrder; }catch(e){ console.warn(e); }
   /* ── 패스제: 필수강의 단계 · 과목 순서 · 한 과목씩 ── */
   /* 동차 시험공부 스타일 (2026-11-21): "1" 1차무게형 1차 2 : 2차 1 · "2" 2차무게형 1차 1 : 2차 2 (1차 기본이론 생략) */
@@ -9186,22 +9046,14 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
   window.nxReq=nxReq; window.nxReqAll=nxReqAll;
   window.nxPassApply=function(t,force){
     const pl=ccPlanOf(t); if(pl.pass===NXV&&!force) return false;
-    const R=nxReq(t), L=(CC_LAWS[t]||[]).slice(), opt=(t==="2차"&&typeof nmOpt2==="function")?nmOpt2():null, isOpt=function(l){ return t==="2차"&&(CC_OPT["2차"]||[]).indexOf(l)>=0; };
+    const R=nxReq(t), L=(CC_LAWS[t]||[]).slice();
     pl.stg={}; pl.pick=pl.pick||{}; pl.e0={}; pl.base={}; pl.skip={}; delete pl.def0; delete pl.grpS; delete pl.focus;
     pl.order=L.slice(); pl.conc=1;
     L.forEach(function(l){
-      for(let si=0;si<ccNS(t);si++) delete pl.pick[l+"|"+si];
-      if(isOpt(l)&&l!==opt){ pl.skip[l]=1; pl.stg[l]=[]; return; }
-      pl.stg[l]=R.slice();
+      for(let si=0;si<ccNS(t);si++) delete pl.pick[l+"|"+si];pl.stg[l]=R.slice();
     });
     if(pl.asg){ const T=ccISO(ccToday()); Object.keys(pl.asg).forEach(function(k){ if(pl.asg[k]===T) delete pl.asg[k]; }); pl.sync=ccISO(ccAddDays(ccToday(),-1)); }
     pl.pass=NXV; ccPlanWrite(t,pl);
-    /* 2차 선택과목: 고르지 않은 과목은 「선택 안 함」 */
-    if(t==="2차"&&opt){ try{
-      const P=function(path){ (CC_OPT["2차"]||[]).forEach(function(l){ path[l]=(l===opt)?(path[l]&&path[l]!=="skip"?path[l]:"start"):"skip"; }); };
-      if(t===TRACK){ P(CC_PATH); try{ ccSaveState(); }catch(e){} }
-      else { const st=ccStateObj(), tr=st.tracks[t]=st.tracks[t]||{}; tr.path=tr.path||{}; P(tr.path); tr.pset=true; localStorage.setItem("cc_state",JSON.stringify(st)); ccLastState=""; }
-    }catch(e){} }
     return true;
   };
 
@@ -9776,7 +9628,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
   window.nxQB=function(btn,kind){
     let m=document.getElementById("nxQBm"); const same=m&&m.getAttribute("data-k")===String(kind); if(m) m.remove(); if(same) return;
     if(kind===1) try{ document.querySelectorAll("#engmenu .nxtab").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-nx")==="qb1"); }); }catch(e){}   /* (2026-12-16) 1차 문제풀이 누르면 메뉴 색 채움 */
-    const L=kind===1?((CC_LAWS["1차"]||[]).slice()):((typeof NM_BASE2!=="undefined"?NM_BASE2:[]).concat([typeof nmOpt2==="function"?nmOpt2():(CC_OPT["2차"]||[])[0]]).filter(Boolean));
+    const L=kind===1?((CC_LAWS["1차"]||[]).slice()):((typeof NM_BASE2!=="undefined"?NM_BASE2:[]).slice());
     m=document.createElement("div"); m.id="nxQBm"; m.setAttribute("data-k",String(kind));
     const Q=function(l){ return '\''+String(l).replace(/'/g,"\\'")+'\''; };
     if(kind===1) m.innerHTML=L.map(function(l){ return '<button type="button" onclick="nxQBGo(1,'+Q(l)+')">'+E(l)+'</button>'; }).join("")+
@@ -9842,7 +9694,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
   window.nxNavClose=function(){ window.__nxSP=false; try{ const ev=document.getElementById("engview"); if(ev&&ev.classList.contains("open")) closeEngine(); }catch(e){} try{ const m=document.getElementById("nxQBm"); if(m) m.remove(); }catch(e){} };
   window.nxHome=function(){ const h=document.getElementById("homeHero"); if(h) h.classList.add("nxh"); showHome(); };
   try{ const hh=document.getElementById("homeHero"); if(hh) hh.classList.add("nxh"); }catch(e){}
-  /* 홈 합격 진단 버튼: 1차생 = 300점 · 2차생 = 270점 · 동차생 = 두 개 모두 (수험 종류는 계정 기준) */
+  /* 홈 합격 진단 버튼: 1차생 · 2차생 · 동차생 = 두 개 모두 (수험 종류는 계정 기준) */
   (function(){
     const sync=function(){ const b=document.getElementById("nmdBtn"); if(!b||typeof user==="undefined"||!user) return;
       const tr=user.track||"1차", two=tr==="2차", dual=tr==="1+2차";
@@ -9872,15 +9724,14 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
   const setTrack=function(v){ const t=TRV[v]; if(!t||!user||user.track===t) return;
     user.track=t;
     try{ initTrack(t); ccRestoreState(); renderDash(); }catch(e){ console.warn(e); }
-    try{ const b=document.querySelector(".ubadge"); if(b) b.textContent="바로합격반 · "+t+" 트랙"; }catch(e){}
-    if(ccTracks().indexOf("2차")>=0&&!A.opt&&typeof nmOpt2==="function") A.opt=nmOpt2(); if(ccTracks().indexOf("2차")<0) A.opt=null; };
+    try{ const b=document.querySelector(".ubadge"); if(b) b.textContent="바로합격반 · "+t+" 트랙"; }catch(e){} };
   const trName=function(){ const t=user&&user.track; return t==="1+2차"?"동차(1+2차)":(t||"1차"); };
   const stepsOf=function(){
     const a=[{k:"tr",q:"당신이 준비하는 시험은?",hint:"",
         o:[["1차","1차(객관식 8과목)",""],["2차","2차(주관식 7과목)",""],["동차(1+2차)","동차(1차+2차)",""]]},
       {k:"mode",q:"당신의 시험공부 형태는?",hint:"",o:[["전업","전업","공부에 전념"],["직장 병행","직장 병행","일과 공부를 함께"]]},
 ];
-    /* (2026-12-24 법무사) 2차 선택과목 단계 삭제 — 법무사 2차에는 선택과목이 없음 */
+    
     a.push({k:"hrs",q:"당신의 주중·주말 공부시간은?",hint:""});
     if(ccIsDual()) a.push({k:"dw",q:"당신이 현재 생각하는 동차시험공부방법은?",hint:"",
       o:[["0","1차합격후 2차합격","완전 처음 공부하는 수험생"],["1","1차우선합격","1차 시험공부 경험이 있는 수험생"],["2","2차 최종합격","1차 합격 경험이 있는 수험생"]]});
@@ -9910,7 +9761,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
   const GR_MAX=GR_LV.length-1;
   const grLevel=function(t,lv){ const L=GR_LV[Math.min(lv,GR_MAX)], o={}, G={"12":0,"11":1,"21":2};
     (CC_LAWS[t]||[]).forEach(function(l){ o["*|"+l]=L[G[bmSRec(t,l)]]; }); return o; };   /* 「*|과목」 = 그 과목의 모든 단계 */
-  const grSim=function(t,v,start){ window.__ccSimOpt=A.opt||null; const pl0=ccSimPlan(t); const f=ccFlat(t,pl0);   /* 학습설계 중에는 아직 과목이 안 담겨 있을 수 있음 — 수험 과목 전부(2차는 고른 선택과목만) */   /* (2026-12-11) 아래 일정 막대와 같은 강의 목록으로 계산 — 아직 안 담긴 2차 강의가 빠져 「260일 전」처럼 나오던 것 고침 */ let Dn={}; try{ Dn=JSON.parse(localStorage.getItem("cc_nxdone")||"{}")||{}; }catch(e){}
+  const grSim=function(t,v,start){ const pl0=ccSimPlan(t); const f=ccFlat(t,pl0);   /* 학습설계 중에는 아직 과목이 안 담겨 있을 수 있음 — 수험 과목 전부 */   /* (2026-12-11) 아래 일정 막대와 같은 강의 목록으로 계산 — 아직 안 담긴 2차 강의가 빠져 「260일 전」처럼 나오던 것 고침 */ let Dn={}; try{ Dn=JSON.parse(localStorage.getItem("cc_nxdone")||"{}")||{}; }catch(e){}
     const O=(t==="2차"&&window.ccOrd2)?ccOrd2(v):null, R=nxReq(t,v).slice().sort(function(a,b){ return O?O.indexOf(CC_STAGES[t][a])-O.indexOf(CC_STAGES[t][b]):a-b; });
     const Q=[], LW9=CC_LAWS[t]||[]; R.forEach(function(si){ const q0=[]; f.forEach(function(o){ if(o.si===si&&!Dn["0|"+t+"|"+o.key]&&!Dn[t+"|"+o.key]) q0.push({si:si,l:o.l}); }); q0.sort(function(a,b){ return LW9.indexOf(a.l)-LW9.indexOf(b.l); }); q0.forEach(function(x){ Q.push(x); }); });   /* (2026-12-24 법무사) 과목마다 복습 횟수가 달라 단계 안에서는 과목 순서대로 계산 — 일정 막대와 같은 순서 */
     if(!Q.length) return start; window.__ccSimV=v; let d=new Date(start), qi=0, g=0;
@@ -9933,7 +9784,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
       let lo=1, hi=4; if(ok(hi)){ for(let i=0;i<8;i++){ const m=(lo+hi)/2; if(ok(m)) hi=m; else lo=m; } wkAdd=Math.ceil(W0*(hi-1)); totShort=Math.ceil(wkAdd*availEx/7); } }
     const gap=(g!=='x'&&isFinite(need(lv)))?Math.max(0,availEx-need(lv)+1):null;   /* 시험일 며칠 전에 끝나는지 */
     return {gap:gap,wkAdd:wkAdd,totShort:totShort,t:t,g:g,lv:lv,rs:grLevel(t,lv),skip:lv>=GR_MAX?GR_SKIP[t==="2차"?"2차":"1차"]:null,buf:buf,dl:dl,ex:ex,avail:avail,need:n0,plus:plus,wd:+base.wd}; };
-  const grKey=function(){ let dn=""; try{ dn=localStorage.getItem("cc_nxdone")||""; }catch(e){} let ps=""; try{ ps=JSON.stringify(ccTracks().map(function(t){ const q=ccPlanOf(t)||{}; return [q.stg||null,q.skip||null]; })); }catch(e){} return JSON.stringify([A.wd,A.we,A.dw||"",A.dr||"",window.__nxSD||"",A.rv||{},ccTracks(),ccIsDual()?1:0,dn.length,ccISO(ccToday()),A.tr||"",A.opt||"",ps]); };   /* (2026-12-11) 수험 종류 · 2차 선택과목 · 담은 과목이 바뀌면 다시 계산 */
+  const grKey=function(){ let dn=""; try{ dn=localStorage.getItem("cc_nxdone")||""; }catch(e){} let ps=""; try{ ps=JSON.stringify(ccTracks().map(function(t){ const q=ccPlanOf(t)||{}; return [q.stg||null,q.skip||null]; })); }catch(e){} return JSON.stringify([A.wd,A.we,A.dw||"",A.dr||"",window.__nxSD||"",A.rv||{},ccTracks(),ccIsDual()?1:0,dn.length,ccISO(ccToday()),A.tr||"",ps]); };   /* (2026-12-11) 수험 종류 · 담은 과목이 바뀌면 다시 계산 */
   const grFresh=function(){ return A.__grKey===grKey(); };
   const grRun=function(){ const K=grKey(); if(A.__grKey===K) return A.gr; A.__grKey=K;   /* (2026-12-10) 같은 조건이면 다시 계산하지 않음 */
     A.gr=null; A.grs={}; if(A.wd==null||A.we==null) return null;   /* (2026-12-10) 동차도 1차 · 2차 각각 판정 */
@@ -10085,9 +9936,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
       app.innerHTML='<div class="done"><div class="t">당신의 합격 설계입니다</div><div class="box">'+
         '<div class="kv">'+
         '<span>수험 종류</span><div>'+pl(tn,["1차","2차","동차(1+2차)"])+'</div>'+
-        '<span>수험 형태</span><div>'+pl(A.mode,["전업","직장 병행"])+'</div>'+
-        (A.opt?'<span>2차 선택과목</span><div><b>'+E(A.opt)+'</b></div>':'')+
-        '<span>시험공부 스타일</span><div><b>'+(ccIsDual()?CC_DW_NAME[A.dw||"1"]+' · ':'')+(A.rm==="own"?'내가 정하기':'즉문즉답의 추천')+'</b></div>'+   /* (2026-12-11) 동차 시험공부 스타일과 한 줄로 */
+        '<span>수험 형태</span><div>'+pl(A.mode,["전업","직장 병행"])+'</div>'+'<span>시험공부 스타일</span><div><b>'+(ccIsDual()?CC_DW_NAME[A.dw||"1"]+' · ':'')+(A.rm==="own"?'내가 정하기':'즉문즉답의 추천')+'</b></div>'+   /* (2026-12-11) 동차 시험공부 스타일과 한 줄로 */
         '</div>'+   /* (2026-12-11) 1주 공부시간 줄 삭제 — 이미 고른 값 */
         ''/* (2026-12-11) 🔀 동차 안내 줄 삭제 */+'</div>'+
         ccTracks().map(function(t){ return planHTML(t,c); }).join("")+
@@ -10113,7 +9962,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
     try{ history.pushState({nxw:1},""); }catch(e){} if(step>0){ step--; draw(); if(WZ) WZ.scrollTop=0; } });
   /* 합격 설계 미리 보기 — 아직 저장하지 않음 (2026-11-21): 「✅ 나의 학습 시작하기」를 눌러야 확정 */
   const prepare=function(){ if(A.rm==="rec"){ try{ grRun(); }catch(e){} }   /* 추천 계산이 덜 끝났으면 마저 */ if(ccIsDual()) window.__nxDW=A.dw||"1";
-    if(A.opt){ try{ const st=JSON.parse(localStorage.getItem("cc_state")||"{}")||{}; st.opt2=A.opt; localStorage.setItem("cc_state",JSON.stringify(st)); ccLastState=""; }catch(e){} }
+    
     ccTracks().forEach(function(t){ try{ nxPassApply(t,true); }catch(e){ console.warn(e); } });
   };
   const finish=function(){
@@ -10124,7 +9973,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
     try{ localStorage.removeItem("cc_rvn"); }catch(e){}   /* 시험공부 스타일은 단계별로 (2026-11-21) */
     const m=ccMeGet(); m.mode=A.mode;
     m.wiz=new Date().toISOString(); m.at=m.at||m.wiz; WR("cc_me",m);
-    if(A.opt){ try{ const st=JSON.parse(localStorage.getItem("cc_state")||"{}")||{}; st.opt2=A.opt; localStorage.setItem("cc_state",JSON.stringify(st)); ccLastState=""; }catch(e){} }
+    
     ccTracks().forEach(function(t){ try{ nxPassApply(t,true); }catch(e){ console.warn(e); } });
     const oT=window.toast; try{ window.toast=function(){}; ccCapAuto(v); }catch(e){} finally{ window.toast=oT; }
     ccTracks().forEach(function(t){ if(t===TRACK) return; try{ const pl=ccPlanOf(t), n=ccPerOf(v); if(!pl.per) ccPlanSetPer(t,n); else if(pl.per!==n){ pl.perNext=n; pl.perFrom=ccISO(ccAddDays(ccToday(),1)); ccPlanWrite(t,pl); } }catch(e){} });
@@ -10138,7 +9987,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
   window.nxWizOpen=function(again){
     if(typeof user==="undefined"||!user) return;
     const m=ccMeGet(), v=ccProfGet();
-    A={tr:trName(),mode:m.mode||null,exp:m.exp||null,opt:(ccTracks().indexOf("2차")>=0&&typeof nmOpt2==="function")?nmOpt2():null,dw:window.__nxDWpick||(v&&v.dw)||null,dr:window.__nxDWpick?null:((v&&v.dr)||null),rm:(v&&v.rm)||null,rs:v&&v.rs?JSON.parse(JSON.stringify(v.rs)):null,rv:v&&v.rv?JSON.parse(JSON.stringify(v.rv)):null,x:v&&v.rm==="own"&&v.x?JSON.parse(JSON.stringify(v.x)):null,wd:v?+v.wd:null,we:v?+v.we:null}; window.__nxDWpick=null;
+    A={tr:trName(),mode:m.mode||null,exp:m.exp||null,dw:window.__nxDWpick||(v&&v.dw)||null,dr:window.__nxDWpick?null:((v&&v.dr)||null),rm:(v&&v.rm)||null,rs:v&&v.rs?JSON.parse(JSON.stringify(v.rs)):null,rv:v&&v.rv?JSON.parse(JSON.stringify(v.rv)):null,x:v&&v.rm==="own"&&v.x?JSON.parse(JSON.stringify(v.x)):null,wd:v?+v.wd:null,we:v?+v.we:null}; window.__nxDWpick=null;
     A.pk=(v&&v.rm==="own"&&v.rs)?(function(){ const o={}; Object.keys(v.rs).forEach(function(t){ o[t]={}; Object.keys(v.rs[t]||{}).forEach(function(nm){ o[t][nm]=1; }); }); return o; })():{};
     step=0;
     /* 🔄 학습설계 다시 하기: 시작 화면(시대에듀의 약속)은 건너뛰고 STEP 1 수험 종류부터 (2026-12-03) — 지금 값이 골라져 있어 「다음」만 누르면 됨 */
@@ -10396,13 +10245,10 @@ html #nxHofAdm .hr{display:grid;grid-template-columns:40px 1fr 110px 130px;gap:1
   window.ccDualEx1=dualEx1;
   let DEP=0;
   /* 그 과정이 그날 들을 강의가 남았는지 (동차: 1차 시험 전 2차는 정해진 단계까지만) */
-  /* (2026-12-11) 학습설계 계산용 강의 목록 — 아직 과목이 안 담긴 새 수강생도 수험 과목 전부(2차는 고른 선택과목만)로 계산 */
+  /* (2026-12-11) 학습설계 계산용 강의 목록 — 아직 과목이 안 담긴 새 수강생도 수험 과목 전부로 계산 */
   const SPW=(typeof WeakMap==="function")?new WeakMap():null;
   window.ccSimPlan=function(t){ const v=window.__ccSimV, c=(v&&SPW)?(SPW.get(v)||{}):null; if(c&&c[t]) return c[t];
-    const pl0=JSON.parse(JSON.stringify(ccPlanOf(t))), RA0=(window.nxReqAll?nxReqAll(t):[]); pl0.stg=pl0.stg||{}; pl0.skip=pl0.skip||{}; delete pl0.def0; pl0.e0={};
-    let opt=window.__ccSimOpt||null; if(!opt){ try{ opt=(typeof nmOpt2==="function")?nmOpt2():null; }catch(e){} }
-    const OP=(window.CC_OPT&&CC_OPT[t])||[];
-    (CC_LAWS[t]||[]).forEach(function(l){ if(t==="2차"&&OP.indexOf(l)>=0&&opt&&l!==opt){ pl0.skip[l]=1; pl0.stg[l]=[]; return; } if(t==="2차"&&OP.indexOf(l)>=0&&l===opt) delete pl0.skip[l]; if(!pl0.skip[l]) pl0.stg[l]=RA0.slice(); });
+    const pl0=JSON.parse(JSON.stringify(ccPlanOf(t))), RA0=(window.nxReqAll?nxReqAll(t):[]); pl0.stg=pl0.stg||{}; pl0.skip=pl0.skip||{}; delete pl0.def0; pl0.e0={};    (CC_LAWS[t]||[]).forEach(function(l){ if(!pl0.skip[l]) pl0.stg[l]=RA0.slice(); });
     if(c){ c[t]=pl0; SPW.set(v,c); } return pl0; };
   const idleAt=function(t,iso,v){ try{ const pl=window.__ccSimV?ccSimPlan(t):ccPlanOf(t);
       if(t==="1차"&&CC_DR[ccDR(v)]>=1){ let req=[]; try{ req=window.nxReq("1차",v); }catch(e){} const X=((v&&v.x)||{})["1차"]||[]; req=req.filter(function(si){ return X.indexOf(CC_STAGES["1차"][si])<0; }); if(req.length) return stageInfo(t,pl,iso,req).done; }   /* 1차 합격 후 2차 합격형: 1차 필수 단계를 다 들은 뒤에만 2차 (2026-12-11) */
@@ -10529,17 +10375,8 @@ html #nxHofAdm .hr{display:grid;grid-template-columns:40px 1fr 110px 130px;gap:1
     return '<div class="qnaatt">'+F.map(function(f,i){ const id='qf'+x.id+'_'+i, u=URLS[f.path];
       if(/pdf/.test(f.type)) return '<a id="'+id+'" class="qnapdf" target="_blank" rel="noopener" href="'+(u||'#')+'">📄 '+E(f.name||'PDF')+'</a>';
       return '<a id="'+id+'" target="_blank" rel="noopener" href="'+(u||'#')+'"><img alt="첨부 사진" src="'+(u||'')+'"></a>'; }).join("")+'</div>'; };
-  /* 답변 다운로드 (2026-12-07): 질문 · 답변 · 사진을 한 파일(HTML)로 저장 — 2주 뒤 지워지기 전에 보관용 */
-  window.ccQnaDown=async function(id){ const x=MY.filter(function(r){ return String(r.id)===String(id); })[0]; if(!x) return;
-    const img=async function(f){ const u=URLS[f.path]; if(!u) return ''; try{ const b=await (await fetch(u)).blob(); const d=await new Promise(function(ok){ const r=new FileReader(); r.onload=function(){ ok(r.result); }; r.readAsDataURL(b); });
-        return /pdf/.test(f.type)?'<p><a download="'+E(f.name||'첨부.pdf')+'" href="'+d+'">📄 '+E(f.name||'PDF')+'</a></p>':'<p><img style="max-width:100%" src="'+d+'"></p>'; }catch(e){ return '<p><a href="'+u+'">첨부 파일</a></p>'; } };
-    let att=''; for(const f of (x.files||[])) att+=await img(f);
-    const h='<!DOCTYPE html><html lang="ko"><he'+'ad><meta charset="utf-8"><title>질문함 답변</title><style>body{font:16px/1.7 sans-serif;max-width:760px;margin:24px auto;padding:0 16px}h1{font-size:20px}.b{border:1px solid #ccc;border-radius:10px;padding:12px 14px;margin:10px 0}</style></he'+'ad><body>'+
-      '<h1>📮 즉문즉답 스페셜법무사 질문함</h1><div class="b"><b>질문 · '+T(x.created_at)+(x.lec?' · '+E(x.lec):'')+'</b><br>'+E(x.q).replace(/\n/g,'<br>')+att+'</div>'+
-      '<div class="b"><b>상담강사선생님 답변 · '+T(x.a_at)+'</b><br>'+E(x.a||'').replace(/\n/g,'<br>')+'</div></bo'+'dy></ht'+'ml>';
-    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([h],{type:'text/html'})); const d=new Date(x.created_at||Date.now());
-    a.download='질문함답변_'+(d.getMonth()+1)+'월'+d.getDate()+'일.html'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000); };
-  const signAll=async function(rows){ if(typeof sb==="undefined"||!sb) return; const need=[]; rows.forEach(function(x){ (x.files||[]).forEach(function(f){ if(f.path&&!URLS[f.path]) need.push(f.path); }); });
+  /* (2026-12-30) 질문함 답변 다운로드 단추 삭제 */
+ const signAll=async function(rows){ if(typeof sb==="undefined"||!sb) return; const need=[]; rows.forEach(function(x){ (x.files||[]).forEach(function(f){ if(f.path&&!URLS[f.path]) need.push(f.path); }); });
     if(!need.length) return; try{ const r=await sb.storage.from("qna").createSignedUrls(need,3600); (r.data||[]).forEach(function(d){ if(d.signedUrl) URLS[d.path]=d.signedUrl; }); }catch(e){ console.warn(e); } };
   const draw=function(){ const b=document.getElementById("cbody"); if(!b) return;
     let h='';
@@ -10548,7 +10385,7 @@ html #nxHofAdm .hr{display:grid;grid-template-columns:40px 1fr 110px 130px;gap:1
     const cut=Date.now()-14*864e5;
     h+=MY.filter(function(x){ return !(x.a&&x.a_at&&new Date(x.a_at).getTime()<cut); }).map(function(x){ const ok=!!x.a;
       return '<div class="qnaq"><div class="qm"><span>'+T(x.created_at)+(x.lec?' · '+E(x.lec):'')+'</span><span class="qs '+(ok?'ok':'w')+'">'+(ok?'답변 완료':'답변 대기')+(ok&&!x.seen?'<i>NEW</i>':'')+'</span></div>'+
-        '<div class="qt">'+E(x.q).replace(/\n/g,'<br>')+'</div>'+filesHTML(x)+(ok?'<div class="qa"><b>상담강사선생님 · '+T(x.a_at)+'</b>'+E(x.a).replace(/\n/g,'<br>')+'</div><button type="button" class="qnadl" onclick="ccQnaDown(\''+x.id+'\')">⬇ 다운로드</button>':'')+'</div>'; }).join("");
+        '<div class="qt">'+E(x.q).replace(/\n/g,'<br>')+'</div>'+filesHTML(x)+(ok?'<div class="qa"><b>상담강사선생님 · '+T(x.a_at)+'</b>'+E(x.a).replace(/\n/g,'<br>')+'</div>':'')+'</div>'; }).join("");
     b.innerHTML=h; b.scrollTop=b.scrollHeight; };
   const load=async function(){ if(!live()){ draw(); return; }
     try{ const r=await sb.from("cc_qna").select("*").eq("user_id",ccUid).order("created_at",{ascending:true}).limit(200); if(r.error) throw r.error; MY=r.data||[]; ERR=null; await signAll(MY); }catch(e){ console.warn("[질문함]",e); ERR=e; }
@@ -10703,7 +10540,7 @@ html #nxHofAdm .hr{display:grid;grid-template-columns:40px 1fr 110px 130px;gap:1
 </script>
 <script>
 /* 🎯 합격 진단 결과를 먼저 (2026-11-21): 합격안정권(합격선 +10점 이상) · 합격아슬아슬권(+0~+9점) · 합격미흡권(합격선 미달 또는 과락 예상)
-   그 아래 [진단방식] 버튼 — 누르면 지금까지의 진단 내용이 아래로 펼쳐짐 · 300점(1차) · 270점(2차) 모두 */
+   그 아래 [진단내용] 버튼 — 누르면 지금까지의 진단 내용이 아래로 펼쳐짐 · 1차(272점) · 2차(220점) 모두 */
 (function(){
   const E=function(x){ return String(x==null?"":x).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
   const r1=function(v){ return Math.round(v*10)/10; };
@@ -10717,7 +10554,7 @@ html #nxHofAdm .hr{display:grid;grid-template-columns:40px 1fr 110px 130px;gap:1
         g.forEach(function(v,k){ if(seen[k]&&v<NMD.CUT) fail.push(BM_GRP[k][0]+"("+BM_GRP[k][1].join("·")+")"); }); }
       else D.S.forEach(function(x){ const v=x.score==null?50:x.score; tot+=v; if(x.score!=null&&x.score<40) fail.push(x.subj); });   /* 1차 = 점수 · 2차 = % */
       if(two) tot=(D.scen&&D.scen.mid!=null)?D.scen.mid:tot;   /* 2차: 진단 화면의 「중간」 예상 총점 */
-      const line=two?270:(b1?NMD.TOT:300), d=r1(tot-line);   /* (2026-12-14) 2차 합격선 270점 (280점에서 회귀) */
+      const line=two?ND2.TARGET:(b1?NMD.TOT:300), d=r1(tot-line); /* (2026-12-30) 2차 목표 220점 */
       const k=fail.length||d<0?"no":(d>=10?"ok":"mid");
       return {k:k,tot:r1(tot),line:line,d:d,fail:fail}; }catch(e){ console.warn("[합격 진단 결과]",e); return null; } };
   const NM={ok:["🟢","합격이 가능합니다. 현재 상태를 시험일까지 유지하세요.","지금 페이스유지"],mid:["🔵","안정적인 합격을 위하여 조금만 더 힘내세요.","몇 문항만 더 올리면 안정권진입"],no:["🔴","합격을 하려면 더 많은 점수가 필요합니다.","지금 진행중인 과목부터 신중하게 학습"]};
@@ -10739,7 +10576,7 @@ html #nxHofAdm .hr{display:grid;grid-template-columns:40px 1fr 110px 130px;gap:1
       return out; };
   try{ NM_ADV_KIND.zone="합격 진단 결과"; try{ window.NM_ADV_KIND=NM_ADV_KIND; }catch(e){} if(!NM_ADV_ACT.mine) NM_ADV_ACT.mine=["📘 오늘공부실행","nxShowMine()"]; }catch(e){}
   const fix=function(){ const m=document.getElementById("nmdModal"); if(!m) return; const bx=m.querySelector(".tkbox.nmdbox"); if(!bx||bx.querySelector(".nmzone")||bx.querySelector(".nmdempty")) return;
-    const h3=bx.querySelector("h3"); if(!h3) return; const two=/2차 합격 진단|270점|280점/.test(h3.textContent);
+    const h3=bx.querySelector("h3"); if(!h3) return; const two=/2차 합격 진단/.test(h3.textContent);
     const z=zone(two); if(!z) return;
     const N=NM[z.k];
     const card=document.createElement("div"); card.className="nmzone "+z.k;
@@ -10748,8 +10585,8 @@ html #nxHofAdm .hr{display:grid;grid-template-columns:40px 1fr 110px 130px;gap:1
     card.innerHTML='<div class="nzt">'+N[0]+' '+N[1]+'</div>';   /* (2026-12-14) 「지난주 비교」 표시 삭제 */
     const info=document.createElement("div"); info.className="nmzone nzinfo "+z.k;
     info.innerHTML='<div class="nzs">시험일 예상 총점 <b>'+z.tot+'점</b> · 예상합격선 '+z.line+'점 <b>('+(z.d>=0?'+':'')+z.d+'점)</b></div>'+
-      (z.fail.length?'<div class="nzf">⚠ 과락 예상 — '+z.fail.map(E).join(" · ")+' (한 과목이라도 40% 아래면 총점과 관계없이 불합격)</div>':'')+
-      '<div class="nzm">'+N[2]+'</div>'+((function(){ try{ const DD=two?nmDiag2():((window.NMD&&NMD.last)||nmDiag()); return DD.S.some(function(x){ return x.score==null; }); }catch(e){ return false; } })()?(two?'<div class="nzm" style="font-size:11.5px;opacity:.8">※ 기록이 없는 과목은 50%상태를 가정합니다.</div>':''):'');
+      (z.fail.length?'<div class="nzf">⚠ 과락 예상 — '+z.fail.map(E).join(" · ")+'</div>':'')+
+      '<div class="nzm">'+N[2]+'</div>';
     if(two&&z.k!=="no") info.innerHTML='<div class="nzm">'+({mid:'시험일 예상점수가 합격선에 간신히 걸쳐져 있습니다. 조금 더 점수를 올려서 안정적 합격선이 되게 하세요.',ok:'시험일 예상점수가 합격선을 초과할 것으로 보입니다. 현재 상태를 시험일까지 유지하세요.'})[z.k]+'</div>';   /* (2026-12-14) 2차도 1차와 같은 문장 */
     if(two&&z.k==="no"){   /* (2026-12-14) 2차 미흡: 한 문장 */
       const nm=z.fail.map(E), jg=function(w){ const c=w.charCodeAt(w.length-1); return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?"과":"와"; };
@@ -10796,14 +10633,7 @@ html #nxHofAdm .hr{display:grid;grid-template-columns:40px 1fr 110px 130px;gap:1
 })();
 </script>
 <script>
-/* 강점집중안: 90점 과목 2개 고르기 (2026-11-21) — 50점 과목을 누르면 그 과목이 90점이 되고, 먼저 고른 90점 과목이 50점으로 */
-window.nmStrongPick=function(subj){
-  try{ if(nmGoalView()) return; const L=nmdLL(), D=nmDiag(), cur=nmdStrongSel(D.S,L);
-    if(cur.indexOf(subj)>=0){ toast("50점 과목을 누르면 강점과목이 바뀝니다"); return; }
-    L.strong1=[cur[1],subj]; try{ localStorage.setItem("cc_learnlog",JSON.stringify(L)); }catch(e){}
-    window.__nmzOpen=true; nmDiagOpen(); try{ toast("90점 과목: "+L.strong1.join(" · ")); }catch(e){}
-  }catch(e){ console.warn(e); } };
-(function(){ try{ const c=new CSSStyleSheet(); c.replaceSync(
+/* (2026-12-30) 강점집중안 「강한 과목 고르기」(nmStrongPick) 삭제 */ (function(){ try{ const c=new CSSStyleSheet(); c.replaceSync(
   'html .nmdbox .nmdsel{font-size:11.5px;color:#6B5312;background:#fff8e6;border-radius:8px;padding:4px 8px;margin:6px 0 4px}'+
   'html .nmdbox .nmdr.pick{cursor:pointer;border-radius:8px;padding-left:4px;padding-right:4px}html .nmdbox .nmdr.pick:hover{background:#f3f6fb}html .nmdbox .nmdr.pick.on{background:#eaf1fb}html .nmdbox .nmdr.pick.on b{color:#1f4a8a}'+
   'html .nmdbox .nmdr.w40 b{color:#b0391f}html .nmdbox .nmd40{font-size:11.5px;font-weight:800;color:#b0391f;margin:0 0 4px}');
@@ -11107,16 +10937,18 @@ window.nmRvLtAns=async function(qk,v){
 })();
 </script>
 <script>
-/* 🎯 내목표합격안 · 선생님 추천안 (2026-11-25): 학생이 고른 300점 합격 조합을 선생님이 과목별로 조정 — 학생 목표는 그대로 · cc_settings "nm_rec1_<uid>" */
+/* 🎯 내목표합격안 · 선생님 추천안 (2026-11-25): 학생이 고른 1차 합격 조합을 선생님이 과목별로 조정 — 학생 목표는 그대로 · cc_settings "nm_rec1_<uid>"
+   (2026-12-30 법무사 기준) 화면은 법마다 만점에 비춘 점수(헌법 40점 · 민법 80점 …) · 400점 만점 · 목표 272점 · 4과목 묶음마다 40점 과락 · 1문항 2점 · 저장은 지금처럼 정답률(%) */
 NM_ADV.rec={};
+const nmRecP=function(l,v){ return v==null?null:Math.round(bmPt(l,v)*10)/10; };   /* % → 점수 */
+const nmRecC=function(l,p){ const mx=bmMax(l)||100; return Math.round(p*1000/mx)/10; };   /* 점수 → % */
 window.nmRecGet=function(uid){ const v=NM_ADV.rec[uid];
   if(v===undefined){ NM_ADV.rec[uid]=null; (async function(){ try{ const r=await sb.from("cc_settings").select("value").eq("key","nm_rec1_"+uid).maybeSingle(); if(!r.error&&r.data){ const x=r.data.value; NM_ADV.rec[uid]=(typeof x==="string"?JSON.parse(x||"null"):x)||null; if(NM_ADV.rec[uid]) try{ ccAdmStuPanel(); }catch(e){} } }catch(e){} })(); return null; }
   return v; };
 window.nmRecLaws=function(){ return (window.CC_LAWS&&CC_LAWS["1차"])||[]; };
 window.nmRecLine=function(uid){ const rc=nmRecGet(uid); if(!rc||!rc.t) return "";
   let D=null; try{ D=window.nmDiagFor?nmDiagFor(uid):null; }catch(e){}
-  const parts=nmRecLaws().map(function(l){ const tg=rc.t[l]!=null?rc.t[l]:50; let cur=null; try{ if(D&&D.laws){ const i=D.laws.indexOf(l); if(i>=0&&D.S[i]&&D.S[i].score!=null) cur=D.S[i].score; } }catch(e){}
-    if(cur==null) return l+" "+tg+"점(아직 예상 없음)"; const g=Math.round((tg-cur)*10)/10; return l+" "+tg+"점"+(g>0?"(지금 예상보다 +"+g+"점 · 약 "+Math.ceil(g/2.5)+"문항)":"(이미 도달)"); });
+  const parts=nmRecLaws().map(function(l){ const tg=rc.t[l]!=null?rc.t[l]:50; let cur=null; try{ if(D&&D.laws){ const i=D.laws.indexOf(l); if(i>=0&&D.S[i]&&D.S[i].score!=null) cur=D.S[i].score; } }catch(e){}    const tp=nmRecP(l,tg); if(cur==null) return l+" "+tp+"점(아직 예상 없음)"; const g=Math.round((tp-nmRecP(l,cur))*10)/10; return l+" "+tp+"점"+(g>0?"(지금 예상보다 +"+g+"점 · 약 "+Math.ceil(g/2)+"문항)":"(이미 도달)"); });
   return "[선생님 추천안] "+parts.join(" · "); };
 window.nmRecOpen=async function(uid){
   if(!window.adminAuthed) return;
@@ -11132,49 +10964,48 @@ window.nmRecOpen=async function(uid){
       const cs='style="width:78px;text-align:center;font-size:.8rem"';
       return '<div style="display:flex;align-items:center;gap:8px;margin:8px 0 2px;color:var(--mute);font-size:.76rem;font-weight:700"><span style="flex:1"></span><span '+cs+'>설정점수</span><span '+cs+'>예상점수</span><span style="width:96px;text-align:center">수정추천점수</span></div>'+
         laws.map(function(l){ const v=base[l]!=null?base[l]:50, sv=g&&g.t&&g.t[l]!=null?g.t[l]:null, ev=window.__nmRecExp[l];
-          return '<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><b style="flex:1">'+nmAdvE(l)+'</b>'+
-            '<span '+cs+'>'+(sv!=null?sv+'점':'–')+'</span>'+
-            '<span '+cs+'>'+(ev!=null?'<b>'+ev+'점</b>':'<span style="color:var(--mute)">예상 없음</span>')+'</span>'+
-            '<span style="width:96px;display:flex;align-items:center;gap:4px"><input type="number" min="40" max="100" step="2.5" data-sj="'+nmAdvE(l)+'" value="'+v+'" oninput="nmRecSum()" style="width:70px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;text-align:right"> 점</span></div>'; }).join(""); })()+
+          return '<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><b style="flex:1">'+nmAdvE(l)+'</b>'+            '<span '+cs+'>'+(sv!=null?nmRecP(l,sv)+'점':'–')+'</span>'+
+            '<span '+cs+'>'+(ev!=null?'<b>'+nmRecP(l,ev)+'점</b>':'<span style="color:var(--mute)">예상 없음</span>')+'</span>'+
+            '<span style="width:96px;display:flex;align-items:center;gap:4px"><input type="number" min="0" max="'+bmMax(l)+'" step="2" data-sj="'+nmAdvE(l)+'" value="'+nmRecP(l,v)+'" title="'+bmMax(l)+'점 만점" oninput="nmRecSum()" style="width:70px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;text-align:right"> 점</span></div>'; }).join(""); })()+
     /* (2026-11-25) 50점 칸 밑 오른쪽 [추천안계산결과] → 누르면 계산결과 · 맨 아래는 [추천안전송]만 (그대로 두려면 ✕로 닫음) */
     '<div style="display:flex;justify-content:flex-end;margin-top:4px"><button class="mini" onclick="var e=document.getElementById(\'nmRecSum\');e.style.display=e.style.display===\'none\'?\'\':\'none\';nmRecSum();try{nmGoalChkDone(window.__nmRecUid)}catch(x){}">추천안계산결과</button></div>'+
     '<div id="nmRecSum" style="display:none;margin-top:8px;font-weight:700"></div>'+
     '<div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="mini" style="background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700" onclick="nmRecSave(\''+uid+'\')">추천안전송</button></div></div>';
   m.classList.add("on"); nmRecSum(); };
 try{ const c=new CSSStyleSheet(); c.replaceSync('html body #nmRec .nmrecbox{border:1.5px solid #1f4a8a!important}'); document.adoptedStyleSheets=document.adoptedStyleSheets.concat([c]); }catch(e){}
-window.nmRecSum=function(){   /* (2026-11-25) 추천안 계산결과 — 예상점수 기준으로 과목별 해야 할 노력 · 이 수강생 조언 (실선 박스) */
-  let t=0; const low=[], rows=[], E=window.__nmRecExp||{};
-  document.querySelectorAll('#nmRec input[data-sj]').forEach(function(i){ const l=i.getAttribute("data-sj"), v=parseFloat(i.value)||0; t+=v; if(v<40) low.push(l);
-    const ev=E[l]; rows.push({l:l,v:v,ev:ev,g:ev==null?null:Math.round((v-ev)*10)/10}); });
+window.nmRecSum=function(){   /* (2026-11-25) 추천안 계산결과 — 예상점수 기준으로 과목별 해야 할 노력 · 이 수강생 조언 (실선 박스) */  let t=0; const rows=[], E=window.__nmRecExp||{}, GP=BM_GRP.map(function(){ return 0; });
+  document.querySelectorAll('#nmRec input[data-sj]').forEach(function(i){ const l=i.getAttribute("data-sj"), v=parseFloat(i.value)||0; t+=v; const gk=bmGrpOf(l); if(gk>=0) GP[gk]+=v;
+    const evp=E[l], ev=nmRecP(l,evp); rows.push({l:l,v:v,ev:ev,evp:evp,g:ev==null?null:Math.round((v-ev)*10)/10}); });
+  const low=BM_GRP.filter(function(G,k){ return GP[k]<NMD.CUT; }).map(function(G){ return G[0]+"("+G[1].join("·")+")"; });
   const el=document.getElementById("nmRecSum"); if(!el) return; t=Math.round(t*10)/10;
   const eff=function(g){ if(g==null) return "아직 예상 없음 — 수강과 문항 풀이 기록부터 쌓기"; if(g<=0) return "이미 도달 — 지금 페이스 유지 · 틀린 문항만 점검";
     if(g<3) return "조금 남음 — 틀린 OX · 5지택일 재풀이로 마무리"; if(g<8) return "보강 필요 — 오답노트와 틀린 문항 재풀이 비중을 늘리기"; return "가장 먼저 — 이 과목 문제풀이 시간을 늘리고 매일 틀린 문항 재풀이"; };
   const need=rows.filter(function(r){ return r.g!=null&&r.g>0; }).sort(function(a,b){ return b.g-a.g; }), nsum=Math.round(need.reduce(function(a,r){ return a+r.g; },0)*10)/10;
-  const adv=need.length?need.map(function(r,k){ return (k===0?"":(k===1?" 다음으로 ":" 그다음 "))+r.l+"(+"+r.g+"점 · 약 "+Math.ceil(r.g/2.5)+"문항)"; }).join(",")+" 순서로 끌어올리면 추천안에 도달합니다.":"모든 과목이 예상점수로 추천안에 도달해 있습니다 — 지금 페이스를 유지하세요.";
+  const adv=need.length?need.map(function(r,k){ return (k===0?"":(k===1?" 다음으로 ":" 그다음 "))+r.l+"(+"+r.g+"점 · 약 "+Math.ceil(r.g/2)+"문항)"; }).join(",")+" 순서로 끌어올리면 추천안에 도달합니다.":"모든 과목이 예상점수로 추천안에 도달해 있습니다 — 지금 페이스를 유지하세요.";
   el.innerHTML='<div class="nmrecbox" style="border-radius:12px;padding:12px 14px;background:#fff">'+
     '<div style="font-weight:800;color:#1f4a8a;margin-bottom:6px">📋 추천안 계산결과</div>'+
-    '<div style="font-weight:700">합계 <span style="color:'+(t>=300?'#2f7d4f':'#c62828')+'">'+t+'점</span> / 300점'+(t<300?' · '+Math.round((300-t)*10)/10+'점 모자람':'')+'</div>'+
-    (low.length?'<div style="color:#c62828;font-weight:700">⚠ 과락선 40점 미만: '+nmAdvE(low.join(", "))+'</div>':'')+
+    '<div style="font-weight:700">합계 <span style="color:'+(t>=NMD.TOT?'#2f7d4f':'#c62828')+'">'+t+'점</span> / '+NMD.FULL+'점 (목표 '+NMD.TOT+'점)'+(t<NMD.TOT?' · '+Math.round((NMD.TOT-t)*10)/10+'점 모자람':'')+'</div>'+
+      (low.length?'<div style="color:#c62828;font-weight:700">⚠ 과락선 40점 미만: '+nmAdvE(low.join(", "))+'</div>':'')+
     '<div style="margin-top:8px;font-weight:700;font-size:.84rem">과목별 해야 할 노력 <small style="font-weight:400;color:var(--mute)">(예상점수 → 수정추천점수)</small></div>'+
-    rows.map(function(r){ return '<div style="font-size:.82rem;font-weight:400;line-height:1.6;padding:3px 0;border-top:1px dashed var(--line)">• <b>'+nmAdvE(r.l)+'</b> '+(r.ev!=null?r.ev+' → '+r.v+'점':'예상 없음 → '+r.v+'점')+(r.g!=null&&r.g>0?' <b style="color:#c62828">+'+r.g+'점</b>(약 '+Math.ceil(r.g/2.5)+'문항)':'')+'<br><span style="color:#5a6070">　'+eff(r.g)+'</span></div>'; }).join("")+
+    rows.map(function(r){ return '<div style="font-size:.82rem;font-weight:400;line-height:1.6;padding:3px 0;border-top:1px dashed var(--line)">• <b>'+nmAdvE(r.l)+'</b> '+(r.ev!=null?r.ev+' → '+r.v+'점':'예상 없음 → '+r.v+'점')+(r.g!=null&&r.g>0?' <b style="color:#c62828">+'+r.g+'점</b>(약 '+Math.ceil(r.g/2)+'문항)':'')+'<br><span style="color:#5a6070">　'+eff(r.g)+'</span></div>'; }).join("")+
     (function(){ /* (2026-11-25) 예상 70점 이상 · 설정점수보다 +15점 이상 과목이 있으면 목표합격안 변경 검토 */
-      const SET=window.__nmRecSet||{}, hi=rows.filter(function(r){ const sv=SET[r.l]; return r.ev!=null&&r.ev>=70&&sv!=null&&r.ev-sv>=15; });
+      const SET=window.__nmRecSet||{}, hi=rows.filter(function(r){ const sv=SET[r.l]; return r.evp!=null&&r.evp>=70&&sv!=null&&r.evp-sv>=15; });   /* 정답률(%) 기준 */
       if(!hi.length) return "";
-      const lst=hi.map(function(r){ return nmAdvE(r.l)+' 예상 <b>'+r.ev+'점</b>(설정 '+SET[r.l]+'점보다 +'+Math.round((r.ev-SET[r.l])*10)/10+'점)'; }).join(' · ');
-      const rec=hi.length<=2?'이 과목을 강점으로 삼는 <b>강점집중안</b>('+nmAdvE(hi.map(function(r){ return r.l; }).join(" · "))+' 90점 목표)이 더 효과적일 수 있습니다':'높은 과목이 많아 다른 과목 부담을 줄이는 <b>최소노력안</b>이 더 효과적일 수 있습니다';
+      const lst=hi.map(function(r){ const sp=nmRecP(r.l,SET[r.l]); return nmAdvE(r.l)+' 예상 <b>'+r.ev+'점</b>(설정 '+sp+'점보다 +'+Math.round((r.ev-sp)*10)/10+'점)'; }).join(' · ');
+      const rec=hi.length<=2?'이 과목을 강점으로 삼는 <b>강점집중안</b>('+nmAdvE(hi.map(function(r){ return r.l; }).join(" · "))+' 90%까지 집중)이 더 효과적일 수 있습니다':'높은 과목이 많아 다른 과목 부담을 줄이는 <b>최소노력안</b>이 더 효과적일 수 있습니다';
       return '<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#fff6e5;border:1px solid #f0c36d;font-size:.83rem;line-height:1.6">🔄 <b>목표합격안 변경 검토</b> — '+lst+'. '+rec+'.</div>'; })()+
     '<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#eef4ff;font-size:.83rem;font-weight:500;line-height:1.6">💬 <b>이 수강생 조언</b> — '+nmAdvE(adv)+(need.length?' (합계 +'+nsum+'점)':'')+'</div></div>'; };
 window.nmRecSave=async function(uid,del){
   let o=null;
-  if(!del){ o={t:{},at:new Date().toISOString()}; let t=0, bad=false; document.querySelectorAll('#nmRec input[data-sj]').forEach(function(i){ const v=parseFloat(i.value); if(!(v>=40&&v<=100)) bad=true; o.t[i.getAttribute("data-sj")]=v; t+=v||0; });
-    if(bad){ alert("과목마다 40점 ~ 100점 사이로 넣어 주세요 (40점 미만은 과락입니다)"); return; }
-    if(t<300&&!confirm("합계가 "+Math.round(t*10)/10+"점으로 300점이 안 됩니다. 그래도 저장할까요?")) return; }
+  if(!del){ o={t:{},at:new Date().toISOString()}; let t=0, bad=false; document.querySelectorAll('#nmRec input[data-sj]').forEach(function(i){ const l=i.getAttribute("data-sj"), v=parseFloat(i.value); if(!(v>=0&&v<=bmMax(l))) bad=true; o.t[l]=nmRecC(l,v||0); t+=v||0; });
+    if(bad){ alert("법마다 0점부터 그 법의 만점까지 넣어 주세요 (예: 헌법 40점 · 민법 80점)"); return; }
+    if(t<NMD.TOT&&!confirm("합계가 "+Math.round(t*10)/10+"점으로 목표 "+NMD.TOT+"점이 안 됩니다. 그래도 저장할까요?")) return; }
   try{ const r=del?await sb.from("cc_settings").delete().eq("key","nm_rec1_"+uid):await sb.from("cc_settings").upsert([{key:"nm_rec1_"+uid,value:JSON.stringify(o),updated_at:new Date().toISOString()}],{onConflict:"key"}); if(r.error) throw r.error; }
   catch(e){ alert("저장하지 못했습니다 — "+ccErr(e)); return; }
   NM_ADV.rec[uid]=o; document.getElementById("nmRec").classList.remove("on");
   /* (2026-11-25) 저장하면 학생에게 「선생님이 목표를 추천했습니다」 조언으로 보냄 → 학생이 [추천수용 | 내안유지] */
-  if(!del){ try{ const laws=nmRecLaws(), sum=Math.round(laws.reduce(function(a,l){ return a+(o.t[l]||0); },0)*10)/10;
-      const msg="선생님이 목표를 추천했습니다 — "+laws.map(function(l){ return l+" "+o.t[l]+"점"; }).join(" · ")+" (합계 "+sum+"점)\n추천을 받아들이면 "+ccDiagNm((typeof nmAdvPf==="function"&&nmAdvPf(uid)||{}).track)+"과 오늘의 합격조언이 이 목표에 맞춰 바뀝니다.";
+  if(!del){ try{ const laws=nmRecLaws(), sum=Math.round(laws.reduce(function(a,l){ return a+(nmRecP(l,o.t[l])||0); },0)*10)/10;
+        const msg="선생님이 목표를 추천했습니다 — "+laws.map(function(l){ return l+" "+nmRecP(l,o.t[l])+"점"; }).join(" · ")+" (합계 "+sum+"점)\n추천을 받아들이면 "+ccDiagNm((typeof nmAdvPf==="function"&&nmAdvPf(uid)||{}).track)+"과 오늘의 합격조언이 이 목표에 맞춰 바뀝니다.";
       const r2=await sb.from("cc_advice").insert({user_id:uid,kind:"rec",msg:msg,act:null}).select().single(); if(!r2.error&&r2.data) NM_ADV.all.unshift(r2.data); }catch(e){ console.warn("[추천안 발송]",e); } }
   toast(del?"선생님 추천안을 지웠습니다":"선생님 추천안을 저장하고 학생에게 보냈습니다 — 학생이 [추천수용 | 내안유지]를 고릅니다"); try{ ccAdmStuPanel(); }catch(e){} try{ nmAdvSentRefresh(); }catch(e){} };
 </script>
@@ -11212,7 +11043,7 @@ window.nmRecStatus=function(uid,L){
   return '<small style="font-weight:700;color:'+(d.d==="ok"?'#2f7d4f':'#6b7280')+'">· '+(d.d==="ok"?'학생 수용':'학생 내안 유지')+' '+ccMD(new Date(d.at))+'</small>'; };
 </script>
 <script>
-/* 🎯 목표합격안 진단 시기 (2026-11-25): 1차 필수 단계를 5과목 모두 마치면 관리자에게 신호 — [추천안계산결과]로 진단하면 꺼지고, 다음 단계가 끝나면 다시 뜸
+/* 🎯 목표합격안 진단 시기 (2026-11-25): 1차 필수 단계를 모든 과목에서 마치면 관리자에게 신호 — [추천안계산결과]로 진단하면 꺼지고, 다음 단계가 끝나면 다시 뜸
    기록: cc_settings "nm_rec1chk_<uid>" = {si:마지막으로 진단한 단계, at} */
 try{ NM_ADV_KIND.goalchk="목표합격안 진단"; }catch(e){}
 NM_ADV.chk={};
@@ -11956,7 +11787,7 @@ html body .st.mynote button.lgo{display:inline-block!important;padding:9px 18px!
 /* ▶ 강의 보러 가기 (2026-12-07) — 「📷 나의노트 올리기」 자리를 바꿈
    · 누르면 시대에듀 내강의실을 새 창으로 열고, 누른 때를 서버에 남김 (cc_lec_go)
    · 그 강의를 수강완료 체크하면 서버가 강의시간을 계산해 명예의 전당 공부시간에 더함 (cc_lec_done) — 계산식은 서버 SQL (수강생에게 보이지 않음) */
-window.CC_MYCLASS_URL="https://www.sdedu.co.kr/cp/?cat_id=001092";   /* 시대에듀 법무사 홈페이지 — 수강생이 여기서 내강의실로 감 (2026-12-10) */
+window.CC_MYCLASS_URL="https://www.sdedu.co.kr/cp/?cat_id=001132"; /* 시대에듀 법무사 홈페이지 — 수강생이 여기서 내강의실로 감 (2026-12-30 노무사 주소 001092 → 법무사 001132) */
 (function(){
   const live=function(){ return typeof sb!=="undefined"&&sb&&typeof ccUid!=="undefined"&&ccUid&&!window.ccPreview&&!window.ccViewUid; };
   const J=function(x){ return String(x).replace(/\\/g,"\\\\").replace(/'/g,"\\'"); };
@@ -12174,10 +12005,7 @@ window.ccBackup=async function(){
   const E=function(x){ return String(x==null?"":x).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
   window.__nxOD=window.__nxOD||{};
   const saved=function(t){ let pl=null; try{ pl=ccPlanOf(t); }catch(e){}
-    let o=(pl&&pl.pend&&pl.pend.order)||(pl&&pl.order)||(CC_LAWS[t]||[]).slice();
-    const opt=(t==="2차"&&typeof nmOpt2==="function")?nmOpt2():null, OP=CC_OPT&&CC_OPT["2차"]||[];
-    o=o.filter(function(l){ return !(t==="2차"&&OP.indexOf(l)>=0&&l!==opt); });
-    (CC_LAWS[t]||[]).forEach(function(l){ if(o.indexOf(l)<0&&!(t==="2차"&&OP.indexOf(l)>=0&&l!==opt)) o.push(l); });
+    let o=(pl&&pl.pend&&pl.pend.order)||(pl&&pl.order)||(CC_LAWS[t]||[]).slice();    (CC_LAWS[t]||[]).forEach(function(l){ if(o.indexOf(l)<0) o.push(l); });
     return o; };
   const cur=function(t){ return window.__nxOD[t]||saved(t); };
   const same=function(a,b){ return a.length===b.length&&a.every(function(x,i){ return x===b[i]; }); };
@@ -12190,7 +12018,7 @@ window.ccBackup=async function(){
   window.nxOrdUndo=function(t){ delete window.__nxOD[t]; try{ nxRender(); }catch(e){} };
   window.nxOrdSave=function(t){ const d=window.__nxOD[t]; if(!d) return;
     try{ const pl=ccPlanOf(t), pd=pl.pend||{}; pd.from=ccISO(ccAddDays(ccToday(),1)); 
-      const full=d.slice(); (pl.order||[]).forEach(function(l){ if(full.indexOf(l)<0) full.push(l); });   /* 고르지 않은 선택과목은 뒤에 그대로 */
+      const full=d.slice(); (pl.order||[]).forEach(function(l){ if(full.indexOf(l)<0) full.push(l); });   
       pd.order=full; pl.pend=pd; ccPlanWrite(t,pl); try{ ccSaveState(); }catch(e){} }catch(e){ console.warn(e); }
     delete window.__nxOD[t]; try{ toast("과목 순서를 바꿨습니다"); }catch(e){} try{ nxRender(); }catch(e){} };
   /* 끌기 */
@@ -12263,7 +12091,7 @@ html:has(#engview.open){overflow:hidden!important}   /* (2026-12-15) 학습화�
   'html .nmdbox .nmdsel3{margin-top:4px;border:1.5px solid #2d5aa0;color:#2d5aa0;background:#fff;border-radius:7px;padding:2px 10px;font-size:13px;font-weight:800;cursor:pointer}'+
   'html .nmdbox .nmdmine{display:inline-block;margin-top:4px;background:#2d5aa0;color:#fff;border-radius:7px;padding:3px 8px;font-size:12.5px;font-weight:900}'+
   'html .nmdbox table.nmdtb b.bl{color:rgb(0,70,210)!important;-webkit-text-fill-color:rgb(0,70,210)!important}html .nmdbox table.nmdtb b.rd{color:rgb(210,0,0)!important}html .nmdbox table.nmdtb b.gr{color:rgb(0,140,40)!important}html .nmdbox table.nmdtb .mu{color:#666!important;-webkit-text-fill-color:#666!important;font-size:13px;font-weight:600}'+
-  'html .nmdbox table.nmdtb td.pick{cursor:pointer}html .nmdbox table.nmdtb td.pick:hover{background:#eaf1fb}'+
+  
   '@media(max-width:520px){html .nmdbox table.nmdtb{font-size:12.5px}html .nmdbox table.nmdtb th,html .nmdbox table.nmdtb td{padding:5px 2px}}');
   document.adoptedStyleSheets=document.adoptedStyleSheets.concat([c]); }catch(e){} })();
 </script>
@@ -12390,7 +12218,7 @@ window.nd2Tab=function(k){ try{ document.querySelectorAll('#nmdModal .nd2tab').f
 <script>
 /* (2026-12-15) 화면 점검 ①② — 합격진단 표의 긴 낱말에 줄바꿈 자리(wbr)를 넣어 휴대폰에서 글자가 겹치지 않게 */
 (function(){
-  const W=[["합격기준점수","합격기준","점수"],["현재채점점수","현재채점","점수"],["점수차이","점수","차이"],["상태진단","상태","진단"],["인사노무관리론","인사노무","관리론"],["경영조직론","경영","조직론"],["행정쟁송법","행정","쟁송법"],["민사소송법","민사","소송법"],["최소노력안","최소","노력안"],["강점집중안","강점","집중안"],["현재점수","현재","점수"],["사회보험법","사회","보험법"],["경영학개론","경영학","개론"],["필요문제수","필요","문제수"],["필요점수","필요","점수"]];
+  const W=[["합격기준점수","합격기준","점수"],["현재채점점수","현재채점","점수"],["점수차이","점수","차이"],["상태진단","상태","진단"],["민사소송법","민사","소송법"],["최소노력안","최소","노력안"],["강점집중안","강점","집중안"],["현재점수","현재","점수"],["필요문제수","필요","문제수"],["필요점수","필요","점수"]];
   const fix=function(root){ root.querySelectorAll("table th, table td").forEach(function(c){ if(c.dataset.wbr) return; c.dataset.wbr="1";
       const tw=document.createTreeWalker(c,NodeFilter.SHOW_TEXT), T=[]; while(tw.nextNode()) T.push(tw.currentNode);
       T.forEach(function(n){ let t=n.textContent; if(!W.some(function(w){ return t.indexOf(w[0])>=0; })) return;
@@ -12539,9 +12367,9 @@ window.nmMemoEndUI=function(nxb,close,finish){
   window.ccMock1How=function(){ HOWON=!HOWON; list(); };
   try{ const st=document.createElement("style"); st.textContent='html body #mk1 .bar .mk1hb{font:inherit;font-size:14px;font-weight:800;padding:5px 14px;border-radius:9px;border:1.5px solid #C9A227!important;background:#fff!important;color:rgb(0,70,210)!important;cursor:pointer}html body #mk1 .mk1how{margin:0 0 14px;padding:14px 18px;border:1.5px solid #ddd5bf;border-radius:12px;background:#fffdf6!important;color:#000!important;font-size:15px;font-weight:700;line-height:1.9}html body #mk1 .mk1how b{color:rgb(0,70,210)}'; document.head.appendChild(st); }catch(e){}
   /* ── 회차 · 과목 목록 ── */
-  /* (2026-12-16) 회차를 펼치면 마지막 과목 바로 밑에 「제N회 전체 성적」 — 처음 응시한 점수 · 과목별 40점 미만 과락 · 5과목 모두 응시하면 판정(과락 / 총점 300점 미만 / 합격권) */
+  /* (2026-12-16 · 2026-12-30 법무사 기준) 회차를 펼치면 마지막 과목 바로 밑에 「제N회 전체 성적」 — 처음 응시한 점수(법마다 만점에 비춘 점수) · 4과목(묶음)마다 40점 미만 과락 · 모든 법을 응시하면 판정(과락 / 총점 272점 미만 / 합격권) */
   /* (2026-12-16) 제N회 분석 — 처음 응시한 기록으로: 1. 채점현황(과목 · 많이 틀린 단원) 2. 지금 점수에서 가장 가까운 합격조합(가장 먼 과목의 거리가 가장 작은 조합) 3. 대안 */
-  const chN=function(c){ c=String(c||"").trim(); return /보험료징수/.test(c)?"보험료징수법":(c||"기타"); };
+  const chN=function(c){ c=String(c||"").trim(); return c||"기타"; };
   const josa=function(w){ const c=String(w).charCodeAt(String(w).length-1)-0xAC00; return (c>=0&&c<11172&&c%28)?"이":"가"; };
   const ana=function(r,S,V,G){ const rows=[], blankS=[], topW=[];
     const gp=function(i){ if(!G) return '<td class="nt">—</td>'; const t=G[SUBJ[i]], v=V[i]; if(v===null||t==null) return '<td class="nt">—</td>'; const q=Math.max(0,Math.round((t-v)*10)/10); return q?'<td><span class="ct">목표까지 '+q+'점 더</span></td>':'<td><b>달성</b></td>'; };
@@ -12591,30 +12419,35 @@ window.nmMemoEndUI=function(nxb,close,finish){
     /* (2026-12-16) 과목 줄처럼 「제N회 응시결과」 줄 · [결과보기]를 누르면 아래에 펼침 · 한 번 더 누르면 접힘 */
     const head='<tr class="toth"><td class="sj">제'+r+'회 응시결과</td><td></td><td><button class="b2" onclick="ccMock1Tot('+r+')">결과보기</button></td></tr>';
     if(!TOTON[r]) return head;
-    const all=V.every(function(v){ return v!==null; }), cut=V.some(function(v){ return v!==null&&v<40; });
-    /* (2026-12-16) 평균 대신 총점 (5과목 모두 응시하면 · 합격 기준 300점) */
-    const sum=all?Math.round(V.reduce(function(a,b){ return a+b; },0)*10)/10:null;
-    const cell=function(v){ if(v===null) return '<td class="nt">미응시</td>'; return '<td'+(v<40?' class="ct"':'')+'>'+(v?v+'점':'')+(v<40?(v?' ':'')+'과락':'')+'</td>'; };
+    const PT=V.map(function(v,i){ return v===null?null:Math.round(bmPt(SUBJ[i],v)*10)/10; });   /* 정답률(%) → 그 법의 만점에 비춘 점수 */
+    const all=V.every(function(v){ return v!==null; });
+    /* 4과목(묶음)마다 40점 미만이면 과락 — 묶음 안의 법을 모두 응시했을 때 */
+    const CUTG=BM_GRP.map(function(G,g){ let t=0, ok=true; SUBJ.forEach(function(s,i){ if(bmGrpOf(s)!==g) return; if(PT[i]===null) ok=false; else t+=PT[i]; }); return ok&&t<NMD.CUT?G[0]:null; }).filter(Boolean);
+    const cut=CUTG.length>0;
+    /* 총점 (모든 법을 응시하면 · 400점 만점 · 목표 272점) */
+    const sum=all?Math.round(PT.reduce(function(a,b){ return a+b; },0)*10)/10:null;
+    const cell=function(v,i){ if(v===null) return '<td class="nt">미응시</td>'; return '<td>'+PT[i]+' / '+bmMax(SUBJ[i])+'점</td>'; };
     /* (2026-12-16) 내 합격조합(1차 합격 진단에서 고른 조합)의 과목별 목표점수 대비 조언 — 목표까지 몇 점 (문항 수로 쓰지 않음) */
     let G=null; try{ const L=JSON.parse(localStorage.getItem("cc_learnlog")||"{}")||{}; if(L.goal1&&L.goal1.t) G=L.goal1.t; }catch(e){}
     /* 현재 진행중인 합격조합 이름 — 1차 합격 진단과 같게 (선생님 추천안으로 수락 = 추천 조합) */
     let GN=""; try{ const LL=JSON.parse(localStorage.getItem("cc_learnlog")||"{}")||{}, gk=LL.goal1&&LL.goal1.key;
       if(gk){ const D=window.nmDiag?nmDiag(LL):null, p=D&&D.plans&&D.plans.find(function(p){ return p.key===gk||(p.alias||[]).indexOf(gk)>=0||(gk==="rec"&&p.rec); }); GN=p?p.name:(LL.goal1.name||""); } }catch(e){}
     let GR="", GA="";
-    if(G){ const gapQ=V.map(function(v,i){ const t=G[SUBJ[i]]; if(v===null||t==null) return null; return Math.max(0,Math.round((t-v)*10)/10); });
-      const gs=300, gd=sum!==null?Math.max(0,Math.round((gs-sum)*10)/10):null;
-      GR='<tr><th class="rl">합격조합상 목표점수</th>'+SUBJ.map(function(s){ return '<td>'+(G[s]!=null?G[s]+'점':'—')+'</td>'; }).join("")+'<td class="av">'+gs+'점</td></tr>'+
+    if(G){ const GP=SUBJ.map(function(s){ return G[s]!=null?Math.round(bmPt(s,G[s])*10)/10:null; });
+      const gapQ=V.map(function(v,i){ const t=GP[i]; if(v===null||t==null) return null; return Math.max(0,Math.round((t-PT[i])*10)/10); });
+      const gs=NMD.TOT, gd=sum!==null?Math.max(0,Math.round((gs-sum)*10)/10):null;
+      GR='<tr><th class="rl">합격조합상 목표점수</th>'+SUBJ.map(function(s,i){ return '<td>'+(GP[i]!=null?GP[i]+'점':'—')+'</td>'; }).join("")+'<td class="av">'+gs+'점</td></tr>'+
          '<tr><th class="rl">합격조합과 차이</th>'+gapQ.map(function(q){ return q===null?'<td class="nt">—</td>':(q?'<td class="ct">목표까지 '+q+'점 더</td>':'<td><b>달성</b></td>'); }).join("")+(gd===null?'<td class="av nt">—</td>':(gd?'<td class="av ct">'+gd+'점</td>':'<td class="av"><b>달성</b></td>'))+'</tr>';
       let mi=-1; gapQ.forEach(function(q,i){ if(q!==null&&q>0&&(mi<0||q>gapQ[mi])) mi=i; });
       GA='<div class="jd">'+(mi>=0?'현재 진행중인 합격조합에서 가장 낮은 과목 : <span class="ct" style="font-weight:800">'+E(SUBJ[mi])+'</span>':(gapQ.some(function(q){ return q!==null; })?'<b>응시한 과목 모두 목표에 도달했습니다</b>':''))+'</div>'; }
     else GA='<div class="jd"><span class="nt">'+ccDiagNm()+'에서 합격조합을 고르면 목표 대비 조언이 함께 표시됩니다</span></div>';
     let J;
-    if(!all) J='<span class="nt">5과목을 모두 응시하면 표시됩니다</span>';
-    else if(cut) J='<span class="ct" style="font-weight:800">더 많은 노력이 필요합니다.</span>';
-    else if(sum<300) J='<span class="ct" style="font-weight:800">총점 300점 미만</span>';
+    if(!all) J='<span class="nt">모든 과목을 응시하면 표시됩니다</span>';
+    else if(cut) J='<span class="ct" style="font-weight:800">더 많은 노력이 필요합니다.</span> <span class="ct">(과락: '+CUTG.join(' · ')+')</span>';
+    else if(sum<NMD.TOT) J='<span class="ct" style="font-weight:800">총점 '+NMD.TOT+'점 미만</span>';
     else J='<b>합격권</b>';
     return head+'<tr class="tot"><td colspan="3"><div class="tt">📊 제'+r+'회 전체 성적'+(GN?' <small>(현재 진행중인 합격조합: '+E(GN)+')</small>':'')+'</div>'+
-      '<table class="tg"><tr><th class="rl"></th>'+SUBJ.map(function(s){ return '<th>'+E(s)+'</th>'; }).join("")+'<th class="av">총점</th></tr><tr><th class="rl">제'+r+'회 점수</th>'+V.map(cell).join("")+'<td class="av">'+(sum!==null?sum+'점':'—')+'</td></tr>'+GR+'</table>'+
+      '<table class="tg"><tr><th class="rl"></th>'+SUBJ.map(function(s){ return '<th>'+E(s)+'</th>'; }).join("")+'<th class="av">총점</th></tr><tr><th class="rl">제'+r+'회 점수</th>'+V.map(cell).join("")+'<td class="av">'+(sum!==null?sum+' / '+NMD.FULL+'점':'—')+'</td></tr>'+GR+'</table>'+
       '<div class="jd">판정: '+J+'</div>'+ana(r,S,V,G)+'</td></tr>'; };
   try{ const st=document.createElement("style"); st.textContent='html body #mk1 tr.tot>td{padding:12px 16px!important;border:2px solid #C9A227!important;background:#fffdf6!important;text-align:left;cursor:default}html body #mk1 tr.tot .tt{font-size:16px;font-weight:800;margin-bottom:8px;color:#000}html body #mk1 tr.tot .tt small{font-size:13px;font-weight:700;color:#555}html body #mk1 table.tg{width:100%;border-collapse:collapse;text-align:center;font-size:14.5px;font-weight:700;color:#000}html body #mk1 table.tg th,html body #mk1 table.tg td{padding:7px!important;border:1px solid #ddd5bf!important;text-align:center}html body #mk1 table.tg th{background:#f3f0e8!important}html body #mk1 table.tg .av{background:#eef3ff!important}html body #mk1 table.tg th.rl{background:#f3f0e8!important;white-space:nowrap;width:1%}html body #mk1 tr.tot .an{margin-top:14px;padding-top:12px;border-top:1.5px dashed #ddd5bf}html body #mk1 tr.tot .ah{font-size:16px;font-weight:800;color:#000}html body #mk1 tr.tot .a1{font-size:15.5px;font-weight:800;margin:12px 0 4px;color:#000}html body #mk1 tr.tot .ad{font-size:14.5px;font-weight:700;line-height:1.8;color:#000}html body #mk1 table.tw td{text-align:left!important;line-height:1.8}html body #mk1 table.tw td.sjn{text-align:center!important}html body #mk1 tr.tot td.bl{color:rgb(0,70,210)!important}html body #mk1 tr.tot .ct{color:rgb(210,0,0)!important}html body #mk1 tr.tot .ok,html body #mk1 tr.tot .okg{color:rgb(0,155,45)!important;font-weight:800}html body #mk1 tr.tot .nt{color:#888!important}html body #mk1 tr.tot .jd{margin-top:8px;font-size:14.5px;font-weight:700;color:#000}'; document.head.appendChild(st); }catch(e){}
   const list=function(){ const m=box(); const S=rd().a||{};
@@ -12953,7 +12786,7 @@ html body #nxHofCol#nxHofCol .how summary{font-size:15px!important;color:#000!im
 #bmRoom .qa[disabled]{background:#b9c2d3;cursor:not-allowed}
 #bmRoom .qa .bd{display:inline-block;background:rgb(210,0,0);color:#fff;border-radius:10px;font-size:13px;padding:0 7px;margin-left:6px}
 #bmRoom .chat{margin-top:12px;border:1.5px solid #c3cad6;border-radius:12px;padding:10px}
-/* (2026-12-25) 노무사에서 따라온 옛 AI 대화창 규칙(.chat{position:fixed;display:none})이 1:1 즉문즉답 창을 숨기던 것을 되돌림 */
+/* (2026-12-25) 옛 AI 대화창 규칙(.chat{position:fixed;display:none})이 1:1 즉문즉답 창을 숨기던 것을 되돌림 */
 #bmRoom .chat{display:block;position:static;width:auto;height:auto;background:#fff;box-shadow:none;overflow:visible;z-index:auto;animation:none}
 #bmRoom .chat .ch{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:15px}
 #bmRoom .chat .ch small{font-size:13px;color:#555;font-weight:700}

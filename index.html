@@ -18,11 +18,11 @@ window.ccIga=function(w){ w=String(w||""); const ch=w.slice(-1), c=w.charCodeAt(
 @media(min-width:1300px) and (max-width:1599.98px){:root{zoom:1.12;--z:1.12}}
 html body #toast.toast{z-index:100000!important}</style>
 <meta charset="UTF-8">
-<meta name="cc-build" content="2026-12-30 노무사 흔적 완전 정리 · 2차 합격진단 법무사 기준">
+<meta name="cc-build" content="2026-12-30 노무사 흔적 완전 정리 · 2차 합격진단 법무사 기준 · 바로합격반→즉문즉답반">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* ===== 바로합격반 서버 연결 설정 (careclass · Supabase) ===== */
+/* ===== 즉문즉답반 서버 연결 설정 (careclass · Supabase) ===== */
 window.CC={
   url:"https://iapjiagiiokpeswrglva.supabase.co",
   key:"sb_publishable_iUCJ60kWuVJszOEK5Mw7Vw_unDs8dN4",
@@ -795,7 +795,7 @@ html body #nxMine#nxMine .flow .st.mynote{display:flex;align-items:center;gap:14
       <div class="gerr" id="gerr"></div>
       <button class="btn gbtn" onclick="ccLogin()">로그인 →</button>
       <a href="#" class="gforgot" onclick="ccForgotOpen();return false">비밀번호를 잊으셨나요?</a>
-      <button class="quickbtn" onclick="openUpgrade()">⭐ 처음 오셨나요? 바로합격반 신청하기 →</button>
+      <button class="quickbtn" onclick="openUpgrade()">⭐ 처음 오셨나요? 즉문즉답반 신청하기 →</button>
       
     </div>
     <div id="gForgot" style="display:none">
@@ -869,7 +869,7 @@ html body #nxMine#nxMine .flow .st.mynote{display:flex;align-items:center;gap:14
     </div>
 
 
-    <div class="cctrk"><button class="mini" id="ccTk1" onclick="ccAdminTrack('1차')">1차 바로합격반 수강생</button><button class="mini" id="ccTk2" onclick="ccAdminTrack('2차')">2차 바로합격반 수강생</button><span class="ccchk" style="align-self:center">1차+2차 수강생은 양쪽에 모두 나옵니다</span></div>
+    <div class="cctrk"><button class="mini" id="ccTk1" onclick="ccAdminTrack('1차')">1차 즉문즉답반 수강생</button><button class="mini" id="ccTk2" onclick="ccAdminTrack('2차')">2차 즉문즉답반 수강생</button><span class="ccchk" style="align-self:center">1차+2차 수강생은 양쪽에 모두 나옵니다</span></div>
     <div class="akpis" style="margin-top:14px">
       <div class="akpi"><b id="akTotal">0</b><span>총 수강생</span></div>
       <div class="akpi"><b id="akToday">0</b><span>오늘 접속</span></div>
@@ -947,7 +947,7 @@ html body #nxMine#nxMine .flow .st.mynote{display:flex;align-items:center;gap:14
 </div>
     <div class="userchip" id="userchip" style="display:none">
       <span id="uinfo"></span>
-      <span class="ubadge">바로합격반</span>
+      <span class="ubadge">즉문즉답반</span>
     </div>
     <div class="top-stats">
       <div class="tstat"><div class="v">D-<em id="dday">164</em></div><div class="l" id="ddayLabel">법무사 1차</div></div>
@@ -1143,10 +1143,10 @@ function openChooser(k, kicker, title, cats){
   var banner=document.getElementById("ecBanner");
   if(banner) banner.innerHTML = single
     ? '<b style="color:#C9A227">단과반</b> — 학습엔진은 <b>하나 열 때마다 10만 원</b>씩 결제합니다.'
-    : '<b style="color:#5ec98f">바로합격반</b> — 모든 학습엔진을 <b>무료</b>로 이용합니다.';
+    : '<b style="color:#5ec98f">즉문즉답반</b> — 모든 학습엔진을 <b>무료</b>로 이용합니다.';
   document.getElementById("ecGrid").innerHTML=cats.map(function(c){
     var sub=c.sub?('<span class="ecsub">'+c.sub+'</span>'):'';
-    var price = single ? '<span class="ecprice pay">10만 원</span>' : '<span class="ecprice free">바로합격반 무료</span>';
+    var price = single ? '<span class="ecprice pay">10만 원</span>' : '<span class="ecprice free">즉문즉답반 무료</span>';
     if(c.ready) return '<button class="eccard ready" onclick="openEngWithCat(\''+k+'\',\''+c.name+'\')"><span class="ecnm">'+c.name+'</span>'+sub+price+'<span class="ecgo">'+(single?'결제하고 열기 →':'열기 →')+'</span></button>';
     return '<button class="eccard blank" onclick="ecBlank(\''+c.name+'\')"><span class="ecnm">'+c.name+'</span>'+sub+price+'<span class="ecwait">컨펌 후 등록</span></button>';
   }).join("");
@@ -1154,7 +1154,7 @@ function openChooser(k, kicker, title, cats){
 }
 function closeChooser(){ document.getElementById("engChooser").classList.remove("open"); }
 function openEngWithCat(k, cat){
-  if(isSingle()){ if(!confirm(cat+" "+(k==="sel"?"객관식":"사례형 진도별")+" 학습엔진 — 이용료 10만 원을 결제하고 여시겠습니까?\n(바로합격반은 모든 엔진이 무료입니다 · 실제 결제는 컨펌 후 PG 연결)")) return; }
+  if(isSingle()){ if(!confirm(cat+" "+(k==="sel"?"객관식":"사례형 진도별")+" 학습엔진 — 이용료 10만 원을 결제하고 여시겠습니까?\n(즉문즉답반은 모든 엔진이 무료입니다 · 실제 결제는 컨펌 후 PG 연결)")) return; }
   closeChooser(); window.matchSubject=cat; openEngine(k);
   document.getElementById("engtitle").textContent=(k==="sel"?"객관식":"사례형 진도별")+" · "+cat+(isSingle()?" · 단과 10만원":"")+" (데모)";
 }
@@ -1341,7 +1341,7 @@ function rebalance(){
   });
   document.getElementById("grid").scrollIntoView({behavior:"smooth",block:"center"});
 }
-// ---------- 로그인 · 신청 · 진도 저장 (바로합격반 서버: Supabase) ----------
+// ---------- 로그인 · 신청 · 진도 저장 (즉문즉답반 서버: Supabase) ----------
 let user=null;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(CC.url,CC.key):null;
 window.ccSb=sb;  /* 학습엔진(iframe)에서 쓰는 Supabase 연결 — 강의노트 파일 올리기 등 */
@@ -1372,7 +1372,7 @@ async function ccFlush(){
     if(rows.length){ const r=await sb.from("cc_progress").upsert(rows,{onConflict:"user_id,key"}); if(r.error) throw r.error; }
     if(dels.length){ const r=await sb.from("cc_progress").delete().eq("user_id",uid).in("key",dels); if(r.error) throw r.error; }
   }catch(e){
-    console.warn("[바로합격반] 진도 저장 실패 — 다시 시도합니다",e);
+    console.warn("[즉문즉답반] 진도 저장 실패 — 다시 시도합니다",e);
     if(ccUid===uid){ keys.forEach(function(k){ ccPend[k]=1; }); clearTimeout(ccTimer); ccTimer=setTimeout(ccFlush,15000); }
   }
 }
@@ -1478,7 +1478,7 @@ function applyUser(u){
   chip.style.display="flex";
   document.getElementById("uinfo").innerHTML=`<b>${u.name}</b> · ${u.type||""} ${u.round||""}`;
   const badge=document.querySelector(".ubadge");   /* 배지는 홈 「오늘의 합격조언」 옆으로 옮겨짐 (2026-11-11) */
-  if(badge){ badge.textContent="바로합격반 · "+(u.track||"2차")+" 트랙";badge.classList.remove("single"); }
+  if(badge){ badge.textContent="즉문즉답반 · "+(u.track||"2차")+" 트랙";badge.classList.remove("single"); }
   applyPlanLocks();
   if(window.nxAfterLogin) setTimeout(nxAfterLogin,400);   /* (2026-12-17 겹 정리로 이 안에) 로그인 뒤 나의 학습 · 첫 화면 */
 }
@@ -1525,7 +1525,7 @@ async function ccAfterAuth(au){
   }
   if(pf.withdrawn_at){
     try{ await sb.auth.signOut(); }catch(e){}
-    const e2=new Error("바로합격반 수강이 종료된 계정입니다"); e2.ccHtml=ccWdNotice(pf); throw e2;
+    const e2=new Error("즉문즉답반 수강이 종료된 계정입니다"); e2.ccHtml=ccWdNotice(pf); throw e2;
   }
   if(pf.hold_msg){   /* (2026-12-23) 가입승인 보류: 관리자가 정한 사유를 로그인 화면에 띄움 */
     try{ await sb.auth.signOut(); }catch(e){}
@@ -1599,22 +1599,22 @@ function upsell(feat){
 }
 let upgApplied=false;
 function openUpgrade(feat){
-  const fmsg=feat?('🔒 <b class="upfeat">'+feat+'</b>은(는) 바로합격반 전용 기능입니다.<br>'):'';
+  const fmsg=feat?('🔒 <b class="upfeat">'+feat+'</b>은(는) 즉문즉답반 전용 기능입니다.<br>'):'';
   document.getElementById("upBody").innerHTML=`
-    <h3>바로합격반 회원가입</h3>
-    <div style="margin:4px 0 14px;padding:12px 14px;border:1px solid var(--gold);border-radius:10px;background:rgba(232,185,60,.10);line-height:1.7;font-size:.92rem">${fmsg}<div>📌 <b>시대에듀 법무사 수강자</b>만 이용가능</div><div>· 시대에듀 수강신청 → 바로합격 회원가입</div><div>· <b>성명</b>과 <b>연락처</b>로 수강여부 확인</div><div>· 임시비번 <b>연락처</b>로 전송</div><div>· 로그인 시 아이디는 <b>연락처 번호</b></div></div>
+    <h3>즉문즉답반 신청 · 계정 발급</h3>
+    <div style="margin:4px 0 14px;padding:12px 14px;border:1px solid var(--gold);border-radius:10px;background:rgba(232,185,60,.10);line-height:1.7;font-size:.92rem">${fmsg}<div>📌 <b>시대에듀 법무사 수강자</b>만 이용가능</div><div>· 시대에듀 수강신청 → 즉문즉답반 신청</div><div>· <b>성명</b>과 <b>연락처</b>로 수강여부 확인</div><div>· 임시비번 <b>연락처</b>로 전송</div><div>· 로그인 시 아이디는 <b>연락처 번호</b></div></div>
     <label>성명</label><input id="upName" type="text" maxlength="20" autocomplete="name" placeholder="시대에듀 가입 시 이름과 같은 이름">
     <label>회원가입시 연락처</label><input id="upPhone" type="tel" placeholder="010-0000-0000" maxlength="13" autocomplete="tel">
     <label>연락처 확인</label><input id="upPhone2" type="tel" placeholder="연락처를 한 번 더 적어 주세요" maxlength="13" autocomplete="off">
     <label>사용할 닉네임 <small style="font-weight:500;color:var(--mute)">(한글 · 영문 모두 사용 가능)</small></label><input id="upNick" type="text" placeholder="예: 합격가자, Passer" maxlength="10" spellcheck="false">
     <div class="uperr" id="uperr"></div>
-    <button class="btn gbtn" id="upSend" onclick="submitUpgrade()">바로합격반 신청하기 →</button>`;
+    <button class="btn gbtn" id="upSend" onclick="submitUpgrade()">즉문즉답반 신청하기 →</button>`;
   document.getElementById("upmodal").classList.add("open");
   if(window.ccUpDraftFill) ccUpDraftFill();   /* (2026-12-17 겹 정리로 이 안에) */
 }
 function upgDoneView(){
   return `
-    <h3>바로합격반 회원가입이 접수되었습니다</h3>
+    <h3>즉문즉답반 신청이 접수되었습니다</h3>
     <div id="upHold" style="margin:0 0 12px;padding:12px 14px;border:2px solid rgb(210,0,0);border-radius:10px;background:#fff5f5;color:rgb(210,0,0);font-weight:800;font-size:15px;line-height:1.7">지금은 기술적 문제를 바로잡기 위하여 가입승인이 보류되고 있습니다. 바로 잡는 즉시 가입절차를 완료하겠습니다.</div>
     <div class="updone">
        1. 접수 후 <b>영업일 기준 3일 이내</b>에 처리합니다.<br>
@@ -1665,9 +1665,9 @@ function ccWdNotice(pf){
   const e=function(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
   let d="—"; if(pf.purge_after){ const x=new Date(pf.purge_after+"T00:00:00"); d=x.getFullYear()+"년 "+(x.getMonth()+1)+"월 "+x.getDate()+"일"; }
   return '<div style="text-align:left;line-height:1.65;padding:12px 14px;border:1px solid var(--gold);border-radius:10px;background:rgba(232,185,60,.08);color:var(--ink)">'+
-    '<b style="color:var(--gold)">바로합격반 수강이 종료되었습니다</b> <span style="color:var(--sub)">(사유: '+e(pf.withdraw_reason||"—")+')</span><br>'+
+    '<b style="color:var(--gold)">즉문즉답반 수강이 종료되었습니다</b> <span style="color:var(--sub)">(사유: '+e(pf.withdraw_reason||"—")+')</span><br>'+
     '그동안의 학습 기록(진도·답안·채팅)은 <b>'+d+'</b>에 삭제됩니다. 삭제일 전에 재신청하시면 기록을 이어서 쓰실 수 있습니다.'+
-    '<div style="margin-top:10px"><button class="quickbtn" style="margin:0" onclick="openUpgrade()">⭐ 바로합격반 재신청하기 →</button></div></div>';
+    '<div style="margin-top:10px"><button class="quickbtn" style="margin:0" onclick="openUpgrade()">⭐ 즉문즉답반 재신청하기 →</button></div></div>';
 }
 
 /* 비밀번호를 잊었을 때: 요청만 남기고(비밀번호는 바뀌지 않음) 관리자가 전화번호를 확인해 재발급 */
@@ -1701,9 +1701,9 @@ function closeUpgrade(){document.getElementById("upmodal").classList.remove("ope
 function applyPlanLocks(){
   const single=isSingle();
   const rb=document.getElementById("rebtn");
-  if(rb&&!rebalanced){rb.innerHTML=single?"🔒 전체학습계획 재조정 — 바로합격반 전용":"⟲ 주간 데이터 반영 — 전체학습계획 재조정";}
+  if(rb&&!rebalanced){rb.innerHTML=single?"🔒 전체학습계획 재조정 — 즉문즉답반 전용":"⟲ 주간 데이터 반영 — 전체학습계획 재조정";}
   const fab=document.getElementById("fab");
-  if(fab){fab.innerHTML=single?'🔒<span class="fabl">질문함 (바로합격반)</span>':'📮<span class="fabl">질문함</span>';}
+  if(fab){fab.innerHTML=single?'🔒<span class="fabl">질문함 (즉문즉답반)</span>':'📮<span class="fabl">질문함</span>';}
 }
 async function logout(){
   if(window.ccPreview){ await adminLogout(); return; }
@@ -1946,9 +1946,9 @@ async function ccChangeLogin(i){ const x=adminList[i]; if(!x) return; const pf=x
   pf.phone=ph.f; pf.login_id=lid; pf.must_change_pw=true;
   ccShowIssued("ccIssued2",x.n,ph.f,lid,pw,"변경",0); }
 function ccSmsText(name,id,pw,kind,tk){
-  return "[시대에듀 법무사 바로합격반]\n"+name+"님, "+(kind==="변경"?"연락처가 바뀌어 새 아이디와 임시 비밀번호를 안내해 드립니다.":kind==="재발급"?"비밀번호를 다시 발급해 드립니다.":(kind==="복귀"?"재신청이 확인되어 바로합격반에 다시 등록해 드립니다. 이전 학습 기록을 그대로 이어서 쓰실 수 있습니다.":"결제가 확인되어 바로합격반 계정을 발급해 드립니다."))+
+  return "[시대에듀 법무사 즉문즉답반]\n"+name+"님, "+(kind==="변경"?"연락처가 바뀌어 새 아이디와 임시 비밀번호를 안내해 드립니다.":kind==="재발급"?"비밀번호를 다시 발급해 드립니다.":(kind==="복귀"?"재신청이 확인되어 즉문즉답반에 다시 등록해 드립니다. 이전 학습 기록을 그대로 이어서 쓰실 수 있습니다.":"결제가 확인되어 즉문즉답반 계정을 발급해 드립니다."))+
     "\n\n아이디: "+id+(/^\d+$/.test(String(id))?" (휴대폰 번호)":"")+"\n임시 비밀번호: "+pw+(tk>0?"\n정밀 실력진단 이용권: "+tk+"회":"")+
-    "\n\n시대에듀 홈페이지 바로합격반 화면에서 로그인한 뒤 비밀번호를 직접 바꿔 주세요.";
+    "\n\n시대에듀 홈페이지 즉문즉답반 화면에서 로그인한 뒤 비밀번호를 직접 바꿔 주세요.";
 }
 /* 📱 문자로 보내기 (2026-12-07): 휴대폰 문자앱을 번호·안내문이 채워진 채로 엶 (아이폰은 &body, 그 밖은 ?body) */
 function ccSmsHref(phone,txt){ const n=String(phone||"").replace(/[^0-9]/g,""), ios=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent||"");
@@ -2141,7 +2141,7 @@ function openStudent(i){
   }).join("");
   document.getElementById("studentBody").innerHTML=`
     <div class="shead">
-      <h3>${ccEsc(x.n)} <span style="color:var(--sub);font-weight:400;font-size:.85rem">· ${ccEsc(x.s)} ${ccEsc(x.y)} · ${ccEsc(pf.track||"")} 바로합격반</span></h3>
+      <h3>${ccEsc(x.n)} <span style="color:var(--sub);font-weight:400;font-size:.85rem">· ${ccEsc(x.s)} ${ccEsc(x.y)} · ${ccEsc(pf.track||"")} 즉문즉답반</span></h3>
       <div class="smeta">아이디 <b>${ccEsc(pf.login_id)}</b> · 전화 <b>${ccEsc(pf.phone||"—")}</b> · 발급 <b>${ccDate(pf.created_at)}</b> · 마지막 접속 <b>${x.last}</b></div>
       <div class="sfeed">상태: ${x.stl}${pf.must_change_pw?" · 임시 비밀번호 사용 중":""}</div>
     </div>
@@ -2295,9 +2295,9 @@ const CC_WD_REASONS=["합격","재신청 안 함 (시대에듀 통보)","자진 
 const CC_KEEP_DAYS=365;
 function ccYmdK(d){ if(!d) return "—"; const x=(d instanceof Date)?d:new Date(String(d).length===10?d+"T00:00:00":d); return x.getFullYear()+"년 "+(x.getMonth()+1)+"월 "+x.getDate()+"일"; }
 function ccWdText(name,reason,purge){
-  return "[시대에듀 법무사 바로합격반]\n"+name+"님, 바로합격반 수강이 종료되었습니다 (사유: "+reason+").\n\n"+
+  return "[시대에듀 법무사 즉문즉답반]\n"+name+"님, 즉문즉답반 수강이 종료되었습니다 (사유: "+reason+").\n\n"+
     "그동안의 학습 기록(진도·답안·채팅)은 "+ccYmdK(purge)+"에 삭제됩니다.\n"+
-    "다시 수강하시려면 바로합격반 화면에서 [바로합격반 신청하기]로 재신청해 주세요 — 삭제일 전에 재신청하시면 기록을 이어서 쓰실 수 있습니다.";
+    "다시 수강하시려면 즉문즉답반 화면에서 [즉문즉답반 신청하기]로 재신청해 주세요 — 삭제일 전에 재신청하시면 기록을 이어서 쓰실 수 있습니다.";
 }
 async function ccWithdraw(i){
   const x=adminList[i]; if(!x) return; const pf=x.pf;
@@ -2337,7 +2337,7 @@ function ccRenderWithdrawn(){
 }
 async function ccReadmit(uid,appId){
   const p=ccProfiles.find(function(x){ return x.id===uid; }); if(!p) return;
-  if(!appId&&!confirm((p.name||p.login_id)+"님을 바로합격반에 복귀시킬까요?\n같은 아이디("+p.login_id+")로 새 임시 비밀번호를 발급하고, 이전 학습 기록을 그대로 이어서 씁니다.\n(시대에듀 재결제 확인 후 진행하세요)")) return;
+  if(!appId&&!confirm((p.name||p.login_id)+"님을 즉문즉답반에 복귀시킬까요?\n같은 아이디("+p.login_id+")로 새 임시 비밀번호를 발급하고, 이전 학습 기록을 그대로 이어서 씁니다.\n(시대에듀 재결제 확인 후 진행하세요)")) return;
   const pw=ccNewPw();
   const r=await sb.rpc("cc_readmit",{p_user:uid,p_pw:pw,p_app:appId||null});
   if(r.error){ alert("복귀 처리하지 못했습니다 — "+ccErr(r.error)); return; }
@@ -2470,7 +2470,7 @@ function ccPathSummary(){
   const start=laws.filter(function(l){ return CC_PATH[l]==="start"; }), diag=laws.filter(function(l){ return CC_PATH[l]==="diag"; }), skip=laws.filter(function(l){ return CC_PATH[l]==="skip"; });
   const wait=diag.filter(function(l){ return !CC_DIAG[l]; });
   const T=function(id,v){ const el=document.getElementById(id); if(el) el.innerHTML=v; };
-  T("profName","법무사 "+TRACK+" · "+(user.type||"바로합격반"));
+  T("profName","법무사 "+TRACK+" · "+(user.type||"즉문즉답반"));
   T("profDesc","1차 <b>"+(user.exp1||"미입력")+"</b> · 2차 <b>"+(user.exp2||"미입력")+"</b>.");
   T("profDiag", CC_PATH_SET
     ? ("수강신청 — "+(start.length?"수강선택: <b>처음부터</b> "+start.join("·"):"")+(start.length&&diag.length?" · ":"")+(diag.length?"<b>진단</b> "+diag.join("·"):"")+(wait.length?" · <b style=\"color:#ffb347\">진단 대기 "+wait.length+"과목</b> (자가진단에서 진행)":"")+(skip.length?" | <b>수강미선택:</b> "+skip.join("·"):""))
@@ -2489,7 +2489,7 @@ function ccTrackBar(){
   let bar=document.getElementById("ccTrackBar");
   if(!ccIsDual()){ if(bar) bar.remove(); return; }
   if(!bar){ bar=document.createElement("div"); bar.id="ccTrackBar"; bar.className="cctrackbar"; const hb=ds.querySelector(".homebtn"); ds.insertBefore(bar,hb?hb.nextSibling:ds.firstChild); }
-  bar.innerHTML='<span class="ctl">📚 1차+2차 동차 바로합격반</span>'+["1차","2차"].map(function(t){
+  bar.innerHTML='<span class="ctl">📚 1차+2차 동차 즉문즉답반</span>'+["1차","2차"].map(function(t){
     const n=CC_LAWS[t].length; return '<button class="ctb'+(TRACK===t?" on":"")+'" onclick="ccSwitchTrack(\''+t+'\')">'+t+' 전체학습계획 <small>· '+n+'과목 · '+CC_STAGES[t].join("·")+'</small></button>'; }).join("")+
     '<span class="cth">전환하면 수강신청 → 강의선택 → 전체학습계획 → 이번 주에 들어야 할 강의들가 연동되어 변경됩니다</span>';
 }
@@ -3547,7 +3547,7 @@ async function ccWBAll(){
   const out=Object.keys(agg).filter(function(id){ return agg[id].p>=min; }).map(function(id){ return {q:Q[id],tag:agg[id].p+"명 · 총 ✗"+agg[id].n,k:agg[id].p}; });
   out.sort(function(a,b){ return (b.k-a.k)||((agg[b.q.id].n)-(agg[a.q.id].n))||ccWBOrd(a.q,b.q); });
   if(!out.length) return alert("조건에 맞는 문제가 없습니다.");
-  ccWBPrint("바로합격반 많이 틀린 문제집",(subj||"전체 과목")+" · "+min+"명 이상 틀린 문제 · 많이 틀린 순",out);
+  ccWBPrint("즉문즉답반 많이 틀린 문제집",(subj||"전체 과목")+" · "+min+"명 이상 틀린 문제 · 많이 틀린 순",out);
 }
 function ccWBPrint(title,sub,list){
   const e=ccEsc, C=function(i){ return String.fromCharCode(0x2460+i); }, J=function(l){ try{ return ccJindo(l); }catch(x){ return l+"강"; } };
@@ -3616,7 +3616,7 @@ function ccTkModal(){
 }
 function ccTkClose(){ const m=document.getElementById("ccTkModal"); if(m) m.classList.remove("on"); }
 async function ccTkOpen(){
-  if(!sb||!ccUid){ toast("로그인한 바로합격반 수강생만 쓸 수 있습니다"); return; }
+  if(!sb||!ccUid){ toast("로그인한 즉문즉답반 수강생만 쓸 수 있습니다"); return; }
   const m=ccTkModal(); m.classList.add("on");
   document.getElementById("ccTkBody").innerHTML='<div class="tksub">불러오는 중…</div>';
   try{ await ccTkLoad(); }catch(e){ document.getElementById("ccTkBody").innerHTML='<div class="tksub">이용권 정보를 불러오지 못했습니다 — '+ccTkEsc(ccErr(e))+'</div>'; return; }
@@ -3965,7 +3965,7 @@ function addMsg(role,text){
 async function askAI(){}
 </script>
 <script>
-/* ═══ 바로합격반 법무사판 시험 설정 (공통 코드 위에 덮어씀) ═══
+/* ═══ 즉문즉답반 법무사판 시험 설정 (공통 코드 위에 덮어씀) ═══
    과목 · 단계 · 강의 수(시대에듀 학습커리큘럼: 26년 대비 / 27년 대비) · 1강 넘버링 */
 window.CC_EXAM="법무사";
 window.CC_NUMBERING="강"; window.BM_JINDO=true;
@@ -6075,7 +6075,7 @@ window.qupFillSel=qupFillSel; window.qupSave=qupSave; window.qupUndo=qupUndo; wi
     var mk=function(){ var b=document.createElement("button"); b.type="button"; b.className="nmthemebtn"; b.onclick=function(e){ e.stopPropagation(); window.nmThemeToggle(); }; return b; };
     /* 제목 「즉문즉답 스페셜법무사」 바로 뒤 (2026-10-22) — 수강생 머리줄 · 관리자 머리줄 · 로그인 화면 */
     var nextTo=function(el){ if(!el||el.querySelector(".nmthemebtn")) return; var b=mk(); b.classList.add("titlebtn"); var sm=el.querySelector("small"), tn=sm?sm.previousSibling:el.lastChild;
-      /* 제목 끝 낱말(「바로합격반」)과 버튼이 다른 줄로 갈라지지 않게 한 묶음(줄바꿈 금지)으로 */
+      /* 제목 끝 낱말(「즉문즉답반」)과 버튼이 다른 줄로 갈라지지 않게 한 묶음(줄바꿈 금지)으로 */
       if(tn&&tn.nodeType===3){ var v=tn.nodeValue.replace(/\s+$/,""), k=v.search(/\S+$/);
         if(k>=0){ var w=document.createElement("span"); w.className="nmtitlewrap"; w.style.whiteSpace="nowrap";
           w.appendChild(document.createTextNode(v.slice(k))); w.appendChild(b); tn.nodeValue=v.slice(0,k); el.insertBefore(w,sm); return; } }
@@ -6110,7 +6110,7 @@ window.qupFillSel=qupFillSel; window.qupSave=qupSave; window.qupUndo=qupUndo; wi
 })();
 
 </script>
-<!-- 바로합격반 신청 -->
+<!-- 즉문즉답반 신청 -->
 <div class="upmodal" id="upmodal">
   <div class="upcard">
     <button class="upclose" onclick="closeUpgrade()">✕</button>
@@ -9724,7 +9724,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
   const setTrack=function(v){ const t=TRV[v]; if(!t||!user||user.track===t) return;
     user.track=t;
     try{ initTrack(t); ccRestoreState(); renderDash(); }catch(e){ console.warn(e); }
-    try{ const b=document.querySelector(".ubadge"); if(b) b.textContent="바로합격반 · "+t+" 트랙"; }catch(e){} };
+    try{ const b=document.querySelector(".ubadge"); if(b) b.textContent="즉문즉답반 · "+t+" 트랙"; }catch(e){} };
   const trName=function(){ const t=user&&user.track; return t==="1+2차"?"동차(1+2차)":(t||"1차"); };
   const stepsOf=function(){
     const a=[{k:"tr",q:"당신이 준비하는 시험은?",hint:"",
@@ -11862,7 +11862,7 @@ window.CC_SUC="data:image/webp;base64,UklGRsadAQBXRUJQVlA4WAoAAAASAAAA2wAA1wAAQU
         if(r.error) throw r.error; out.push.apply(out,r.data||[]); if(!r.data||r.data.length<500) break; }
       out.sort(function(a,b){ return ((STG[a.stage]||9)-(STG[b.stage]||9))||((a.lec||0)-(b.lec||0))||((a.sort||0)-(b.sort||0))||(a.id-b.id); });
       if(!out.length){ alert(subj+" 2차 사례형 문제가 없습니다"); return; }
-      const blob=await window.ccQ2Docx(subj,out); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="바로합격반_2차_"+subj+"_문제·모범답안·채점기준.docx"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500);
+      const blob=await window.ccQ2Docx(subj,out); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="즉문즉답반_2차_"+subj+"_문제·모범답안·채점기준.docx"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500);
       try{ toast(subj+" "+out.length+"문제를 Word로 내보냈습니다"); }catch(e){}
       if(btn){ btn.dataset.done="1"; }
     }catch(e){ console.warn(e); alert("내보내지 못했습니다 — "+((typeof ccErr==="function")?ccErr(e):e.message)); }
@@ -11984,7 +11984,7 @@ window.ccBackup=async function(){
       try{ for(let k=0;k<200;k++){ const r=await sb.from(t).select("*").range(from,from+999); if(r.error) throw r.error; const d=r.data||[]; rows.push.apply(rows,d); if(d.length<1000) break; from+=1000; } out.tables[t]=rows; }
       catch(e){ out.errors[t]=String((e&&e.message)||e); } }
     const blob=new Blob([JSON.stringify(out)],{type:"application/json"}), a=document.createElement("a"), d=new Date();
-    a.href=URL.createObjectURL(blob); a.download="바로합격반_백업_"+d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+(withQ?"_문제포함":"")+".json"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },3000);
+    a.href=URL.createObjectURL(blob); a.download="즉문즉답반_백업_"+d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+(withQ?"_문제포함":"")+".json"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },3000);
     const n=Object.keys(out.tables).reduce(function(x,k){ return x+out.tables[k].length; },0), ek=Object.keys(out.errors);
     alert("백업 파일을 내려받았습니다 — 표 "+Object.keys(out.tables).length+"개 · 기록 "+n+"줄"+(ek.length?"\n\n받지 못한 표: "+ek.join(", "):"")+"\n\n※ 첨삭 PDF · 노트 사진 같은 파일은 들어가지 않습니다 (Supabase → Storage에 그대로 있음)");
   }finally{ if(btn) btn.textContent=old; }
@@ -12550,7 +12550,7 @@ window.nmMemoEndUI=function(nxb,close,finish){
       /* (2026-12-15) 문제 · 보기는 넣지 않음 — 문제는 모의고사 회차에서 다시 확인 */
       L.push("━━━━━━━━━━━━━━━━━━━━", (i+1)+"번   내 답: "+C(it.a)+"   정답: "+C(it.c)); if(q.explanation) L.push("해설: "+String(q.explanation).replace(/\r/g,"")); L.push(""); });
     const b=new Blob([L.join("\n")],{type:"text/plain;charset=utf-8"}), a=document.createElement("a");
-    a.href=URL.createObjectURL(b); a.download="바로합격반_1차전범위모의고사_제"+r+"회_"+s+"_채점결과.txt"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000);
+    a.href=URL.createObjectURL(b); a.download="즉문즉답반_1차전범위모의고사_제"+r+"회_"+s+"_채점결과.txt"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000);
   }catch(e){ msg("파일을 만들지 못했습니다 — 다시 눌러 주세요"); } };
 })();
 </script>

@@ -9610,7 +9610,7 @@ html #nxWiz .gorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin
     '<button class="mini nxtab" data-nx="mine" data-rec="0" onclick="nxNavClose();nxShowMine()">📘 오늘공부실행</button>'+
     /* (2026-12-24 법무사) 상단 메뉴 정리 — HOME | 오늘 공부 | 객관식문제풀이 · 주관식문제풀이(과목을 아래로 펼침, 맨 끝 전과목 전범위모의고사) | 이용권 */
     (tr!=="2차"?'<button class="mini nxtab" data-nx="qb1" onclick="nxQB(this,1)">📝 객관식문제풀이 ▾</button>':'')+
-    (tr!=="1차"?'<button class="mini nxtab" data-nx="qb2" onclick="nxQB(this,2)">✍️ 주관식문제풀이 ▾</button>':'')+
+    (tr!=="1차"?'<button class="mini nxtab" data-nx="qb2" onclick="nxNavClose();nxQBGo(2,\'\')">✍️ 주관식문제풀이</button>':'')+   /* (2026-12-30) 주관식문제풀이 = 펼침 없이 바로 안 화면(과목 · 간단채점/정밀첨삭은 안에서 고름) */
     /* (2026-12-24 법무사) 특강 — 입문특강 · 모의고사 · 기출특강처럼 정규 일정에 넣지 않고 스스로 듣는 과정 (과목을 아래로 펼침) */
     '<button class="mini nxtab" data-nx="sp1" onclick="nxSP(this)">📎 특강 ▾</button>'+   /* (2026-12-24 법무사) 2차 수강생에게도 미리 열어 둠 — 2차 특강은 아직 빈 곳 */
     '<button class="mini nxtab" data-nx="tk" onclick="nxNavClose();ccOpenTicket()">🎫 이용권</button>'+
